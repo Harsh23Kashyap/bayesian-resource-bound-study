@@ -1,0 +1,27 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- python3 ./scripts/run_sealed_with_receipt.py extension main",
+ "started": "2026-12-08T19:49:19Z",
+ "finished": "2026-12-08T19:51:31Z",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/main/extension.json",
+  "results/extension/main/progress.jsonl",
+  "results/reproduction/main/reproduction.json",
+  "results/extension/rerun/extension.json",
+  "results/extension/rerun/progress.jsonl",
+  "results/reproduction/rerun/reproduction.json",
+  "results/rerun.json",
+  "results/posthoc/pair-counts/pair-counts.json"
+ ],
+ "receipts": 5,
+ "receipt_files": [
+  "results/receipts/reproduction-main.json.gz",
+  "results/receipts/extension-main.json.gz",
+  "results/receipts/reproduction-rerun.json.gz",
+  "results/receipts/extension-rerun.json.gz",
+  "results/receipts/posthoc-pair-counts.json.gz"
+ ],
+ "seal": "results/freeze.json checked intact before every run (runners call prt.integrity.check_seal)",
+ "notes": "Times are UTC. The reproduction main run (0.27 s) ran just before the extension; the clean rerun ran 2026-12-08 from about 20:16:54 to 20:19:37 UTC (163.8 s) after waiting for the shared heavy lock. results/posthoc/ is a post hoc diagnostic, not a protocol analysis."
+}

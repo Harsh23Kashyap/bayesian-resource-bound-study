@@ -1,0 +1,30 @@
+{
+ "label": "clean rerun of AMENDMENT-5",
+ "environment": "fresh clone of github.com/LongPham7/hybrid_aara_artifact at commit 202025425d37db2bcb84af010278cbfaa1158102 (private/rerun5/hybrid_aara_artifact, 153 input files, digest 889d7b59e3da1ba7c5389af6c8225ca1cb06bba113f0c6b2f9a16cd8b5cc48de); fresh venv from environment/uv.lock with uv sync --frozen --no-cache through prt heavy (private/rerun5/venv, CPython 3.12.13, numpy 2.1.3); src, scripts, validate and tests __pycache__ removed first; python -B, PYTHONDONTWRITEBYTECODE=1, PYTHONNOUSERSITE=1, PATH=/usr/bin:/bin",
+ "commands": [
+  "git clone --depth 1 https://github.com/LongPham7/hybrid_aara_artifact private/rerun5/hybrid_aara_artifact && git -C private/rerun5/hybrid_aara_artifact rev-parse HEAD  (prints 202025425d37db2bcb84af010278cbfaa1158102)",
+  "cd ../../toolkit && PRT_HEAVY_GB=1 python3 -m prt heavy -- /bin/sh -c \"cd <pkg> && UV_PROJECT_ENVIRONMENT=<pkg>/private/rerun5/venv uv sync --frozen --no-cache --project environment\"",
+  "cd <pkg> && command find src scripts validate tests -name __pycache__ -type d -prune -exec rm -rf {} +",
+  "cd <pkg> && python3 scripts/run_amendment5_with_receipt.py rerun <pkg>/private/rerun5/venv/bin/python <pkg>/private/rerun5/hybrid_aara_artifact/benchmark_suite",
+  "cd <pkg> && private/rerun5/venv/bin/python -B validate/compare_amendment5_rerun.py rerun private/rerun5/hybrid_aara_artifact/benchmark_suite results/rerun-amendment-5.json"
+ ],
+ "compared": [
+  "results/amendment-5/main/amendment5.json vs results/amendment-5/rerun/amendment5.json: 4086 leaf fields (28 Bayesian cells under 2 soundness definitions: u, m, q, both rules, R, operating curves; bootstrap intervals, p values and histograms at blocks 50, 25, 100 and the leading-coefficient sensitivity; Holm over 16; primary and control; ESS; block counts)",
+  "progress.jsonl step names",
+  "raw input digest of the fresh clone"
+ ],
+ "excluded_fields": [
+  "/seconds",
+  "progress.jsonl seconds (timings)"
+ ],
+ "tolerances": {
+  "all compared fields": "exact equality (same seeds)"
+ },
+ "matched": true,
+ "differences": [],
+ "n_differences": 0,
+ "hashes": {
+  "results/amendment-5/main/amendment5.json": "40675d4649ceae6122500ba3ba5df81f7ebbefd62b94737885008ef7af6a2c54",
+  "results/amendment-5/rerun/amendment5.json": "ebe41a161e1f73c3c052d83b5f6919936dbc15cd6fa5173932c4e784c7726952"
+ }
+}

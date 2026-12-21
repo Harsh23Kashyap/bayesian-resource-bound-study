@@ -1,0 +1,67 @@
+{
+ "ran": true,
+ "command": "cd . && python3 scripts/run_amendment6_with_receipt.py main",
+ "started": "2026-12-10T21:41:18Z",
+ "finished": "2026-12-10T21:44:47Z",
+ "exit_code": 0,
+ "outputs": [
+  "results/amendment-6/main/amendment6.json",
+  "results/amendment-6/main/progress.jsonl",
+  "results/freeze-amendment-6.json",
+  "results/extension-run.v4.json",
+  "results/amendment-5/main/amendment5.json",
+  "results/amendment-5/main/progress.jsonl",
+  "results/freeze-amendment-5.json",
+  "results/extension-run.v3.json",
+  "results/amendment-3/main/amendment3.json",
+  "results/amendment-3/main/progress.jsonl",
+  "results/freeze-amendment-3.json",
+  "results/extension-run.v2.json",
+  "results/amendment-2/main/amendment2.json",
+  "results/amendment-2/main/progress.jsonl",
+  "results/freeze-amendment-2.json",
+  "results/extension-run.v1.json",
+  "results/extension/main/extension.json",
+  "results/extension/main/progress.jsonl",
+  "results/reproduction/main/reproduction.json",
+  "results/extension/rerun/extension.json",
+  "results/extension/rerun/progress.jsonl",
+  "results/reproduction/rerun/reproduction.json",
+  "results/rerun.json",
+  "results/posthoc/pair-counts/pair-counts.json"
+ ],
+ "receipts": 1,
+ "receipt_files": [
+  "results/receipts/amendment6-main.json.gz"
+ ],
+ "run": "AMENDMENT-6.md, exploratory post-outcome diagnostic, released-output replay; 209.1 s wall time (receipt); run directly, not through prt heavy, because it is numpy bootstrap analysis under 15 minutes and 4 GB",
+ "seal": "results/freeze.json, results/freeze-amendment-2.json, results/freeze-amendment-3.json, results/freeze-amendment-5.json and results/freeze-amendment-6.json checked intact by the runner before reading data (AMENDMENT-6 sealed 2026-12-11T03:11:13+0530, before any AMENDMENT-6 quantity was computed on released draws); the runner also checked 75 n1000 point values against AMENDMENT-5 (0 differences)",
+ "primary_readout": "Exploratory, no decision rule. Delete-one-benchmark refit (BayesWC, coverage at n = 1000, rules refitted on 5 training benchmarks per fold): Delta_Q over the 6 remaining benchmarks is negative in all 7 folds, from -3.68 (drop MedianOfMedians) to -1.21 (drop Concat) and -1.34 (drop QuickSelect); draws-only 95% intervals all below 0 (drop Concat -1.65 to -0.75; drop QuickSelect -1.53 to -1.22, 0 undefined replicates); benchmark-resampled sensitivity ranges for drop Concat (-2.52 to 0.04) and drop QuickSelect (-4.18 to 0.62) include 0. All 7: -2.578, draws-only -2.966 to -2.129 over 95,691 of 100,000 replicates (4,309 undefined: a cell with no sound draw). 2x2 mean |R|: hybrid Q 1.27, hybrid K 1.50, data-driven Q 3.85, data-driven K 4.50. Small-sample tests on the 7 per-benchmark Delta_Q values: t 95% interval -6.20 to 1.04 (p 0.132), Wilcoxon exact p 0.078, sign test p 0.453 (5 of 7 negative). Leading-coefficient order with m as the smallest rho among coefficient-sound draws: all 7 -1.18 (draws-only -2.38 to -0.90; t p 0.069), drop QuickSelect +0.24 (draws-only -1.77 to 0.28)",
+ "earlier_records": [
+  {
+   "path": "results/extension-run.v4.json",
+   "sha256": "98bc995454f0b41ba60f3a306633385284cde40271ed8f6eb7b6f6a72bcb98cb",
+   "note": "byte-identical copy of the AMENDMENT-5 run record (1 receipt)"
+  },
+  {
+   "path": "results/extension-run.v3.json",
+   "sha256": "fe87b1f7ae30f36a2bb14c2945a9ccd3a792bf9bbc8044833079de83ec3c343a",
+   "note": "byte-identical copy of the AMENDMENT-3 run record (1 receipt)"
+  },
+  {
+   "path": "results/extension-run.v2.json",
+   "sha256": "cfeb3c57dc18b08c92be0f70246430655e3b95c9cb0ee79e958a614ccb602791",
+   "note": "byte-identical copy of the AMENDMENT-2 run record (1 receipt)"
+  },
+  {
+   "path": "results/extension-run.v1.json",
+   "sha256": "db3de7c56c711c52fe6f804f8795e4a07ae045b7503078f2e0e1d40d4ffd770b",
+   "note": "byte-identical copy of the sealed first run's record (5 receipts)"
+  }
+ ],
+ "outputs_sha256": {
+  "results/amendment-6/main/amendment6.json": "8e0953a77aeda1736e872cae50b62400fc18aa3fb182cf981916de0acc8c578f",
+  "results/amendment-6/main/progress.jsonl": "db48d4c20ed731cd3e2685cb4deee57470ee6738a81e8deacb81984aa88c6132",
+  "results/receipts/amendment6-main.json.gz": "8198c2d61bfa6c9288988f4da1aa16cfbbece6b7fece28d1ecd95f4566c8b833"
+ }
+}

@@ -1,0 +1,211 @@
+{
+ "base": "/",
+ "readySelector": "#app[data-ready]",
+ "retrySelector": "#retry",
+ "errorSelector": "#error",
+ "storageKeys": [
+  "hybrid-aara-cell-prefs"
+ ],
+ "steps": [
+  {
+   "name": "pick Concat, then BayesPC (described only)",
+   "actions": [
+    {
+     "click": "label[for=pick-Concat]"
+    },
+    {
+     "click": "label[for=pick-bayespc]"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "[data-compare]",
+      "Concat BayesPC[\\s\\S]*23\\.7[\\s\\S]*88\\.2[\\s\\S]*45 of 200[\\s\\S]*0 of 200"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pick MedianOfMedians BayesWC",
+   "actions": [
+    {
+     "click": "label[for=pick-MedianOfMedians]"
+    },
+    {
+     "click": "label[for=pick-bayeswc]"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "[data-compare]",
+      "MedianOfMedians BayesWC[\\s\\S]*never behind[\\s\\S]*1\\.01[\\s\\S]*0\\.32, unsound"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pick QuickSort BayesWC, the cell that goes the other way",
+   "actions": [
+    {
+     "click": "label[for=pick-QuickSort]"
+    },
+    {
+     "click": "[data-compare]"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "[data-compare]",
+      "5\\.49[\\s\\S]*4\\.65 to 6\\.47[\\s\\S]*6\\.09[\\s\\S]*\\+0\\.74[\\s\\S]*QuickSort dropped, the rest give −3\\.26[\\s\\S]*60 of 1,596[\\s\\S]*28 of 1,562[\\s\\S]*margin \\+3\\.33; m 1\\.89"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "regret lane drawn for 7 benchmarks",
+   "actions": [
+    {
+     "click": "[data-chart=regret]"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "[data-chart=regret]",
+      "MapAppend[\\s\\S]*Concat[\\s\\S]*10\\.77[\\s\\S]*ZAlgorithm[\\s\\S]*13\\.20"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open the regret note: m and signed margin for 7 benchmarks",
+   "actions": [
+    {
+     "click": "#regret summary"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "[data-table=margins]"
+    },
+    {
+     "text": [
+      "[data-table=margins]",
+      "MapAppend[\\s\\S]*1\\.33[\\s\\S]*QuickSelect[\\s\\S]*1\\.06[\\s\\S]*1\\.60[\\s\\S]*\\+2\\.82[\\s\\S]*1\\.59 \\(unsafe\\)[\\s\\S]*ZAlgorithm"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "fold lane drawn for all 7 and the 7 delete-one folds",
+   "actions": [
+    {
+     "click": "[data-chart=folds]"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "[data-chart=folds]",
+      "All 7[\\s\\S]*Drop Concat[\\s\\S]*−1\\.21[\\s\\S]*Drop QuickSelect[\\s\\S]*lead \\+0\\.24[\\s\\S]*Drop ZAlgorithm"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "c* chart drawn for 7 BayesWC cells",
+   "actions": [
+    {
+     "click": "[data-chart=cstar]"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "[data-chart=cstar]",
+      "QuickSort[\\s\\S]*5\\.49[\\s\\S]*ZAlgorithm"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slack chart drawn, QuickSelect without an interval",
+   "actions": [
+    {
+     "click": "[data-chart=slack]"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "[data-chart=slack]",
+      "QuickSort[\\s\\S]*3 sound draws, no interval[\\s\\S]*Concat"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open the appendix note",
+   "actions": [
+    {
+     "click": "#reproduction summary"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "#reproduction details p"
+    }
+   ]
+  },
+  {
+   "name": "step and pause",
+   "actions": [
+    {
+     "click": "#play"
+    },
+    {
+     "wait": 1500
+    },
+    {
+     "click": "#play"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#playstate",
+      "paused"
+     ]
+    }
+   ]
+  }
+ ],
+ "motion": {
+  "reducedExpect": [
+   {
+    "hidden": "#play"
+   }
+  ],
+  "play": "#play",
+  "pausedExpect": [
+   {
+    "text": [
+     "#playstate",
+     "paused"
+    ]
+   }
+  ]
+ },
+ "export": {
+  "trigger": "#export",
+  "checker": "python3 website/tools/check_export.py {file}"
+ },
+ "colorSchemes": [
+  "dark"
+ ],
+ "minTabStops": 8,
+ "tabStops": 40
+}

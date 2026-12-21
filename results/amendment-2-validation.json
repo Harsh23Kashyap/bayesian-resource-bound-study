@@ -1,0 +1,393 @@
+{
+ "validator": "validate/validate_amendment2.py",
+ "label": "separately implemented local validation of AMENDMENT-2 (exploratory, released-output replay)",
+ "run": "main",
+ "inputs": {
+  "results/amendment-2/main/amendment2.json": "1ba8a1b41057ef25cc469176481a03f86300e9338044abe5a4ffe9de7594a9bd",
+  "results/extension/main/extension.json": "32ad847e6c78d3c23f12e22a076b1a0e5f46fd9479e57f476d703ef7f3fc7024",
+  "private/paper/paper.txt": "31b6540e907e60ad976efa1a2feb77319d9c7559179a206ec80227d1c3f6d427",
+  "AMENDMENT-2.md": "590fbac23f6c8820c51bea08415841e60199f448833da0de5e0fa7d804e3bfe6"
+ },
+ "raw_inputs": {
+  "root": "private/rerun3/hybrid_aara_artifact/benchmark_suite",
+  "files": 153,
+  "input_digest": "889d7b59e3da1ba7c5389af6c8225ca1cb06bba113f0c6b2f9a16cd8b5cc48de"
+ },
+ "definitions": "AMENDMENT-2.md A to F; soundness by the leading coefficient; r = log(B/T) at n = 1000 on the paper's size paths; gap (B - T)/T at n = 10, 100, 1000; independent bootstrap stream, seeds 2026121091 upward, 10000 replicates per configuration, non-overlapping blocks with the last partial block kept",
+ "tolerances": {
+  "point values": "relative 1e-9",
+  "fraction endpoints": 0.03,
+  "per-benchmark log endpoints": 0.15,
+  "mean-over-benchmarks endpoints": 0.35,
+  "replicate shares": 0.015,
+  "ESS": "5 percent relative"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "input digest of the 153 released files equals the producer's",
+   "ok": true,
+   "detail": "153 files, 889d7b59e3da1ba7"
+  },
+  {
+   "name": "sealed extension.json hash equals the producer's record",
+   "ok": true,
+   "detail": "32ad847e6c78d3c2"
+  },
+  {
+   "name": "both seals intact (PROTOCOL and AMENDMENT-2)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "10,000 replicates and seed base as in AMENDMENT-2",
+   "ok": true,
+   "detail": "10000, 2026121000"
+  },
+  {
+   "name": "sealed primary recomputed from the released draws (mean D over 7, -0.501)",
+   "ok": true,
+   "detail": "-0.501390"
+  },
+  {
+   "name": "A: 56 held-out records (4 arms x 2 level ranks x 7) recomputed; predicted outcome from the 7 u values equals the selected draw's soundness and the sealed outcome; at most rank+1 unsound, and it is the unique largest u",
+   "ok": true,
+   "detail": "records 56, identity holds 56; "
+  },
+  {
+   "name": "A: cost-order u (C14 definition) recomputed for 28 cells",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A: cost-order rule leaves one BayesWC pair, Concat, D -7.93",
+   "ok": true,
+   "detail": "{'Concat': -7.9272}"
+  },
+  {
+   "name": "A: mixing of 28 cells (lag 1, 25, 50 autocorrelation within 1e-9; Geyer ESS within 5 percent)",
+   "ok": true,
+   "detail": "largest autocorrelation gap 3.33e-16, largest relative ESS gap 0.0000, null mismatches []"
+  },
+  {
+   "name": "A: BayesPC lag-1 autocorrelation range -0.35 to 0.95 as stated",
+   "ok": true,
+   "detail": "-0.351 to 0.952"
+  },
+  {
+   "name": "B: 14 benchmark-method point records (S, F at 6 multiples, median log slack of sound draws, differences, 41-point curves) recomputed exactly",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B: hybrid sound-draw fraction higher on 7 of 7 benchmarks in both methods; BayesWC differences 0.29 to 0.98",
+   "ok": true,
+   "detail": "BayesWC 0.294 to 0.980, BayesPC 0.040 to 1.000"
+  },
+  {
+   "name": "C1: both-sound set (5 pairs) and its mean D -1.11, ratio 0.33, from my rule",
+   "ok": true,
+   "detail": "['MapAppend', 'Concat', 'InsertionSort2', 'QuickSort', 'ZAlgorithm'], -1.1119, 0.3289"
+  },
+  {
+   "name": "D: same-quantile point records (2 methods x 3 quantiles x 7 benchmarks) recomputed exactly",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "E: extension.json leaf fields 588, 587 without /seconds, in main, rerun and rerun2",
+   "ok": true,
+   "detail": "{'main': {'all': 588, 'excluding_/seconds': 587}, 'rerun': {'all': 588, 'excluding_/seconds': 587}, 'rerun2': {'all': 588, 'excluding_/seconds': 587}}"
+  },
+  {
+   "name": "E: replay of the earlier validator's bootstrap gives 3,931 of 4,000 kept, 69 dropped, 173 single-pair (104 kept), upper end 4.254",
+   "ok": true,
+   "detail": "{'kept': 3931, 'dropped': 69, 'pairs_hist': {'7': 3827, '1': 173}, 'single_kept': 104, 'interval': [-3.0263135267955654, 4.2540778524075]}"
+  },
+  {
+   "name": "E: sealed Question section has 80 words and PROTOCOL.md hash is the sealed one",
+   "ok": true,
+   "detail": "80"
+  },
+  {
+   "name": "E: protocol seal time 2026-12-09T01:17:03+0530",
+   "ok": true,
+   "detail": "2026-12-09T01:17:03+0530"
+  },
+  {
+   "name": "F: own parser reads the same 10 tables x 9 rows from the paper text",
+   "ok": true,
+   "detail": "10"
+  },
+  {
+   "name": "F: printed gap percentiles vs released draws; 7 independently checkable tables (2, 3, 4, 6, 8, 9, 11) match on 351 of 351 numbers; Table 7 matches 0 of 54 for MedianOfMedians and 54 of 54 for QuickSelect; producer's 8 matching tables include Table 10 (Round), whose true cost is not recomputed here",
+   "ok": true,
+   "detail": "tables matched [2, 3, 4, 6, 8, 9, 11], numbers 351; producer [2, 3, 4, 6, 8, 9, 10, 11]; "
+  },
+  {
+   "name": "F: Table 7 repeats Table 8 (54 of 54 identical); the only other overlaps between same-size tables are 2 and 6 (9 numbers, the Opt rows) and 2 and 11 (1)",
+   "ok": true,
+   "detail": "{'mine': {'2-6': 9, '2-11': 1, '7-8': 54}, 'producer': {'2-6': 9, '2-11': 1, '7-8': 54}}"
+  },
+  {
+   "name": "B: per-benchmark block-bootstrap intervals agree with an independent stream (fractions 0.03, median log slack 0.15)",
+   "ok": true,
+   "detail": "endpoints outside tolerance 0; largest gaps {'sound_fraction': 0.01, 'median_log_ratio_sound': 0.015, 'F/1.25': 0.007, 'F/2.0': 0.005, 'F/4.0': 0.01, 'F/10.0': 0.01, 'F/100.0': 0.01, 'F/1000.0': 0.01}"
+  },
+  {
+   "name": "B: interval conclusions (difference excludes 0) agree, except where the producer's endpoint is within tolerance of 0",
+   "ok": true,
+   "detail": "327 difference intervals; disagreements []"
+  },
+  {
+   "name": "B: 0 of 112 producer interval conclusions change with block length",
+   "ok": true,
+   "detail": "0 change"
+  },
+  {
+   "name": "C2: fixed-q intervals (per benchmark, 5-set and 7-set, inner and full) agree with an independent stream",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C2: 5-set full interval includes 0 at every block length (inconclusive) in the independent stream",
+   "ok": true,
+   "detail": "{'25': [-3.839, 0.106], '50': [-3.865, 0.065], '100': [-3.79, 0.082]}"
+  },
+  {
+   "name": "C3: refit soundness and fallback shares (tolerance 0.015), count histograms and slack intervals agree with an independent stream",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C3: data-driven BayesPC falls back on 7 of 7 in every replicate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D: same-quantile intervals and mean sound counts agree with an independent stream",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D: BayesWC inner intervals over 7 exclude 0 at q 0.50, 0.90, 0.95 (blocks 50)",
+   "ok": true,
+   "detail": "{0.5: [1.525, 3.332], 0.9: [1.357, 2.443], 0.95: [1.026, 2.408]}"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the QuickSort and QuickSelect BayesWC per-benchmark records",
+   "rejected": true,
+   "failed_checks": 2
+  },
+  {
+   "name": "reorder: swap two benchmarks in the same-quantile point records",
+   "rejected": true,
+   "failed_checks": 1
+  },
+  {
+   "name": "score change: both-sound mean D shifted by 0.01",
+   "rejected": true,
+   "failed_checks": 1
+  },
+  {
+   "name": "score change: one F(4) value in B changed by 0.001",
+   "rejected": true,
+   "failed_checks": 1
+  },
+  {
+   "name": "score change: refit 5-set full interval upper end moved from about 0.05 to -0.05",
+   "rejected": true,
+   "failed_checks": 1
+  },
+  {
+   "name": "membership change: ZAlgorithm replaced by MedianOfMedians in the both-sound set",
+   "rejected": true,
+   "failed_checks": 1
+  },
+  {
+   "name": "membership change: QuickSelect added to the q 0.90 both-sound subset",
+   "rejected": true,
+   "failed_checks": 1
+  },
+  {
+   "name": "label flip: hybrid BayesWC QuickSort predicted sound -> unsound in the identity record",
+   "rejected": true,
+   "failed_checks": 1
+  },
+  {
+   "name": "label flip: data-driven sound flag at q 0.50 for QuickSort",
+   "rejected": true,
+   "failed_checks": 1
+  },
+  {
+   "name": "label flip: Table 7 own-benchmark match 0 -> 54",
+   "rejected": true,
+   "failed_checks": 1
+  },
+  {
+   "name": "count change: validator replay kept 3931 -> 4000",
+   "rejected": true,
+   "failed_checks": 1
+  },
+  {
+   "name": "count change: refit data-driven BayesWC fallback share doubled",
+   "rejected": true,
+   "failed_checks": 1
+  },
+  {
+   "name": "hash change: producer's input digest altered",
+   "rejected": true,
+   "failed_checks": 1
+  },
+  {
+   "name": "hash change: sealed extension hash altered",
+   "rejected": true,
+   "failed_checks": 1
+  },
+  {
+   "name": "raw reorder: interleave the draw sequence of hybrid BayesPC QuickSort (sorted statistics unchanged)",
+   "rejected": true,
+   "failed_checks": 1
+  },
+  {
+   "name": "raw label flip: one of the 3 sound data-driven BayesWC QuickSelect draws made unsound",
+   "rejected": true,
+   "failed_checks": 7
+  },
+  {
+   "name": "raw score change: hybrid BayesWC Concat coefficients scaled by 1.0001",
+   "rejected": true,
+   "failed_checks": 5
+  },
+  {
+   "name": "raw membership change: last 50 draws of data-driven BayesWC ZAlgorithm removed",
+   "rejected": true,
+   "failed_checks": 7
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": -0.5013903046079428,
+  "geometric_mean_ratio": 0.6056879832657873,
+  "both_sound": {
+   "benchmarks": [
+    "MapAppend",
+    "Concat",
+    "InsertionSort2",
+    "QuickSort",
+    "ZAlgorithm"
+   ],
+   "mean_D": -1.1118752841574966
+  },
+  "identity_unsound_counts": {
+   "data_driven/bayeswc/level_rank_0": 1,
+   "data_driven/bayeswc/level_rank_1": 2,
+   "data_driven/bayespc/level_rank_0": 0,
+   "data_driven/bayespc/level_rank_1": 0,
+   "hybrid/bayeswc/level_rank_0": 1,
+   "hybrid/bayeswc/level_rank_1": 2,
+   "hybrid/bayespc/level_rank_0": 1,
+   "hybrid/bayespc/level_rank_1": 1
+  },
+  "cost_order_pairs": {
+   "Concat": -7.927211560435126
+  },
+  "fixed_q_5set_full": {
+   "25": [
+    -3.8385040967943223,
+    0.10551801626205712
+   ],
+   "50": [
+    -3.8653882406187448,
+    0.0646388426427114
+   ],
+   "100": [
+    -3.7898450508056563,
+    0.08216112162155767
+   ]
+  },
+  "refit_hist_bayeswc_50": {
+   "data_driven": {
+    "(0, 1, 6)": 420,
+    "(6, 1, 0)": 9580
+   },
+   "hybrid": {
+    "(6, 1, 0)": 10000
+   }
+  },
+  "same_q_bayeswc_ratio_all7": {
+   "0.5": 21.032006120616074,
+   "0.9": 9.425480848126245,
+   "0.95": 9.721063854575121
+  },
+  "same_q_bayeswc_50_full": {
+   "0.5": [
+    -0.7431716003984766,
+    5.428161416910256
+   ],
+   "0.9": [
+    -0.15359370344928305,
+    4.47235417105997
+   ],
+   "0.95": [
+    -0.768334424565779,
+    4.513602179137154
+   ]
+  },
+  "validator_replay": {
+   "kept": 3931,
+   "dropped": 69,
+   "pairs_hist": {
+    "7": 3827,
+    "1": 173
+   },
+   "single_kept": 104,
+   "interval": [
+    -3.0263135267955654,
+    4.2540778524075
+   ]
+  },
+  "tables_own_match": {
+   "2": [
+    54,
+    54
+   ],
+   "3": [
+    27,
+    27
+   ],
+   "4": [
+    54,
+    54
+   ],
+   "5": null,
+   "6": [
+    54,
+    54
+   ],
+   "7": [
+    0,
+    54
+   ],
+   "8": [
+    54,
+    54
+   ],
+   "9": [
+    54,
+    54
+   ],
+   "10": [
+    0,
+    27
+   ],
+   "11": [
+    54,
+    54
+   ]
+  },
+  "tables_7_8_identical": 54
+ },
+ "seconds": 307.4
+}

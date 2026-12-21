@@ -1,0 +1,8 @@
+{"step": "loaded", "seconds": 0.0}
+{"step": "point values", "seconds": 0.1, "values_checked_against_amendment5": 75}
+{"step": "small-sample tests", "seconds": 0.1}
+{"step": "main bootstrap", "seconds": 117.5, "replicates": 100000}
+{"step": "block sensitivity 25", "seconds": 150.3, "replicates": 20000}
+{"step": "block sensitivity 100", "seconds": 175.5, "replicates": 20000}
+{"step": "lead-coefficient sensitivity", "seconds": 199.8, "replicates": 20000}
+{"step": "influence table", "seconds": 199.8}

@@ -1,0 +1,12 @@
+{
+ "label": "amendment-7",
+ "sealed_at": "2026-12-11T23:00:03+0530",
+ "files": {
+  "AMENDMENT-7.md": "0b6e909520cb663dfa3da791fafc5ed942b07ffacb811fa255619d630f78fd54",
+  "environment/uv.lock": "40ee97b91e73eb8e566a3dd974ba5741b3bd8f4319d63e4b6d1fa330d33a9e71",
+  "scripts/run_amendment7.py": "32d6cbf152c094eca0dea9968f8e31a27dd613dae6a549675b2e38637d7ead0b",
+  "scripts/run_amendment7_with_receipt.py": "cb5e925f7305f6bde42d7edbf464da84f2ae31352bbc68249c398f5285b2b63d",
+  "src/amend7.py": "4440d8391ac84b68cc97a2a4f5bb77f9fe7313b01f06fd2de824d61c1a67ccce",
+  "tests/test_amend7.py": "04d9af19ebb3361108882df7779cd23af3f7b2d3a040174eb8c811b16e8f65ca"
+ }
+}

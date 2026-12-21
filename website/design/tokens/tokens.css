@@ -1,0 +1,71 @@
+/* palette.py: brand #bfb088 oklch(0.7598 0.0568 89.91), anchor 400, drift 0.0, neutral hue brand, generated 2026-12-11 */
+/* Light on :root; dark on [data-theme="dark"], the attribute the /ui toolbar toggles. */
+:root {
+  --brand-50: #f8f7f3; --brand-100: #f1ede5; --brand-200: #e5decb; --brand-300: #d4c9ac; --brand-400: #bfb088; --brand-500: #a49362;
+  --brand-600: #8a7847; --brand-700: #716136; --brand-800: #5a4e2b; --brand-900: #473d23; --brand-950: #2c2616;
+  --neutral-50: #fbfaf7; --neutral-100: #f5f3f0; --neutral-200: #e8e6e1; --neutral-300: #d6d4ce; --neutral-400: #a7a49c; --neutral-500: #7c7970;
+  --neutral-600: #5e5b52; --neutral-700: #48453d; --neutral-800: #312f28; --neutral-900: #22201b; --neutral-950: #15140f;
+  --success-50: #f4f8f4; --success-100: #e6f0e8; --success-200: #cee3d1; --success-300: #b0cfb5; --success-400: #8cb794; --success-500: #6b9d75;
+  --success-600: #52835c; --success-700: #416c4a; --success-800: #34563b; --success-900: #2a4430; --success-950: #1b2b1e;
+  --warning-50: #faf6f1; --warning-100: #f4ebe0; --warning-200: #ecd9c0; --warning-300: #dec199; --warning-400: #cba36c; --warning-500: #b38644;
+  --warning-600: #986d28; --warning-700: #7e581b; --warning-800: #654617; --warning-900: #503815; --warning-950: #32230e;
+  --danger-50: #fdf5f4; --danger-100: #fae8e6; --danger-200: #f9d2cd; --danger-300: #efb5ae; --danger-400: #e1938a; --danger-500: #ca736a;
+  --danger-600: #ae5a52; --danger-700: #914841; --danger-800: #743934; --danger-900: #5b2e2a; --danger-950: #391d1b;
+  --info-50: #f4f7fa; --info-100: #e7eef4; --info-200: #d0dfec; --info-300: #b2c9dd; --info-400: #90afca; --info-500: #7094b2;
+  --info-600: #577a97; --info-700: #46647d; --info-800: #385064; --info-900: #2d3f4f; --info-950: #1c2832;
+  /* light tokens */
+  --background: #fbfaf7;  /* neutral-50 */
+  --foreground: #15140f;  /* neutral-950 */
+  --card: #fefdfc;  /* neutral-50 lifted */
+  --card-foreground: #15140f;  /* neutral-950 */
+  --popover: #fefdfc;  /* neutral-50 lifted */
+  --popover-foreground: #15140f;  /* neutral-950 */
+  --primary: #bfb088;  /* brand-400 */
+  --primary-foreground: #15140f;  /* neutral-950 */
+  --secondary: #f5f3f0;  /* neutral-100 */
+  --secondary-foreground: #22201b;  /* neutral-900 */
+  --muted: #f5f3f0;  /* neutral-100 */
+  --muted-foreground: #5e5b52;  /* neutral-600 */
+  --accent: #f1ede5;  /* brand-100 */
+  --accent-foreground: #5a4e2b;  /* brand-800 */
+  --destructive: #ae5a52;  /* danger-600 */
+  --destructive-foreground: #fbfaf7;  /* neutral-50 */
+  --border: #e8e6e1;  /* neutral-200 */
+  --input: #d6d4ce;  /* neutral-300 */
+  --ring: #8a7847;  /* brand-600 */
+  --chart-1: #93855e;  /* chart */
+  --chart-2: #89b18a;  /* chart */
+  --chart-3: #386a86;  /* chart */
+  --chart-4: #e7ada3;  /* chart */
+  --chart-5: #6a3c52;  /* chart */
+  --link: #716136;  /* brand-700 */
+}
+[data-theme="dark"] {
+  /* dark tokens */
+  --background: #15140f;  /* neutral-950 */
+  --foreground: #fbfaf7;  /* neutral-50 */
+  --card: #22201b;  /* neutral-900 */
+  --card-foreground: #fbfaf7;  /* neutral-50 */
+  --popover: #22201b;  /* neutral-900 */
+  --popover-foreground: #fbfaf7;  /* neutral-50 */
+  --primary: #bfb088;  /* brand-400 */
+  --primary-foreground: #15140f;  /* neutral-950 */
+  --secondary: #312f28;  /* neutral-800 */
+  --secondary-foreground: #fbfaf7;  /* neutral-50 */
+  --muted: #312f28;  /* neutral-800 */
+  --muted-foreground: #a7a49c;  /* neutral-400 */
+  --accent: #473d23;  /* brand-900 */
+  --accent-foreground: #f1ede5;  /* brand-100 */
+  --destructive: #ca736a;  /* danger-500 */
+  --destructive-foreground: #15140f;  /* neutral-950 */
+  --border: #312f28;  /* neutral-800 */
+  --input: #48453d;  /* neutral-700 */
+  --ring: #bfb088;  /* brand-400 */
+  --chart-1: #a69770;  /* chart */
+  --chart-2: #9cc49c;  /* chart */
+  --chart-3: #497b98;  /* chart */
+  --chart-4: #fcc1b6;  /* chart */
+  --chart-5: #7c4d63;  /* chart */
+  --link: #bfb088;  /* brand-400 */
+}
+/* OS preference without the toggle: wrap the dark block in @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { ... } } */

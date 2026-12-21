@@ -1,0 +1,37 @@
+{
+ "ran": true,
+ "command": "cd . && python3 scripts/run_amendment2_with_receipt.py main",
+ "started": "2026-12-10T05:38:49Z",
+ "finished": "2026-12-10T05:46:29Z",
+ "exit_code": 0,
+ "outputs": [
+  "results/amendment-2/main/amendment2.json",
+  "results/amendment-2/main/progress.jsonl",
+  "results/freeze-amendment-2.json",
+  "results/extension-run.v1.json",
+  "results/extension/main/extension.json",
+  "results/extension/main/progress.jsonl",
+  "results/reproduction/main/reproduction.json",
+  "results/extension/rerun/extension.json",
+  "results/extension/rerun/progress.jsonl",
+  "results/reproduction/rerun/reproduction.json",
+  "results/rerun.json",
+  "results/posthoc/pair-counts/pair-counts.json"
+ ],
+ "receipts": 1,
+ "receipt_files": [
+  "results/receipts/amendment2-main.json.gz"
+ ],
+ "run": "AMENDMENT-2.md, exploratory, released-output replay; 459.9 s wall time (receipt); run directly, not through prt heavy, because it is numpy bootstrap analysis under 15 minutes and 4 GB (orchestrator heavy-queue scope)",
+ "seal": "results/freeze.json and results/freeze-amendment-2.json checked intact by the runner before reading data (sealed 2026-12-10T11:08:43+0530, before any AMENDMENT-2 quantity was computed on released draws)",
+ "earlier_record": {
+  "path": "results/extension-run.v1.json",
+  "sha256": "db3de7c56c711c52fe6f804f8795e4a07ae045b7503078f2e0e1d40d4ffd770b",
+  "note": "byte-identical copy of the sealed first run's record (2026-12-08 UTC, 5 receipts); its outputs are listed above and unchanged"
+ },
+ "outputs_sha256": {
+  "results/amendment-2/main/amendment2.json": "1ba8a1b41057ef25cc469176481a03f86300e9338044abe5a4ffe9de7594a9bd",
+  "results/amendment-2/main/progress.jsonl": "4a3ce6122c2659a13d1c65177989cd645c544bb5797ccf494b842c3845d731e3",
+  "results/receipts/amendment2-main.json.gz": "04ad5e7a66a95ef95916740de310274fbcd8cf113bb7426c357fcd677b404b39"
+ }
+}

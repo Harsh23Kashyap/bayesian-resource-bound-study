@@ -1,0 +1,28 @@
+{
+ "label": "clean rerun of AMENDMENT-2",
+ "environment": "fresh clone of github.com/LongPham7/hybrid_aara_artifact at commit 202025425d37db2bcb84af010278cbfaa1158102 (private/rerun3/hybrid_aara_artifact, 153 input files, digest 889d7b59e3da1ba7c5389af6c8225ca1cb06bba113f0c6b2f9a16cd8b5cc48de); fresh venv from environment/uv.lock with uv sync --frozen --no-cache (private/rerun3/venv, CPython 3.12.13, numpy 2.1.3); src, scripts, validate and tests __pycache__ removed first; python -B, PYTHONDONTWRITEBYTECODE=1, PYTHONNOUSERSITE=1, PATH=/usr/bin:/bin",
+ "commands": [
+  "git clone https://github.com/LongPham7/hybrid_aara_artifact private/rerun3/hybrid_aara_artifact && git -C private/rerun3/hybrid_aara_artifact checkout 202025425d37db2bcb84af010278cbfaa1158102",
+  "cd ../../toolkit && PRT_HEAVY_GB=1 python3 -m prt heavy -- /bin/sh -c \"cd <pkg> && UV_PROJECT_ENVIRONMENT=<pkg>/private/rerun3/venv uv sync --frozen --no-cache --project environment\"",
+  "cd <pkg> && python3 scripts/run_amendment2_with_receipt.py rerun <pkg>/private/rerun3/venv/bin/python <pkg>/private/rerun3/hybrid_aara_artifact/benchmark_suite",
+  "cd <pkg> && private/rerun3/venv/bin/python -B validate/compare_amendment2_rerun.py rerun results/rerun-amendment-2.json"
+ ],
+ "compared": [
+  "results/amendment-2/main/amendment2.json vs results/amendment-2/rerun/amendment2.json: 7251 leaf fields (A identity, cost-order u, mixing; B per benchmark with all bootstrap intervals; C fixed q and refit; D same quantile; E; F)",
+  "progress.jsonl step names"
+ ],
+ "excluded_fields": [
+  "/seconds",
+  "progress.jsonl seconds (timings)"
+ ],
+ "tolerances": {
+  "all compared fields": "exact equality (same seeds)"
+ },
+ "matched": true,
+ "differences": [],
+ "n_differences": 0,
+ "hashes": {
+  "results/amendment-2/main/amendment2.json": "1ba8a1b41057ef25cc469176481a03f86300e9338044abe5a4ffe9de7594a9bd",
+  "results/amendment-2/rerun/amendment2.json": "bd9325690bdc53feb195b7c6ea07e90b05e9b4d735c228797dde41312bcc81e7"
+ }
+}

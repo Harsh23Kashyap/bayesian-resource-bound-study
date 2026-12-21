@@ -1,0 +1,511 @@
+{
+ "source": "Pham, Saad, Hoffmann, PACMPL 8 (PLDI 2024) Article 150, doi:10.1145/3656380; Table 1 (p. 19) and Table 9 (p. 47), transcribed by hand from the Zenodo paper.pdf (10.5281/zenodo.10937074)",
+ "table1": [
+  {
+   "benchmark": "MapAppend",
+   "mode": "data_driven",
+   "method": "opt",
+   "percent_sound": 0
+  },
+  {
+   "benchmark": "MapAppend",
+   "mode": "hybrid",
+   "method": "opt",
+   "percent_sound": 0
+  },
+  {
+   "benchmark": "MapAppend",
+   "mode": "data_driven",
+   "method": "bayeswc",
+   "percent_sound": 68.5
+  },
+  {
+   "benchmark": "MapAppend",
+   "mode": "hybrid",
+   "method": "bayeswc",
+   "percent_sound": 100
+  },
+  {
+   "benchmark": "MapAppend",
+   "mode": "data_driven",
+   "method": "bayespc",
+   "percent_sound": 75.5
+  },
+  {
+   "benchmark": "MapAppend",
+   "mode": "hybrid",
+   "method": "bayespc",
+   "percent_sound": 100
+  },
+  {
+   "benchmark": "Concat",
+   "mode": "data_driven",
+   "method": "opt",
+   "percent_sound": 0
+  },
+  {
+   "benchmark": "Concat",
+   "mode": "hybrid",
+   "method": "opt",
+   "percent_sound": 0
+  },
+  {
+   "benchmark": "Concat",
+   "mode": "data_driven",
+   "method": "bayeswc",
+   "percent_sound": 67.3
+  },
+  {
+   "benchmark": "Concat",
+   "mode": "hybrid",
+   "method": "bayeswc",
+   "percent_sound": 96.7
+  },
+  {
+   "benchmark": "Concat",
+   "mode": "data_driven",
+   "method": "bayespc",
+   "percent_sound": 96
+  },
+  {
+   "benchmark": "Concat",
+   "mode": "hybrid",
+   "method": "bayespc",
+   "percent_sound": 100
+  },
+  {
+   "benchmark": "InsertionSort2",
+   "mode": "data_driven",
+   "method": "opt",
+   "percent_sound": 0
+  },
+  {
+   "benchmark": "InsertionSort2",
+   "mode": "hybrid",
+   "method": "opt",
+   "percent_sound": 0
+  },
+  {
+   "benchmark": "InsertionSort2",
+   "mode": "data_driven",
+   "method": "bayeswc",
+   "percent_sound": 57.6
+  },
+  {
+   "benchmark": "InsertionSort2",
+   "mode": "hybrid",
+   "method": "bayeswc",
+   "percent_sound": 100
+  },
+  {
+   "benchmark": "InsertionSort2",
+   "mode": "data_driven",
+   "method": "bayespc",
+   "percent_sound": 21
+  },
+  {
+   "benchmark": "InsertionSort2",
+   "mode": "hybrid",
+   "method": "bayespc",
+   "percent_sound": 57.5
+  },
+  {
+   "benchmark": "QuickSort",
+   "mode": "data_driven",
+   "method": "opt",
+   "percent_sound": 0
+  },
+  {
+   "benchmark": "QuickSort",
+   "mode": "hybrid",
+   "method": "opt",
+   "percent_sound": 0
+  },
+  {
+   "benchmark": "QuickSort",
+   "mode": "data_driven",
+   "method": "bayeswc",
+   "percent_sound": 4
+  },
+  {
+   "benchmark": "QuickSort",
+   "mode": "hybrid",
+   "method": "bayeswc",
+   "percent_sound": 96
+  },
+  {
+   "benchmark": "QuickSort",
+   "mode": "data_driven",
+   "method": "bayespc",
+   "percent_sound": 0
+  },
+  {
+   "benchmark": "QuickSort",
+   "mode": "hybrid",
+   "method": "bayespc",
+   "percent_sound": 100
+  },
+  {
+   "benchmark": "QuickSelect",
+   "mode": "data_driven",
+   "method": "opt",
+   "percent_sound": 0
+  },
+  {
+   "benchmark": "QuickSelect",
+   "mode": "hybrid",
+   "method": "opt",
+   "percent_sound": 0
+  },
+  {
+   "benchmark": "QuickSelect",
+   "mode": "data_driven",
+   "method": "bayeswc",
+   "percent_sound": 0.2
+  },
+  {
+   "benchmark": "QuickSelect",
+   "mode": "hybrid",
+   "method": "bayeswc",
+   "percent_sound": 98.2
+  },
+  {
+   "benchmark": "QuickSelect",
+   "mode": "data_driven",
+   "method": "bayespc",
+   "percent_sound": 0
+  },
+  {
+   "benchmark": "QuickSelect",
+   "mode": "hybrid",
+   "method": "bayespc",
+   "percent_sound": 100
+  },
+  {
+   "benchmark": "MedianOfMedians",
+   "mode": "data_driven",
+   "method": "opt",
+   "percent_sound": 0
+  },
+  {
+   "benchmark": "MedianOfMedians",
+   "mode": "hybrid",
+   "method": "opt",
+   "percent_sound": 0
+  },
+  {
+   "benchmark": "MedianOfMedians",
+   "mode": "data_driven",
+   "method": "bayeswc",
+   "percent_sound": 11.5
+  },
+  {
+   "benchmark": "MedianOfMedians",
+   "mode": "hybrid",
+   "method": "bayeswc",
+   "percent_sound": 71.3
+  },
+  {
+   "benchmark": "MedianOfMedians",
+   "mode": "data_driven",
+   "method": "bayespc",
+   "percent_sound": 0
+  },
+  {
+   "benchmark": "MedianOfMedians",
+   "mode": "hybrid",
+   "method": "bayespc",
+   "percent_sound": 100
+  },
+  {
+   "benchmark": "ZAlgorithm",
+   "mode": "data_driven",
+   "method": "opt",
+   "percent_sound": 0
+  },
+  {
+   "benchmark": "ZAlgorithm",
+   "mode": "hybrid",
+   "method": "opt",
+   "percent_sound": 0
+  },
+  {
+   "benchmark": "ZAlgorithm",
+   "mode": "data_driven",
+   "method": "bayeswc",
+   "percent_sound": 13.7
+  },
+  {
+   "benchmark": "ZAlgorithm",
+   "mode": "hybrid",
+   "method": "bayeswc",
+   "percent_sound": 95.9
+  },
+  {
+   "benchmark": "ZAlgorithm",
+   "mode": "data_driven",
+   "method": "bayespc",
+   "percent_sound": 28
+  },
+  {
+   "benchmark": "ZAlgorithm",
+   "mode": "hybrid",
+   "method": "bayespc",
+   "percent_sound": 100
+  },
+  {
+   "benchmark": "BubbleSort",
+   "mode": "data_driven",
+   "method": "opt",
+   "percent_sound": 0
+  },
+  {
+   "benchmark": "BubbleSort",
+   "mode": "data_driven",
+   "method": "bayeswc",
+   "percent_sound": 40.1
+  },
+  {
+   "benchmark": "BubbleSort",
+   "mode": "data_driven",
+   "method": "bayespc",
+   "percent_sound": 31.5
+  },
+  {
+   "benchmark": "Round",
+   "mode": "data_driven",
+   "method": "opt",
+   "percent_sound": 0
+  },
+  {
+   "benchmark": "Round",
+   "mode": "data_driven",
+   "method": "bayeswc",
+   "percent_sound": 58.3
+  },
+  {
+   "benchmark": "Round",
+   "mode": "data_driven",
+   "method": "bayespc",
+   "percent_sound": 81
+  },
+  {
+   "benchmark": "EvenSplitOddTail",
+   "mode": "data_driven",
+   "method": "opt",
+   "percent_sound": 0
+  },
+  {
+   "benchmark": "EvenSplitOddTail",
+   "mode": "data_driven",
+   "method": "bayeswc",
+   "percent_sound": 65.1
+  },
+  {
+   "benchmark": "EvenSplitOddTail",
+   "mode": "data_driven",
+   "method": "bayespc",
+   "percent_sound": 70
+  }
+ ],
+ "table9": [
+  {
+   "benchmark": "QuickSort",
+   "size": 10,
+   "mode": "data_driven",
+   "method": "opt",
+   "p5_p50_p95": [
+    -0.23,
+    -0.23,
+    -0.23
+   ]
+  },
+  {
+   "benchmark": "QuickSort",
+   "size": 10,
+   "mode": "hybrid",
+   "method": "opt",
+   "p5_p50_p95": [
+    -0.29,
+    -0.29,
+    -0.29
+   ]
+  },
+  {
+   "benchmark": "QuickSort",
+   "size": 10,
+   "mode": "data_driven",
+   "method": "bayeswc",
+   "p5_p50_p95": [
+    0.37,
+    3.66,
+    32.71
+   ]
+  },
+  {
+   "benchmark": "QuickSort",
+   "size": 10,
+   "mode": "hybrid",
+   "method": "bayeswc",
+   "p5_p50_p95": [
+    36.48,
+    181.96,
+    1776.52
+   ]
+  },
+  {
+   "benchmark": "QuickSort",
+   "size": 10,
+   "mode": "data_driven",
+   "method": "bayespc",
+   "p5_p50_p95": [
+    -0.52,
+    -0.47,
+    -0.22
+   ]
+  },
+  {
+   "benchmark": "QuickSort",
+   "size": 10,
+   "mode": "hybrid",
+   "method": "bayespc",
+   "p5_p50_p95": [
+    4.12,
+    4.73,
+    4.96
+   ]
+  },
+  {
+   "benchmark": "QuickSort",
+   "size": 100,
+   "mode": "data_driven",
+   "method": "opt",
+   "p5_p50_p95": [
+    -0.9,
+    -0.9,
+    -0.9
+   ]
+  },
+  {
+   "benchmark": "QuickSort",
+   "size": 100,
+   "mode": "hybrid",
+   "method": "opt",
+   "p5_p50_p95": [
+    -0.39,
+    -0.39,
+    -0.39
+   ]
+  },
+  {
+   "benchmark": "QuickSort",
+   "size": 100,
+   "mode": "data_driven",
+   "method": "bayeswc",
+   "p5_p50_p95": [
+    -0.87,
+    -0.64,
+    1.24
+   ]
+  },
+  {
+   "benchmark": "QuickSort",
+   "size": 100,
+   "mode": "hybrid",
+   "method": "bayeswc",
+   "p5_p50_p95": [
+    17.83,
+    82.9,
+    667.39
+   ]
+  },
+  {
+   "benchmark": "QuickSort",
+   "size": 100,
+   "mode": "data_driven",
+   "method": "bayespc",
+   "p5_p50_p95": [
+    -0.88,
+    -0.79,
+    -0.61
+   ]
+  },
+  {
+   "benchmark": "QuickSort",
+   "size": 100,
+   "mode": "hybrid",
+   "method": "bayespc",
+   "p5_p50_p95": [
+    3.78,
+    4.41,
+    4.69
+   ]
+  },
+  {
+   "benchmark": "QuickSort",
+   "size": 1000,
+   "mode": "data_driven",
+   "method": "opt",
+   "p5_p50_p95": [
+    -0.96,
+    -0.96,
+    -0.96
+   ]
+  },
+  {
+   "benchmark": "QuickSort",
+   "size": 1000,
+   "mode": "hybrid",
+   "method": "opt",
+   "p5_p50_p95": [
+    -0.4,
+    -0.4,
+    -0.4
+   ]
+  },
+  {
+   "benchmark": "QuickSort",
+   "size": 1000,
+   "mode": "data_driven",
+   "method": "bayeswc",
+   "p5_p50_p95": [
+    -0.98,
+    -0.91,
+    -0.09
+   ]
+  },
+  {
+   "benchmark": "QuickSort",
+   "size": 1000,
+   "mode": "hybrid",
+   "method": "bayeswc",
+   "p5_p50_p95": [
+    5.07,
+    60.66,
+    610.58
+   ]
+  },
+  {
+   "benchmark": "QuickSort",
+   "size": 1000,
+   "mode": "data_driven",
+   "method": "bayespc",
+   "p5_p50_p95": [
+    -0.93,
+    -0.83,
+    -0.63
+   ]
+  },
+  {
+   "benchmark": "QuickSort",
+   "size": 1000,
+   "mode": "hybrid",
+   "method": "bayespc",
+   "p5_p50_p95": [
+    3.75,
+    4.38,
+    4.66
+   ]
+  }
+ ]
+}

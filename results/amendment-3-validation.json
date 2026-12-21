@@ -1,0 +1,369 @@
+{
+ "validator": "validate/validate_amendment3.py",
+ "label": "separately implemented local validation of AMENDMENT-3 (exploratory, released-output replay)",
+ "run": "main",
+ "inputs": {
+  "results/amendment-3/main/amendment3.json": "6cfde87f304da8109215dc87ffdada5fac866320dd8de97d6712c19e792eccd3",
+  "results/extension/main/extension.json": "32ad847e6c78d3c23f12e22a076b1a0e5f46fd9479e57f476d703ef7f3fc7024",
+  "src/reported_values.json": "36236b8785c6e16234eb335783089db5171aa9d786c7faf29f3d6d9ada7ca277",
+  "results/amendment-2/main/amendment2.json": "1ba8a1b41057ef25cc469176481a03f86300e9338044abe5a4ffe9de7594a9bd",
+  "AMENDMENT-3.md": "e67fe79dda99480c1534fc3a08eda31ee0e935c07e7cc5a9dadc748a4fe14c9c"
+ },
+ "raw_inputs": {
+  "root": "private/rerun4/hybrid_aara_artifact/benchmark_suite",
+  "files": 153,
+  "input_digest": "889d7b59e3da1ba7c5389af6c8225ca1cb06bba113f0c6b2f9a16cd8b5cc48de"
+ },
+ "definitions": "AMENDMENT-3.md B1 to B3, c*, intervals, Holm, G, H; B(n) and T(n) on the Appendix C size paths; finite-size soundness B(n) >= T(n) - 1e-9 max(1, T(n)); independent bootstrap stream, seeds 2026121191 upward, 20000 replicates at the main block and 10000 at the two sensitivity blocks, non-overlapping blocks with the last partial block kept, modes resampled independently; c* bootstrap at the main block",
+ "tolerances": {
+  "point values, counts, c*, Holm, G, H": "exact (relative 1e-9)",
+  "share and difference endpoints": 0.006,
+  "ratio endpoints": "0.15 relative",
+  "c* endpoints": "0.1 relative",
+  "Holm decisions from independent p values": "at most 6 disagreements over 420 tests, each with producer adjusted p above 0.005"
+ },
+ "passed": false,
+ "checks": [
+  {
+   "name": "seals intact (3)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "input digest",
+   "ok": true,
+   "detail": "153 files, 889d7b59e3da"
+  },
+  {
+   "name": "design constants",
+   "ok": true,
+   "detail": "budgets, versions, stats, blocks, replicate counts"
+  },
+  {
+   "name": "cell set",
+   "ok": true,
+   "detail": "14 cells"
+  },
+  {
+   "name": "point values exact (counts, shares, differences, ratios, c*)",
+   "ok": true,
+   "detail": "1400 values; problems []; 42 point ratios are 0/0 (both shares 0), printed by the producer as infinite under the AMENDMENT-3 rule that a data-driven share of 0 counts as infinite; read them as undefined"
+  },
+  {
+   "name": "finite-size equality tolerance",
+   "ok": true,
+   "detail": "624 draw and threshold pairs lie within 1e-9 max(1, T(n)) of T(n) or c T(n) (bounds equal to the true cost); the validator counts B(n) >= T(n) - tol as sound and B(n) <= c T(n) as within budget, and every count above matches the producer"
+  },
+  {
+   "name": "identities: share = count / draws, F(c) nondecreasing in c and at most S, draws equal across versions",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "table rows equal cell records",
+   "ok": true,
+   "detail": "70 rows; []"
+  },
+  {
+   "name": "bootstrap p values on the 2k/(R+1) lattice",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "Holm within each version (70) and over all (350), rejected and material sets",
+   "ok": true,
+   "detail": "rejected leading coefficient 56 of 70, all versions 251 of 350; problems []"
+  },
+  {
+   "name": "block-length sensitivity recomputed",
+   "ok": true,
+   "detail": "6 of 350 differences change interval sign"
+  },
+  {
+   "name": "independent bootstrap: interval endpoints within tolerance",
+   "ok": false,
+   "detail": "largest gaps share 0.0100 (tol 0.006), ratio 0.047 relative (tol 0.15), c* 0.412 relative (tol 0.1); over tolerance 24: ['InsertionSort2/bayespc/25/n100/cstar[1] 1.661 vs 1.177', 'InsertionSort2/bayespc/50/asymptotic/diff/S[0] gap 0.0100', 'InsertionSort2/bayespc/50/asymptotic/diff/F/4.0[0] gap 0.0100', 'InsertionSort2/bayespc/50/asymptotic/diff/F/10.0[0] gap 0.0100', 'InsertionSort2/bayespc/50/n10/diff/S[0] gap 0.0100', 'InsertionSort2/bayespc/50/n10/diff/F/1.25[0] gap 0.0100']"
+  },
+  {
+   "name": "independent Holm decisions agree, any disagreement only near the 0.05 line",
+   "ok": false,
+   "detail": "disagreements per family {asymptotic: 0, n10: 0, n100: 0, n1000: 4, uniform_le_1000: 4, all_versions: 5}: [('n1000', ['InsertionSort2/bayespc|F/10.0', 'InsertionSort2/bayespc|F/2.0', 'InsertionSort2/bayespc|F/4.0', 'InsertionSort2/bayespc|S']), ('uniform_le_1000', ['InsertionSort2/bayespc|F/10.0', 'InsertionSort2/bayespc|F/2.0', 'InsertionSort2/bayespc|F/4.0', 'InsertionSort2/bayespc|S']), ('all_versions', ['asymptotic|QuickSort/bayeswc|F/1.25', 'n1000|QuickSort/bayeswc|F/1.25', 'n1000|QuickSort/bayeswc|F/4.0', 'uniform_le_1000|QuickSort/bayeswc|F/1.25', 'uniform_le_1000|QuickSort/bayeswc|F/4.0'])]; unadjusted p decisions differing at 0.05: 0"
+  },
+  {
+   "name": "headline readout (QuickSort BayesWC, c = 4) recomputed; reading rule gives the same call in both streams",
+   "ok": true,
+   "detail": "hybrid 18/1562, data-driven 55/1596, diff -0.0229, producer interval [-0.032976166408338385, -0.013388605155654848], validator interval [-0.0328, -0.0131], c* 6.0851, established True"
+  },
+  {
+   "name": "headline at n = 1000 recomputed",
+   "ok": true,
+   "detail": "hybrid 28, data-driven 60, sound share hybrid 1.0000"
+  },
+  {
+   "name": "cells with a Holm-significant negative F difference",
+   "ok": true,
+   "detail": "leading coefficient 5 of 14, n = 1000 7 of 14"
+  },
+  {
+   "name": "G: sealed rule predicted from printed Table 1",
+   "ok": true,
+   "detail": "agree {'0': 28, '1': 28} of 28 per level rank; largest q difference 0.00031; ties 0; problems []"
+  },
+  {
+   "name": "H C1: Round and EvenOddTail thresholds equal the authors' constants; 6 of 6 cells match",
+   "ok": true,
+   "detail": "Round: 1.0 opt 0 vs 0, bayeswc 58.31 vs 58.3, bayespc 81 vs 81; EvenSplitOddTail: 2.0 opt 0 vs 0, bayeswc 65.06 vs 65.1, bayespc 70 vs 70"
+  },
+  {
+   "name": "H C18: extension leaf fields compared",
+   "ok": true,
+   "detail": "{'main': {'all': 588, 'excluding_/seconds': 587}, 'rerun': {'all': 588, 'excluding_/seconds': 587}, 'rerun2': {'all': 588, 'excluding_/seconds': 587}}"
+  },
+  {
+   "name": "H C28: QuickSelect data-driven BayesWC sound draws",
+   "ok": true,
+   "detail": "3 of 1600; AMENDMENT-2 replicates with none {'hybrid': 0, 'data_driven': 479}"
+  },
+  {
+   "name": "H chain layout",
+   "ok": true,
+   "detail": "6 of 14 BayesWC mode cells store fewer than 1,600 draws: ['Concat/hybrid/bayeswc', 'MapAppend/data_driven/bayeswc', 'MapAppend/hybrid/bayeswc', 'MedianOfMedians/hybrid/bayeswc', 'QuickSort/data_driven/bayeswc', 'QuickSort/hybrid/bayeswc']; problems []"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the point records of two cells",
+   "rejected": true,
+   "failed_checks": [
+    "point values exact (counts, shares, differences, ratios, c*)",
+    "table rows equal cell records",
+    "Holm within each version (70) and over all (350), rejected and material sets",
+    "independent bootstrap: interval endpoints within tolerance"
+   ]
+  },
+  {
+   "name": "reorder: shift table values against their cell labels",
+   "rejected": true,
+   "failed_checks": [
+    "table rows equal cell records",
+    "independent bootstrap: interval endpoints within tolerance",
+    "independent Holm decisions agree, any disagreement only near the 0.05 line"
+   ]
+  },
+  {
+   "name": "score change: one sound-and-within-4x count +1",
+   "rejected": true,
+   "failed_checks": [
+    "point values exact (counts, shares, differences, ratios, c*)",
+    "identities: share = count / draws, F(c) nondecreasing in c and at most S, draws equal across versions",
+    "independent bootstrap: interval endpoints within tolerance",
+    "independent Holm decisions agree, any disagreement only near the 0.05 line"
+   ]
+  },
+  {
+   "name": "score change: one share +0.001",
+   "rejected": true,
+   "failed_checks": [
+    "point values exact (counts, shares, differences, ratios, c*)",
+    "identities: share = count / draws, F(c) nondecreasing in c and at most S, draws equal across versions",
+    "table rows equal cell records",
+    "independent bootstrap: interval endpoints within tolerance"
+   ]
+  },
+  {
+   "name": "score change: c* +1 percent",
+   "rejected": true,
+   "failed_checks": [
+    "point values exact (counts, shares, differences, ratios, c*)",
+    "table rows equal cell records",
+    "independent bootstrap: interval endpoints within tolerance",
+    "independent Holm decisions agree, any disagreement only near the 0.05 line"
+   ]
+  },
+  {
+   "name": "score change: a difference interval shifted by 0.05",
+   "rejected": true,
+   "failed_checks": [
+    "independent bootstrap: interval endpoints within tolerance",
+    "independent Holm decisions agree, any disagreement only near the 0.05 line"
+   ]
+  },
+  {
+   "name": "score change: a p value off the bootstrap lattice",
+   "rejected": true,
+   "failed_checks": [
+    "bootstrap p values on the 2k/(R+1) lattice",
+    "Holm within each version (70) and over all (350), rejected and material sets",
+    "independent bootstrap: interval endpoints within tolerance",
+    "independent Holm decisions agree, any disagreement only near the 0.05 line"
+   ]
+  },
+  {
+   "name": "score change: a Holm-adjusted p value",
+   "rejected": true,
+   "failed_checks": [
+    "Holm within each version (70) and over all (350), rejected and material sets",
+    "independent bootstrap: interval endpoints within tolerance",
+    "independent Holm decisions agree, any disagreement only near the 0.05 line",
+    "headline readout (QuickSort BayesWC, c = 4) recomputed; reading rule gives the same call in both streams"
+   ]
+  },
+  {
+   "name": "membership change: draw count of one mode -1",
+   "rejected": true,
+   "failed_checks": [
+    "point values exact (counts, shares, differences, ratios, c*)",
+    "identities: share = count / draws, F(c) nondecreasing in c and at most S, draws equal across versions",
+    "independent bootstrap: interval endpoints within tolerance",
+    "independent Holm decisions agree, any disagreement only near the 0.05 line"
+   ]
+  },
+  {
+   "name": "membership change: one test dropped from a Holm rejected set",
+   "rejected": true,
+   "failed_checks": [
+    "Holm within each version (70) and over all (350), rejected and material sets",
+    "independent bootstrap: interval endpoints within tolerance",
+    "independent Holm decisions agree, any disagreement only near the 0.05 line"
+   ]
+  },
+  {
+   "name": "label flip: hybrid and data-driven swapped in one cell",
+   "rejected": true,
+   "failed_checks": [
+    "point values exact (counts, shares, differences, ratios, c*)",
+    "identities: share = count / draws, F(c) nondecreasing in c and at most S, draws equal across versions",
+    "table rows equal cell records",
+    "independent bootstrap: interval endpoints within tolerance"
+   ]
+  },
+  {
+   "name": "label flip: headline established call flipped",
+   "rejected": true,
+   "failed_checks": [
+    "independent bootstrap: interval endpoints within tolerance",
+    "independent Holm decisions agree, any disagreement only near the 0.05 line",
+    "headline readout (QuickSort BayesWC, c = 4) recomputed; reading rule gives the same call in both streams"
+   ]
+  },
+  {
+   "name": "label flip: one G agreement record",
+   "rejected": true,
+   "failed_checks": [
+    "independent bootstrap: interval endpoints within tolerance",
+    "independent Holm decisions agree, any disagreement only near the 0.05 line",
+    "G: sealed rule predicted from printed Table 1"
+   ]
+  },
+  {
+   "name": "hash change: input digest",
+   "rejected": true,
+   "failed_checks": [
+    "input digest",
+    "independent bootstrap: interval endpoints within tolerance",
+    "independent Holm decisions agree, any disagreement only near the 0.05 line"
+   ]
+  },
+  {
+   "name": "raw draws: one sound draw made unsound",
+   "rejected": true,
+   "failed_checks": [
+    "point values exact (counts, shares, differences, ratios, c*)",
+    "independent bootstrap: interval endpoints within tolerance",
+    "independent Holm decisions agree, any disagreement only near the 0.05 line",
+    "headline at n = 1000 recomputed"
+   ]
+  },
+  {
+   "name": "raw draws: one draw removed from a cell",
+   "rejected": true,
+   "failed_checks": [
+    "point values exact (counts, shares, differences, ratios, c*)",
+    "independent bootstrap: interval endpoints within tolerance",
+    "independent Holm decisions agree, any disagreement only near the 0.05 line"
+   ]
+  },
+  {
+   "name": "raw draws: modes relabelled in one cell",
+   "rejected": true,
+   "failed_checks": [
+    "point values exact (counts, shares, differences, ratios, c*)",
+    "independent bootstrap: interval endpoints within tolerance",
+    "independent Holm decisions agree, any disagreement only near the 0.05 line",
+    "cells with a Holm-significant negative F difference"
+   ]
+  },
+  {
+   "name": "raw draws: one cell scaled by 1.5",
+   "rejected": true,
+   "failed_checks": [
+    "point values exact (counts, shares, differences, ratios, c*)",
+    "independent bootstrap: interval endpoints within tolerance",
+    "independent Holm decisions agree, any disagreement only near the 0.05 line",
+    "cells with a Holm-significant negative F difference"
+   ]
+  },
+  {
+   "name": "printed Table 1: one cell changed before G",
+   "rejected": true,
+   "failed_checks": [
+    "independent bootstrap: interval endpoints within tolerance",
+    "independent Holm decisions agree, any disagreement only near the 0.05 line",
+    "G: sealed rule predicted from printed Table 1"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "cell": "QuickSort/bayeswc",
+   "version": "asymptotic",
+   "stat": "F/4.0",
+   "hybrid": 0.011523687580025609,
+   "data_driven": 0.03446115288220551,
+   "counts": {
+    "hybrid": 18,
+    "data_driven": 55
+   },
+   "draws": {
+    "hybrid": 1562,
+    "data_driven": 1596
+   },
+   "diff": -0.022937465302179903,
+   "diff_interval95_validator_stream": [
+    -0.032782152230971126,
+    -0.013125000000000001
+   ],
+   "ratio": 0.33439646141310675,
+   "ratio_interval95_validator_stream": [
+    0.182875,
+    0.5392658984208281
+   ],
+   "sound_share": {
+    "hybrid": 0.9603072983354674,
+    "data_driven": 0.040100250626566414
+   },
+   "cstar": 6.085080457642202,
+   "cstar_interval95_validator_stream": [
+    5.285504476009361,
+    7.405188308683315
+   ]
+  },
+  "n1000": {
+   "counts": {
+    "hybrid": 28,
+    "data_driven": 60
+   },
+   "diff_interval95_validator_stream": [
+    -0.03079549266867957,
+    -0.00875
+   ]
+  },
+  "G_agree": {
+   "0": 28,
+   "1": 28
+  },
+  "C28_sound_draws": 3,
+  "tolerance_sensitive_pairs": 624
+ },
+ "seconds": 79.8
+}

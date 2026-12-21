@@ -1,0 +1,61 @@
+{
+  "paper": {
+    "title": "Robust Resource Bounds with Static Analysis and Bayesian Inference",
+    "version": "DOI 10.1145/3656380 (PACMPL 8, PLDI, Article 150); read from paper.pdf in Zenodo 10.5281/zenodo.10937074, 53 pages including appendices A to C",
+    "url": "https://zenodo.org/records/10937074/files/paper.pdf",
+    "pdf_sha256": "3a0ba59b8b22c186ad249e03510d0df99603fff01de164de39ec06b624c8db55"
+  },
+  "pages_total": 53,
+  "pages_read": 53,
+  "figures_total": 24,
+  "figures_inspected": [
+    "Fig. 1 (p5, rendered image)", "Fig. 2 (p10, rendered image)", "Fig. 3 (p14, rendered image)",
+    "Fig. 4 (p16, rendered image)", "Fig. 5 (p19, rendered image)", "Fig. 6 (p20, rendered image)",
+    "Fig. 7 (p20, rendered image)", "Fig. 8 (p32, rendered image)", "Fig. 9 (p32, rendered image)",
+    "Fig. 10 (p34, rendered image)", "Fig. 11 (p36, rendered image)", "Fig. 12 (p36, rendered image)",
+    "Fig. 13 (p38, rendered image)", "Fig. 14 (p40, rendered image)", "Fig. 15 (p40, rendered image)",
+    "Fig. 16 (p42, rendered image)", "Fig. 17 (p42, rendered image)", "Fig. 18 (p45, rendered image)",
+    "Fig. 19 (p45, rendered image)", "Fig. 20 (p47, rendered image)", "Fig. 21 (p47, rendered image)",
+    "Fig. 22 (p49, rendered image)", "Fig. 23 (p51, rendered image)", "Fig. 24 (p51, rendered image)"
+  ],
+  "code": {
+    "repo": "https://github.com/LongPham7/hybrid_aara_artifact",
+    "commit": "202025425d37db2bcb84af010278cbfaa1158102",
+    "license": "none at top level (benchmark_suite Python code unlicensed, kept in private/); raml/ BSD-2-Clause with bundled third-party terms; volesti/ LGPL-3.0",
+    "files_read": [
+      {"path": "README.md", "lines": 29},
+      {"path": "Dockerfile", "lines": 60},
+      {"path": "benchmark_suite/QuickSort/utility/cost_evaluation.py", "lines": 134},
+      {"path": "benchmark_suite/QuickSort/utility/report_posterior_distribution.py", "lines": 51},
+      {"path": "benchmark_suite/QuickSort/utility/read_inference_result.py", "lines": 110},
+      {"path": "benchmark_suite/toolbox/run_analysis.py", "lines": 842},
+      {"path": "benchmark_suite/toolbox/relative_errors.py", "lines": 145},
+      {"path": "benchmark_suite/toolbox/collect_cost_gaps.py", "lines": 111},
+      {"path": "benchmark_suite/toolbox/pathnames.py", "lines": 39},
+      {"path": "benchmark_suite/toolbox/json_manipulation.py", "lines": 19},
+      {"path": "benchmark_suite/toolbox/benchmark_manipulation.py", "lines": 47},
+      {"path": "benchmark_suite/*/utility/report_posterior_distribution.py: find_invalid_input_coeffs in the other 9 benchmarks", "lines": 90},
+      {"path": "benchmark_suite/*/utility/cost_evaluation.py: get_ground_truth_cost in the other 9 benchmarks", "lines": 40},
+      {"path": "benchmark_suite/*/utility/read_inference_result.py: read_inference_result_json in the other 9 benchmarks", "lines": 120},
+      {"path": "benchmark_suite/QuickSort/bin/*/*/config.json (6 files)", "lines": 6},
+      {"path": "raml/LICENSE (first 40 lines) and volesti/LICENSE (first 5 lines)", "lines": 45}
+    ]
+  },
+  "excluded": [
+    {"path": "benchmark_suite/toolbox/visualization.py, visualization_relative_errors.py", "reason": "plotting only; 627 lines; no effect on Table 1 or Table 9 numbers"},
+    {"path": "benchmark_suite/toolbox/aara.py, run_experiment.py, input_data_generation.py, generate_sigma.py", "reason": "drive RaML, Stan and Volesti to produce new inference results; re-inference cannot run on this laptop (x86 Docker toolchain); 887 lines"},
+    {"path": "benchmark_suite/*/utility/config.py", "reason": "read only for imports (none) and function_name_dict; hyperparameter tables matter for re-inference, not re-scoring"},
+    {"path": "benchmark_suite/*/utility/annotated_code_cost.py, ocaml_code.py", "reason": "cost model of the stat-annotated fragment and OCaml source strings; used for the cost-gap plots, not for Table 1 or Table 9"},
+    {"path": "raml/ (91 .ml files)", "reason": "the RaML type-inference engine; out of scope for re-scoring and not buildable here without the authors' toolchain"},
+    {"path": "volesti/, volesti_raml_interface/ (651 files)", "reason": "C++ reflective HMC sampler used only during inference"},
+    {"path": "README/*.tex", "reason": "LaTeX sources of README.pdf; README.pdf from Zenodo recorded in SOURCES.md"},
+    {"path": "reviews/review_round1.md, review_round2.md", "reason": "artifact-evaluation reviews; searched by keyword only (reproducibility, hardware), not used for any number"}
+  ],
+  "open_questions": [
+    "Table 7 (MedianOfMedians) prints the same 54 numbers as Table 8 (QuickSelect). A probe on the released MedianOfMedians outputs with the authors' relative_errors code gives different values (for example Hybrid BayesWC median gap 0.25 at n = 1000 against 31.90 printed). Fig. 5's MedianOfMedians panel (axis -1 to 4) agrees with the released outputs, not with Table 7.",
+    "Soundness is judged by one leading coefficient against a threshold per benchmark (for QuickSort the quadratic coefficient must be at least 1.0). Is that the authors' intended definition for every benchmark, given that lower-order coefficients can still be below the truth at small n?",
+    "BayesWC posterior counts vary (1200 to 1600 of 4 chains x 400 draws). Are the missing draws infeasible LPs, and does the order of the saved draws preserve chain identity for a chain-block bootstrap?",
+    "The MedianOfMedians Hybrid BayesPC cell uses theta1 = 41.128 instead of the rule's 841.128 (Appendix B.2). How sensitive is its 100% sound fraction to that choice?",
+    "The ACM reference format says 26 pages; the Zenodo paper.pdf has 53 pages with appendices. Is the ACM Digital Library copy the same text with appendices as supplementary material?"
+  ]
+}

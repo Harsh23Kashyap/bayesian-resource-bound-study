@@ -1,0 +1,14 @@
+{"seed": 1, "kept": 2000, "seconds": 28.7}
+{"seed": 2, "kept": 2000, "seconds": 41.6}
+{"seed": 3, "kept": 2000, "seconds": 57.4}
+{"seed": 4, "kept": 2000, "seconds": 80.5}
+{"seed": 5, "kept": 2000, "seconds": 97.1}
+{"seed": 6, "kept": 2000, "seconds": 118.3}
+{"seed": 7, "kept": 2000, "seconds": 131.5}
+{"seed": 8, "kept": 2000, "seconds": 146.6}
+{"seed": 9, "kept": 2000, "seconds": 157.0}
+{"seed": 10, "kept": 2000, "seconds": 167.8}
+{"secondary": "level_rank_1", "seconds": 174.8}
+{"secondary": "dd_train_with_dd_only", "seconds": 174.8}
+{"secondary": "order_by_gap_n1000", "seconds": 174.8}
+{"secondary": "drop_mom_hybrid_bayespc", "seconds": 174.8}

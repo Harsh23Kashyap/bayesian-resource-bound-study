@@ -1,0 +1,58 @@
+{
+ "ran": true,
+ "command": "cd . && python3 scripts/run_amendment5_with_receipt.py main",
+ "started": "2026-12-10T19:20:51Z",
+ "finished": "2026-12-10T19:25:32Z",
+ "exit_code": 0,
+ "outputs": [
+  "results/amendment-5/main/amendment5.json",
+  "results/amendment-5/main/progress.jsonl",
+  "results/freeze-amendment-5.json",
+  "results/extension-run.v3.json",
+  "results/amendment-3/main/amendment3.json",
+  "results/amendment-3/main/progress.jsonl",
+  "results/freeze-amendment-3.json",
+  "results/extension-run.v2.json",
+  "results/amendment-2/main/amendment2.json",
+  "results/amendment-2/main/progress.jsonl",
+  "results/freeze-amendment-2.json",
+  "results/extension-run.v1.json",
+  "results/extension/main/extension.json",
+  "results/extension/main/progress.jsonl",
+  "results/reproduction/main/reproduction.json",
+  "results/extension/rerun/extension.json",
+  "results/extension/rerun/progress.jsonl",
+  "results/reproduction/rerun/reproduction.json",
+  "results/rerun.json",
+  "results/posthoc/pair-counts/pair-counts.json"
+ ],
+ "receipts": 1,
+ "receipt_files": [
+  "results/receipts/amendment5-main.json.gz"
+ ],
+ "run": "AMENDMENT-5.md, exploratory, released-output replay; 280.65 s wall time (receipt); run directly, not through prt heavy, because it is numpy bootstrap analysis under 15 minutes and 4 GB (orchestrator heavy-queue scope)",
+ "seal": "results/freeze.json, results/freeze-amendment-2.json, results/freeze-amendment-3.json and results/freeze-amendment-5.json checked intact by the runner before reading data (AMENDMENT-5 sealed 2026-12-11T00:50:43+0530, before any AMENDMENT-5 quantity was computed on released draws)",
+ "primary_readout": "BayesWC, n = 1000 soundness, mean over 7 benchmarks of |R_Q hybrid| - |R_Q data-driven| = -2.578, full 95% interval -5.569 to -0.325 (inner -2.963 to -2.134), 200,000 replicates, blocks of 50; Holm-adjusted p 0.0426 of 16 tests (raw 0.0142, not at the 1.6e-4 floor); sealed direction supported by the sealed reading rule. Control vs data-driven constant safety factor: -3.227, full 95% interval -5.398 to -1.214, Holm p 0.0041. Caveats in the output: leading-coefficient sensitivity full interval -3.036 to 0.454 crosses 0; QuickSort alone goes the other way (+0.74, Holm p 0.0017); Concat contributes -10.77 of the 7-benchmark sum of -18.04",
+ "earlier_records": [
+  {
+   "path": "results/extension-run.v3.json",
+   "sha256": "fe87b1f7ae30f36a2bb14c2945a9ccd3a792bf9bbc8044833079de83ec3c343a",
+   "note": "byte-identical copy of the AMENDMENT-3 run record (1 receipt)"
+  },
+  {
+   "path": "results/extension-run.v2.json",
+   "sha256": "cfeb3c57dc18b08c92be0f70246430655e3b95c9cb0ee79e958a614ccb602791",
+   "note": "byte-identical copy of the AMENDMENT-2 run record (1 receipt)"
+  },
+  {
+   "path": "results/extension-run.v1.json",
+   "sha256": "db3de7c56c711c52fe6f804f8795e4a07ae045b7503078f2e0e1d40d4ffd770b",
+   "note": "byte-identical copy of the sealed first run's record (5 receipts)"
+  }
+ ],
+ "outputs_sha256": {
+  "results/amendment-5/main/amendment5.json": "40675d4649ceae6122500ba3ba5df81f7ebbefd62b94737885008ef7af6a2c54",
+  "results/amendment-5/main/progress.jsonl": "a455f6991f2f042ce6cfd077559069a7a3e369a955a3c0c53eb89b15a5110e5f",
+  "results/receipts/amendment5-main.json.gz": "37cc33e387395c4cedf1f8a6a856e2cfd87523b02375a6c4b761757bccbaa826"
+ }
+}

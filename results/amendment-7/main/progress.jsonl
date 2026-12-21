@@ -1,0 +1,13 @@
+{"step": "loaded", "seconds": 0.1, "cells": 17}
+{"step": "layout check", "seconds": 0.3, "concat_hybrid_layout": "end", "lag4_cells": 3}
+{"step": "per-cell records", "seconds": 0.7}
+{"step": "C1 block 12", "seconds": 36.4, "replicates": 20000}
+{"step": "C1 block 6", "seconds": 62.4, "replicates": 10000}
+{"step": "C1 block 25", "seconds": 74.6, "replicates": 10000}
+{"step": "C1 Concat other layout", "seconds": 76.8, "replicates": 10000}
+{"step": "C2 n1000 block 12", "seconds": 118.0, "replicates": 20000}
+{"step": "C2 lead block 12", "seconds": 157.8, "replicates": 20000}
+{"step": "C2 n1000 block 6", "seconds": 187.1, "replicates": 10000}
+{"step": "C2 n1000 block 25", "seconds": 202.2, "replicates": 10000}
+{"step": "C2 n1000 Concat other layout", "seconds": 222.7, "replicates": 10000}
+{"step": "survival", "seconds": 222.7, "survive": 90, "compared": 90}

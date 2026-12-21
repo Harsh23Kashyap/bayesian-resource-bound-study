@@ -1,0 +1,566 @@
+/* Page CSS for the study: the quantile track, the charts, the application, and the few places where a
+   research page has to grow past the kit's fixed screen heights (open disclosures, enlarged text). */
+/* the page palette and type, from start.mjs brand (the accent label is the ink, not #111) */
+:root {
+  --p-bg: #e4e6e1; --p-surface: #d8dbd4; --p-ink: #1f2629; --p-muted: #4c565a;
+  --p-accent: #bfb088; --p-accent-ink: #1f2629; --p-action: #1f2629; --p-action-ink: #e4e6e1;
+  --p-inv-bg: #1f2629; --p-inv-surface: #2b3134; --p-inv-ink: #e4e6e1; --p-inv-muted: #989d9b;
+  --p-inv-accent: #bfb088; --p-inv-accent-ink: #1f2629; --p-inv-action: #bfb088; --p-inv-action-ink: #1f2629;
+  --font-display: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --font-text: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.97;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --p-bg: #1f2629; --p-surface: #2b3134; --p-ink: #e4e6e1; --p-muted: #989d9b;
+    --p-accent: #bfb088; --p-accent-ink: #1f2629; --p-action: #bfb088; --p-action-ink: #1f2629;
+    --p-inv-bg: #161c1e; --p-inv-surface: #232a2d; --p-inv-ink: #e4e6e1; --p-inv-muted: #989d9b;
+  }
+}
+:root { --sound: #416c4a; --sound-text: #34563b; --unsound: #914841; --unsound-text: #743934; --track: #7c7970; --tick: #716136; }
+.ground-inverse { --sound: #8cb794; --sound-text: #8cb794; --unsound: #e1938a; --unsound-text: #e1938a; --track: #7c7970; --tick: #bfb088; }
+@media (prefers-color-scheme: dark) {
+  :root { --sound: #8cb794; --sound-text: #8cb794; --unsound: #e1938a; --unsound-text: #e1938a; --tick: #bfb088; }
+}
+::selection { background: color-mix(in srgb, var(--accent) 45%, transparent); }
+table, .rs-bars__val, .rs-dots__val, .rs-facts dd, .rs-big { font-variant-numeric: tabular-nums; }
+.rs-mono { font-family: var(--font-mono); font-size: 0.9375rem; }
+code { font-family: var(--font-mono); font-size: 0.94em; }
+
+/* A section whose reader opened a disclosure grows instead of laying text over the next section. */
+main > section:has(details[open]) { height: auto; min-height: calc(var(--h, 1) * 100svh); }
+
+/* hero: the three saved results sit in the flow, so enlarged text makes the collage taller, never clipped */
+.rs-collage { display: flex; align-items: center; }
+.rs-collage > .ly-collage__set { position: relative; inset: auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.rs-collage .ly-piece.rs-piece { position: relative; overflow: visible; padding: 24px; display: flex; flex-direction: column; gap: 16px; background: var(--surface); }
+.rs-piece--wide { grid-column: 1 / -1; }
+.rs-piece__title { margin: 0; font-size: 0.875rem; font-weight: 500; color: var(--muted); }
+.rs-piece__note { margin: 0; font-size: 0.875rem; line-height: 1.5; color: var(--ink); }
+.rs-big { margin: 0; font: var(--display-weight) var(--t-stat)/1.1 var(--font-display); letter-spacing: -0.02em; }
+.rs-big span { display: block; margin-top: 8px; font: 400 1rem/1.4 var(--font-text); letter-spacing: 0; color: var(--ink); }
+@media (max-width: 1023px) {
+  main > .hero.hero--triptych { height: auto; min-height: 100svh; }
+  .rs-collage > .ly-collage__set { grid-template-columns: 1fr; }
+}
+@media (max-width: 639px) {
+  .rs-collage .ly-piece.rs-piece:not(.rs-piece--wide) { display: none; }
+  .rs-collage .ly-piece.rs-piece { padding: 16px; }
+}
+
+/* the quantile track: 0 at the left, 1 at the right; the shaded part holds the sound draws */
+.qtrack { display: grid; gap: 8px; }
+.qtrack__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.875rem; }
+.qtrack__head > :first-child { font-weight: 500; }
+.qtrack__rail { position: relative; height: 16px; border-radius: 8px; border: 1px solid var(--track); overflow: hidden; }
+.qtrack__sound { position: absolute; top: 0; bottom: 0; right: 0; left: calc(var(--from) * 100%); background: var(--sound); }
+.qtrack__tick { position: absolute; top: -1px; bottom: -1px; width: 4px; left: calc(var(--at) * (100% - 4px)); background: var(--tick); box-shadow: 0 0 0 2px var(--surface); }
+.qtrack__tick--unsound { background: var(--unsound); }
+
+/* sections */
+.rs-split { align-items: start; row-gap: 32px; }
+.rs-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+.rs-steps li { line-height: 1.6; }
+.rs-side { display: grid; gap: 16px; align-content: start; }
+.rs-side h3 { margin: 0; font-size: 1.25rem; font-weight: 500; }
+.rs-side p { margin: 0; line-height: 1.6; }
+.rs-small { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--ink); }
+.rs-more { margin-top: 24px; max-width: 75ch; }
+.rs-more summary { cursor: pointer; font-weight: 500; display: flex; align-items: center; }
+.rs-more p { margin: 16px 0 0; line-height: 1.6; }
+.rs-details { row-gap: 16px; align-items: start; }
+.rs-details { row-gap: 24px; }
+
+.rs-diagram { margin: 0; padding: 24px; background: var(--surface); border-radius: var(--r-lg); }
+.rs-diagram svg { width: 100%; height: auto; display: block; }
+.rs-diagram__lines path, .rs-diagram__rail line { stroke: var(--muted); }
+.rs-diagram__boxes rect { fill: var(--bg); stroke: var(--ink); stroke-width: 1.2; }
+.rs-diagram__text text { fill: var(--ink); font-family: var(--font-text); }
+.rs-diagram__rail line { stroke-width: 10; stroke-linecap: round; stroke: var(--track); }
+.rs-diagram__rail .rs-diagram__sound { stroke: var(--sound); }
+
+.rs-chart { margin: 0; padding: 24px; background: var(--surface); border-radius: var(--r-lg); display: grid; gap: 16px; }
+.rs-chart__title { margin: 0; font-size: 0.875rem; font-weight: 500; color: var(--ink); }
+.rs-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rs-bars li { display: grid; grid-template-columns: minmax(9rem, max-content) 1fr; column-gap: 16px; align-items: center; }
+.rs-bars__name { grid-row: span 2; }
+.rs-bars__row { display: grid; grid-template-columns: 6.5rem 1fr 3.5rem; gap: 8px; align-items: center; font-size: 0.8125rem; }
+.rs-bars__bar { position: relative; height: 8px; border-radius: 4px; border: 1px solid var(--track); overflow: hidden; }
+.rs-bars__bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); background: var(--bar); }
+.rs-bars__row--dd { --bar: var(--muted); }
+.rs-bars__row--hy { --bar: var(--sound); }
+.rs-bars__val { text-align: right; }
+@media (max-width: 639px) {
+  .rs-bars li { grid-template-columns: 1fr; }
+  .rs-bars__name { grid-row: auto; }
+}
+
+/* one grid for every row, the mean included: each li is a subgrid, so the lane (and its zero line) has
+   the same left edge and width in all 8 rows */
+.rs-dots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: 16px; row-gap: 8px; }
+.rs-dots li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: stretch; }
+.rs-dots li > * { display: flex; align-items: center; min-height: 24px; }
+.rs-dots__val { justify-content: flex-end; }
+.rs-dots__lane { position: relative; height: 24px; }
+.rs-dots__lane::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--track); }
+.rs-dots__lane::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--zero); border-left: 2px solid var(--muted); }
+.rs-dots__dot { position: absolute; top: 50%; width: 12px; height: 12px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--ink); z-index: 1; }
+.rs-dots__dot--mean { width: 16px; height: 16px; background: var(--accent); border: 2px solid var(--ink); }
+.rs-dots__band { position: absolute; top: 50%; height: 8px; transform: translateY(-50%); border-radius: 4px; background: color-mix(in oklab, var(--accent) 55%, transparent); }
+.rs-dots__mean { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line-strong); }
+.rs-dots__val { text-align: right; font-size: 0.875rem; }
+.rs-dots li > .rs-dots__val--mean { flex-direction: column; align-items: flex-end; justify-content: center; }
+.rs-dots__ci { font-size: 0.8125rem; color: var(--muted); white-space: nowrap; }
+.rs-dots__axis { margin: 0; font-size: 0.875rem; color: var(--ink); }
+@media (max-width: 639px) {
+  .rs-dots { grid-template-columns: minmax(0, 1fr) max-content; }
+  .rs-dots li { row-gap: 8px; }
+  .rs-dots__lane { grid-column: 1 / -1; grid-row: 2; }
+}
+
+.rs-table { overflow-x: auto; max-width: 100%; }
+.rs-table table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.rs-table th, .rs-table td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line-strong); }
+.rs-table td { text-align: right; }
+.rs-table thead th:not(:first-child) { text-align: right; }
+.rs-table:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+
+/* application */
+.rs-status { margin: 0; color: var(--muted); }
+.rs-error { display: grid; gap: 16px; justify-items: start; padding: 24px; background: var(--surface); border-radius: var(--r-md); }
+.rs-error[hidden] { display: none; }
+.rs-error p { margin: 0; }
+.rs-app { display: grid; gap: 24px; }
+.rs-app[hidden] { display: none; }
+.rs-picker { border: 0; margin: 0; padding: 0; min-width: 0; }
+.rs-picker legend { font-size: 0.875rem; font-weight: 500; color: var(--muted); padding: 0; margin-bottom: 8px; }
+.rs-picker__row { display: flex; flex-wrap: wrap; gap: 8px; }
+.rs-pick { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--track); border-radius: var(--r-btn); cursor: pointer; background: var(--bg); }
+.rs-pick input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; min-height: 0; }
+.rs-pick:has(input:checked) { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.rs-pick:has(input:focus-visible) { outline: 2px solid var(--action); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .rs-pick:hover { border-color: var(--ink); } }
+.rs-compare { display: grid; gap: 16px; }
+.rs-compare__head { display: grid; gap: 8px; justify-items: start; }
+.rs-compare__name { margin: 0; font-size: 1.25rem; font-weight: 500; }
+.rs-diff { margin: 0; }
+.rs-compare__arms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 24px; }
+.rs-arm { padding: 24px; background: var(--surface); border-radius: var(--r-lg); display: grid; gap: 16px; align-content: start; }
+.rs-arm__title { margin: 0; font-size: 1rem; font-weight: 500; }
+.rs-facts { margin: 0; font-size: 0.875rem; }
+.rs-facts > div { display: contents; }
+.rs-facts dt { color: var(--muted); }
+.rs-facts dd { margin: 0; }
+.rs-out--sound { color: var(--sound-text); font-weight: 500; }
+.rs-out--unsound { color: var(--unsound-text); font-weight: 500; }
+.rs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.rs-actions > p { flex-basis: 100%; }
+.rs-actions .btn { display: inline-flex; align-items: center; gap: 8px; }
+.rs-actions .btn[hidden] { display: none; }
+.rs-ic { width: 16px; height: 16px; flex: none; }
+.rs-legal { display: grid; gap: 8px; }
+.rs-legal p { margin: 0; font-size: 0.875rem; color: var(--muted); }
+
+/* one focus ring for every control, in the action colour of the ground it sits on */
+:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.btn.btn--primary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* the triptych's button takes the page's one button size */
+.hero--triptych .hero__cta .btn { height: var(--btn-h); font-size: 1rem; padding-inline: 24px; }
+/* the hero is one split on the page's 732 line: the headline, lead and buttons in one column on span-5,
+   the three saved results on span-6 start-7 */
+.hero--triptych .hero__cta { flex-wrap: wrap; gap: 16px; justify-content: flex-start; margin-top: var(--s-6); }
+.hero--triptych .hero__lead { hyphens: manual; }
+@media (min-width: 1024px) {
+  /* both columns start on one top line; the pair sits in the middle of the screen */
+  .hero--triptych .hero__grid { grid-template-rows: auto; align-content: center; align-items: start; }
+  .hero--triptych .hero__grid > .rs-hero-text { grid-column: 1 / span 5; grid-row: 1; align-self: start; }
+  .hero--triptych .ly-collage.rs-collage { grid-column: 7 / span 6; grid-row: 1; align-self: start; height: auto; }
+}
+@media (min-width: 640px) and (max-width: 1023px) { .hero--triptych .hero__cta .btn { width: auto; } }
+@media (max-width: 639px) { .hero--triptych .hero__cta .rs-cta-second { display: none; } }
+.rs-sumic { width: 24px; height: 24px; flex: none; margin-right: 8px; }
+.nav .nav__actions .btn { height: var(--btn-h); }
+.rs-tracks { display: grid; gap: 16px; }
+.rs-glyph { width: 100%; max-width: 240px; height: 40px; }
+.rs-glyph__axis { stroke: var(--track); stroke-width: 1; }
+.rs-glyph__one { stroke: var(--ink); stroke-width: 2; }
+.rs-glyph__band { stroke: var(--accent); stroke-width: 8; stroke-linecap: round; }
+.rs-glyph__dot { fill: var(--ink); }
+.rs-cell--sound { fill: var(--sound); }
+.rs-cell--unsound { fill: var(--unsound); }
+.rs-rows { display: grid; }
+.rs-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 8px; padding-block: 8px; border-bottom: 1px solid var(--line-strong); }
+.rs-row h3 { grid-column: 1 / span 6; grid-row: 1 / span 2; }
+.rs-row > p, .rs-row > .rs-more { grid-column: 7 / -1; }
+.rs-row h3 { margin: 0; display: flex; align-items: center; font-size: 1.25rem; font-weight: 500; }
+.rs-row p { margin: 0; line-height: 1.6; }
+.rs-row .rs-more { margin-top: 0; }
+.rs-end { margin-top: 24px; }
+@media (max-width: 1023px) { .rs-row { grid-template-columns: minmax(0, 1fr); } .rs-row h3, .rs-row > p, .rs-row > .rs-more { grid-column: 1; grid-row: auto; } }
+/* the close's moment headline: large, but on one or two lines so the footer stays one screen */
+footer.closing #close-h.mo-lt__type { font-size: clamp(2.75rem, 5.5vw, 5.5rem); max-width: 20ch; }
+.rs-more summary { display: block; list-style: none; }
+.rs-more summary::-webkit-details-marker { display: none; }
+.rs-more summary::after { content: " +"; }
+.rs-more[open] summary::after { content: " \2212"; }
+
+footer.closing .close--type .btn { align-self: start; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* tablet: these sections take one screen at least and grow with their evidence, never a half-empty second screen */
+  .hero--triptych .hero__grid { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 24px; height: auto; }
+  /* every hero block keeps its own content height: nothing shrinks under the next block */
+  .hero--triptych .hero__grid > * { flex: none; min-height: auto; }
+  .hero--triptych .hero__grid > :first-child { align-self: stretch; }
+  .closing__links .footer__col { grid-column: auto / span 4; }
+  .closing__links .grid > .span-6 { grid-column: 1 / -1; }
+  .hero--triptych .ly-collage.rs-collage { height: auto; min-height: 0; margin: 0; }
+  .hero--triptych .hero__cta { justify-content: flex-start; margin: 0; }
+}
+@media (max-width: 1023px) {
+  .rs-collage .ly-piece.rs-piece:not(.rs-piece--wide) { display: none; }
+  .rs-collage .ly-piece.rs-piece { background: transparent; padding: 0; box-shadow: none; }
+}
+@media (max-width: 639px) {
+  #rule { --hm: 2; }
+  .rs-chart, .rs-arm, .rs-diagram { padding: 16px; }
+  .rs-dots { gap: 8px; }
+}
+@media (max-width: 639px) {
+  .rs-bars__row { grid-template-columns: minmax(0, 1fr) max-content; }
+  .rs-bars__bar { grid-column: 1 / -1; grid-row: 2; }
+}
+/* the method diagram: the wide drawing from 640 up, the stacked one on a phone, so no node is ever clipped */
+.rs-diagram .rs-diagram__tall { display: none; }
+@media (max-width: 639px) {
+  .rs-diagram .rs-diagram__wide { display: none; }
+  .rs-diagram .rs-diagram__tall { display: block; max-width: 360px; margin-inline: auto; }
+}
+.skip-link:not(:focus) { width: max-content; }
+
+/* Prose reads without automatic hyphens; long identifiers may still wrap. */
+p, li, dd { hyphens: manual; overflow-wrap: break-word; }
+
+/* below 1024 the hero stacks: headline, the saved result, then the buttons */
+@media (max-width: 1023px) {
+  .hero--triptych .rs-hero-text { display: contents; }
+  .hero--triptych .rs-hero-head { order: 1; }
+  .hero--triptych .ly-collage.rs-collage { order: 2; }
+  .hero--triptych .hero__cta { order: 3; margin-top: 0; }
+}
+@media (min-width: 640px) and (max-width: 1023px) { .hero--triptych .hero__lead { max-width: 56ch; } }
+/* the Table 1 bars: when the chart is too narrow for name, label, bar and value on one line (a phone, or enlarged
+   text), the name goes above and each bar gets its own line, so no bar is squeezed to nothing */
+.rs-chart { container-type: inline-size; }
+@container (max-width: 28rem) {
+  .rs-bars li { grid-template-columns: 1fr; }
+  .rs-bars__name { grid-row: auto; }
+  .rs-bars__row { grid-template-columns: minmax(0, 1fr) max-content; }
+  .rs-bars__bar { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* hero: sound share against the share that is sound and within 4 times the true cost (a stacked share of all draws,
+   not a position on the quantile rail: cost order at n = 1000 is not leading-coefficient order) */
+.rs-shares { display: grid; gap: 16px; }
+.rs-share { display: grid; gap: 8px; }
+.rs-share__bar { position: relative; height: 16px; border-radius: 8px; border: 1px solid var(--track); overflow: hidden; }
+.rs-share__sound, .rs-share__tight { position: absolute; top: 0; bottom: 0; left: 0; }
+.rs-share__sound { width: calc(var(--s) * 100%); background: color-mix(in oklab, var(--sound) 40%, transparent); }
+.rs-share__tight { width: max(2px, calc(var(--t) * 100%)); background: var(--sound); }
+
+/* the amendment's estimands as ruled rows, each number in a sentence with its setting */
+.rs-claims { margin: 0; padding: 0; list-style: none; }
+.rs-claims > li > p { margin: 0; font-size: 1rem; line-height: 1.5; }
+.rs-claims .rows__name { font-size: 1rem; }
+
+/* per-benchmark slack: one subgrid like the dot chart, but each row carries its own 95% interval band */
+.rs-slack { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: 16px; row-gap: 8px; }
+.rs-slack li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+.rs-slack li > * { min-height: 40px; display: flex; align-items: center; }
+.rs-slack__lane { position: relative; }
+.rs-slack__lane::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--track); }
+.rs-slack__lane::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--zero); border-left: 2px solid var(--muted); }
+.rs-slack__band { position: absolute; top: 50%; height: 16px; min-width: 4px; transform: translateY(-50%); border-radius: 4px; background: color-mix(in oklab, var(--sound) 40%, transparent); border: 1px solid var(--sound); }
+.rs-slack__dot { position: absolute; top: 50%; width: 8px; height: 24px; transform: translate(-50%, -50%); border-radius: 4px; background: var(--ink); z-index: 1; }
+.rs-slack li > .rs-slack__val { flex-direction: column; align-items: flex-end; justify-content: center; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.rs-slack__ci { font-size: 0.8125rem; color: var(--muted); white-space: nowrap; }
+.rs-slack__axis { margin: 0; font-size: 0.875rem; color: var(--ink); }
+@media (max-width: 639px) {
+  .rs-slack { grid-template-columns: minmax(0, 1fr) max-content; }
+  .rs-slack__lane { grid-column: 1 / -1; grid-row: 2; min-height: 24px; }
+}
+#slack .rs-claims > li { padding-block: 12px; }
+#slack .rs-claims > li:first-child { padding-top: 0; }
+#slack .rs-slack li > * { min-height: 32px; }
+#compare .rs-app { gap: 16px; }
+/* A closed disclosure's text is not shown; take it out of layout too, so no hidden line reaches past its section. */
+details:not([open]) > :not(summary) { display: none; }
+@media (max-width: 639px) {
+  #slack .rs-slack li > * { min-height: 24px; }
+  #slack .rs-slack__lane { min-height: 16px; }
+  .rs-split { row-gap: 24px; }
+  .rs-more { margin-top: 16px; }
+}
+@media (max-width: 639px) { #slack { --hm: 2; } #slack .rs-chart { gap: 8px; } }
+
+/* Table 1 under a tightness budget */
+.qtrack__foot { margin: 0; font-size: 0.875rem; color: var(--ink); }
+/* the budget ladder: four budgets, data-driven (ink) beside hybrid (sound green), heights only */
+.rs-ladder { margin: 0; display: grid; gap: 8px; }
+.rs-ladder__plot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: end; height: 96px; border-bottom: 1px solid var(--track); }
+.rs-ladder--hero .rs-ladder__plot { height: 80px; }
+.rs-ladder__group { position: relative; height: 100%; }
+.rs-ladder__bars { display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 100%; }
+.rs-ladder__bar { width: min(24px, 40%); height: max(2px, calc(var(--v) * 100%)); border-radius: 4px 4px 0 0; }
+.rs-ladder__bar--dd { background: var(--muted); }
+.rs-ladder__bar--hy { background: var(--sound); }
+.rs-ladder__x { position: absolute; top: calc(100% + 8px); left: 0; right: 0; font-size: 0.8125rem; text-align: center; color: var(--ink); }
+.rs-ladder__key { margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.8125rem; color: var(--ink); }
+.rs-key { display: inline-flex; align-items: center; gap: 8px; }
+.rs-key::before { content: ""; width: 12px; height: 12px; border-radius: 2px; background: var(--k); }
+.rs-key--dd { --k: var(--muted); }
+.rs-key--hy { --k: var(--sound); }
+.rs-cross { font-weight: 500; }
+.rs-pickers { row-gap: 16px; }
+
+.rs-slack__dot--open { background: var(--surface); border: 2px solid var(--ink); }
+/* c* per cell: one subgrid like the other dot charts, a log axis from 1 to 1,000 with the 4-times line dashed */
+.rs-cstar { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: 16px; row-gap: 0; }
+.rs-cstar li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+.rs-cstar li > * { min-height: 24px; display: flex; align-items: center; }
+.rs-cstar__name { font-size: 0.875rem; }
+.rs-cstar__lane { position: relative; }
+.rs-cstar__lane::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--track); }
+.rs-cstar__lane::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--four); border-left: 1px dashed var(--muted); }
+.rs-cstar__band { position: absolute; top: 50%; height: 10px; min-width: 4px; transform: translateY(-50%); border-radius: 4px; background: color-mix(in oklab, var(--accent) 45%, transparent); border: 1px solid var(--accent); }
+.rs-cstar__dot { position: absolute; top: 50%; width: 10px; height: 10px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--ink); z-index: 1; }
+.rs-cstar__never .rs-cstar__dot { background: var(--surface); border: 2px solid var(--ink); }
+.rs-cstar li > .rs-cstar__val { justify-content: flex-end; gap: 8px; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.rs-cstar__ci { font-size: 0.8125rem; color: var(--muted); white-space: nowrap; }
+.rs-cstar li.rs-cstar__axisrow > * { min-height: 24px; }
+.rs-cstar__axis { position: relative; display: block; font-size: 0.8125rem; color: var(--muted); }
+.rs-cstar__axis span { position: absolute; top: 4px; transform: translateX(-50%); }
+.rs-cstar__axis span:first-child { transform: none; }
+.rs-cstar__axis span:last-child { transform: translateX(-100%); }
+.rs-cstar__note { margin: 0; font-size: 0.875rem; color: var(--ink); }
+@media (max-width: 639px) {
+  .rs-cstar { grid-template-columns: minmax(0, 1fr) max-content; }
+  .rs-cstar__lane { grid-column: 1 / -1; grid-row: 2; min-height: 16px; }
+  .rs-cstar li > * { min-height: 24px; }
+  .rs-cstar li.rs-cstar__axisrow { display: none; }
+}
+#budget .rs-chart { gap: 8px; }
+#budget .rs-chart__title { margin-bottom: 8px; }
+/* the application: the two mode panels and the ladder side by side from 1024 */
+.rs-compare__arms > .rs-ladder { padding: 24px; background: var(--surface); border-radius: var(--r-lg); align-content: start; }
+@media (min-width: 1024px) { #compare .rs-compare__arms { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.rs-collage > .ly-collage__set { align-items: stretch; }
+/* tablet: all three saved results show, two up under the wide one, so the first screen holds our result too */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .rs-collage > .ly-collage__set { grid-template-columns: 1fr 1fr; }
+  .rs-collage .ly-piece.rs-piece:not(.rs-piece--wide) { display: flex; }
+  .rs-collage .ly-piece.rs-piece { background: var(--surface); padding: 24px; }
+}
+/* a long button label wraps on the narrowest phones instead of widening the page */
+@media (max-width: 359px) { .btn { white-space: normal; height: auto; min-height: var(--btn-h); padding-block: 8px; text-align: center; } }
+@media (max-width: 639px) {
+  .rs-cstar__name { font-size: 0.8125rem; }
+  .rs-cstar li > * { min-height: 20px; }
+  .rs-cstar__lane { min-height: 12px; }
+  #compare .rs-app, #compare .rs-compare { gap: 8px; }
+  #compare .rs-compare__arms { gap: 8px; }
+  .rs-ladder__plot { height: 72px; }
+  /* phone: the long regret value (R, margin, m) takes its own line, so the count column stays narrow and the labels
+     stay on one line; tighter gaps keep the application inside two screens */
+  #compare .rs-arm { gap: 8px; }
+  #compare .rs-compare__arms > .rs-ladder { padding: 16px; }
+  #compare .rs-facts > div:last-child dd { grid-column: 1 / -1; text-align: left; }
+  .rs-pick { padding: 0 12px; font-size: 0.875rem; }
+  .rs-pick .rs-mono { font-size: 0.875rem; }
+}
+@media (max-width: 639px) { .rs-cstar { column-gap: 8px; } #budget { --hm: 2; } }
+.rs-cross .rs-compare__name { font-size: 1rem; margin-right: 8px; }
+#compare .rs-actions > p { flex-basis: auto; }
+/* from 1280 the actions sit on the page grid: the two buttons from the left line, the status lines on the 732 split line
+   (below 1280 three columns are narrower than the download button, so the row wraps instead) */
+@media (min-width: 1280px) {
+  #compare .rs-actions { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 8px; align-items: center; }
+  #compare .rs-actions > #play { grid-column: 1 / span 3; grid-row: 1; justify-self: start; }
+  #compare .rs-actions > #export { grid-column: 4 / span 3; grid-row: 1; justify-self: start; }
+  #compare .rs-actions > #playstate { grid-column: 7 / -1; grid-row: 1; }
+  #compare .rs-actions > #export-status { grid-column: 7 / -1; grid-row: 2; }
+}
+
+/* The regret lane. One subgrid like the other dot charts: 0 is the posterior's tightest sound bound, the
+   strip left of it is the unsound side, the hybrid rule's report is a green mark and the data-driven rule's an ink mark */
+.rs-regret { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: 16px; row-gap: 8px; }
+.rs-regret li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+.rs-regret li > * { min-height: 32px; display: flex; align-items: center; }
+.rs-regret__lane { position: relative; }
+.rs-regret__lane::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: var(--zero); border-radius: 4px 0 0 4px; background: color-mix(in oklab, var(--unsound) 18%, transparent); }
+.rs-regret__lane::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--zero); border-left: 2px solid var(--ink); }
+.rs-regret__mark { position: absolute; top: 50%; width: 12px; height: 12px; transform: translate(-50%, -50%); border-radius: 50%; z-index: 1; }
+.rs-regret__mark--hy { background: var(--sound); box-shadow: 0 0 0 2px var(--surface); }
+.rs-regret__mark--dd { background: var(--ink); width: 10px; height: 10px; border-radius: 2px; }
+.rs-regret__mark--off { transform: translate(-100%, -50%); background: var(--surface); border: 2px solid var(--ink); }
+.rs-regret li > .rs-regret__val { flex-direction: column; align-items: flex-end; justify-content: center; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.rs-regret__ci { font-size: 0.8125rem; color: var(--muted); white-space: nowrap; }
+.rs-regret__key { margin: 8px 0 0; }
+.rs-key--unsound { --k: color-mix(in oklab, var(--unsound) 35%, transparent); }
+.rs-regret__note { margin: 0; font-size: 0.875rem; line-height: 1.5; color: var(--ink); }
+#regret .rs-chart { gap: 8px; }
+#regret .rs-chart__title { margin-bottom: 8px; }
+@media (max-width: 639px) {
+  .rs-regret { grid-template-columns: minmax(0, 1fr) max-content; row-gap: 4px; }
+  .rs-regret__lane { grid-column: 1 / -1; grid-row: 2; min-height: 20px; }
+  .rs-regret li > * { min-height: 20px; }
+  #regret { --hm: 2; }
+}
+/* the hero's lane piece: names and marks only (values sit in #regret) */
+.rs-regret--hero li > * { min-height: 20px; }
+.rs-regret--hero { row-gap: 4px; }
+.rs-regret--hero .rs-regret__name { font-size: 0.8125rem; }
+/* the sealed rule's printed interval: a hollow band, since it carries no claimed coverage */
+.rs-dots__band--printed { background: transparent; border: 1.5px dashed var(--ink); height: 12px; }
+.rs-dots__both { padding-top: 0; }
+.rs-abs { font-family: var(--font-mono); font-size: 0.92em; }
+.rs-regret--hero { grid-template-columns: max-content minmax(0, 1fr); column-gap: 12px; }
+.rs-regret__key .rs-key--dd { --k: var(--ink); }
+/* one line per row: the difference and its interval side by side, so 7 rows fit the section's screen */
+.rs-regret li > * { min-height: 24px; }
+.rs-regret li > .rs-regret__val { flex-direction: row; align-items: baseline; justify-content: flex-end; gap: 8px; }
+#rule .rs-dots { row-gap: 4px; }
+#rule .rs-dots__mean { margin-top: 4px; padding-top: 4px; }
+
+/* the facts in each mode panel: label left, value right at every width, so a phone does not stack 8 rows into 16 */
+#compare .rs-facts { display: grid; grid-template-columns: minmax(0, 1fr) max-content; column-gap: 16px; row-gap: 8px; align-items: baseline; }
+#compare .rs-facts dt, #compare .rs-facts dd { margin: 0; line-height: 1.4; }
+#compare .rs-facts dd { text-align: right; }
+@media (max-width: 639px) { #rule .rs-dots li > * { min-height: 20px; } }
+/* the hero's lane is a picture (role img) of rows, not a list */
+.rs-regret > .rs-regret__row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+.rs-regret--hero > .rs-regret__row > * { min-height: 20px; display: flex; align-items: center; }
+/* #budget: taller c* rows from 1024 give the seven-cell chart its share of the screen (the gate warned at 24%) */
+@media (min-width: 1024px) { #budget .rs-cstar li:not(.rs-cstar__axisrow) > * { min-height: 32px; } }
+
+/* the hero's match piece and the printed Table 9 gaps on a log rule from 1 to 1000 */
+.rs-match, .rs-gaps { margin: 0; display: grid; gap: 8px; font-variant-numeric: tabular-nums; }
+.rs-match > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line-strong); }
+.rs-match > div:last-child { padding-bottom: 0; border-bottom: 0; }
+.rs-match dt, .rs-gaps dt { margin: 0; font-size: 0.875rem; color: var(--ink); }
+.rs-match dd { margin: 0; font: var(--display-weight) 1.25rem/1.2 var(--font-display); }
+.rs-gaps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rs-gaps dd { margin: 0; font: var(--display-weight) 1.25rem/1.2 var(--font-display); }
+.rs-gaprule { position: relative; height: 24px; }
+.rs-gaprule::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--track); }
+.rs-gaprule__mark { position: absolute; top: 50%; width: 8px; height: 24px; transform: translate(-50%, -50%); border-radius: 4px; background: var(--sound); }
+.rs-gaprule__mark--mid { background: var(--ink); }
+
+/* the fold lane: per benchmark set, the sensitivity range as an outline, the draws-only interval filled inside it,
+   the coverage point filled and the leading-coefficient point as an open ring; 0 is the vertical line */
+.rs-fold { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: 16px; row-gap: 8px; }
+.rs-fold li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+.rs-fold li > * { min-height: 32px; display: flex; align-items: center; }
+.rs-fold__name { font-size: 0.875rem; }
+.rs-fold__lane { position: relative; }
+.rs-fold__lane::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--track); }
+.rs-fold__lane::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--zero); border-left: 2px solid var(--ink); }
+.rs-fold__range { position: absolute; top: 50%; height: 16px; transform: translateY(-50%); border: 1.5px dashed var(--ink); border-radius: 4px; }
+.rs-fold__band { position: absolute; top: 50%; height: 8px; min-width: 4px; transform: translateY(-50%); border-radius: 4px; background: var(--sound); }
+.rs-fold__dot { position: absolute; top: 50%; width: 12px; height: 12px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--ink); z-index: 1; }
+.rs-fold__lead { position: absolute; top: 50%; width: 12px; height: 12px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--surface); border: 2px solid var(--tick); z-index: 2; }
+.rs-fold li > .rs-fold__val { flex-direction: row; align-items: baseline; justify-content: flex-end; gap: 8px; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.rs-fold__ci { font-size: 0.8125rem; color: var(--muted); white-space: nowrap; }
+.rs-fold__all { padding-bottom: 8px; border-bottom: 1px solid var(--line-strong); }
+.rs-fold__axisrow > * { min-height: 16px; }
+.rs-fold__axis { position: relative; height: 16px; font-size: 0.8125rem; color: var(--muted); }
+.rs-fold__axis span { position: absolute; transform: translateX(-50%); }
+.rs-fold__key { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.875rem; }
+.rs-key--range::before { background: transparent; border: 1.5px dashed var(--ink); }
+.rs-key--band { --k: var(--sound); }
+.rs-key--point::before { border-radius: 50%; background: var(--ink); }
+.rs-key--lead::before { border-radius: 50%; background: var(--surface); border: 2px solid var(--tick); }
+.rs-fold__note { margin: 0; font-size: 0.875rem; line-height: 1.5; color: var(--ink); }
+#influence .rs-chart { gap: 8px; }
+@media (max-width: 639px) {
+  .rs-fold { grid-template-columns: minmax(0, 1fr) max-content; row-gap: 4px; }
+  .rs-fold__lane { grid-column: 1 / -1; grid-row: 2; min-height: 20px; }
+  .rs-fold li > * { min-height: 20px; }
+  .rs-fold__axisrow > :first-child, .rs-fold__axisrow > :last-child { display: none; }
+  .rs-fold__axis { grid-column: 1 / -1; }
+  #influence { --hm: 2; }
+}
+.rs-table caption { text-align: left; padding: 0 0 8px; }
+.rs-match dd { white-space: nowrap; }
+.rs-gaprule__axis { position: relative; height: 16px; margin-top: -8px; font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rs-gaprule__axis span { position: absolute; transform: translateX(-50%); }
+.rs-gaprule__axis span:first-child { transform: none; }
+.rs-gaprule__axis span:last-child { transform: translateX(-100%); }
+.rs-fold li > * { min-height: 24px; }
+.rs-fold { row-gap: 4px; }
+.rs-fold__all { padding-bottom: 4px; margin-bottom: 4px; }
+@media (max-width: 639px) { .rs-fold li > * { min-height: 20px; } }
+@media (max-width: 639px) { #reproduction .rs-bars__row { row-gap: 4px; } #reproduction .rs-bars { gap: 4px; } }
+@media (max-width: 639px) { #slack .rs-slack li > * { min-height: 20px; } }
+/* the nav bar keeps the name on one line at 1024 (a fifth, longer nav word); #paper and #checks take two phone screens so the next heading stays out of their second tile */
+.nav__logo { white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 639px) { #paper, #checks { --hm: 2; } }
+
+/* Enlarged text. Type sizes are in rem, so text follows the reader's font-size setting.
+   The rules below hold the layout at 200% and 250% text and are inert at the default size: each max() or
+   min() resolves to the old value at a 16px root, and each container query in rem fires only when a box
+   is narrow for its text (at 16px every such box is wider than the threshold). */
+.hero--triptych h1 { font-size: min(var(--ly-h1-side), 12.5vw); }
+h2, .t-h2 { font-size: min(var(--t-h2), 10vw); }
+footer.closing #close-h.mo-lt__type { font-size: min(clamp(2.75rem, 5.5vw, 5.5rem), 14vw); }
+.nav__bar { container-type: inline-size; }
+@container (max-width: 30rem) {
+  .nav:not(.is-open) .nav__actions { display: none; }
+  .nav__logo { font-size: min(1.375rem, 6vw); }
+}
+@media (max-width: 639px) {
+  @container (max-width: 30rem) { .nav__logo { font-size: min(clamp(1rem, 4.6vw, 1.25rem), 6vw); } }
+  .hero--triptych .hero__grid { height: auto; }
+  .hero--triptych .hero__grid > * { flex-shrink: 0; }
+  .hero--triptych .ly-collage.rs-collage { flex-basis: auto; }
+}
+ul.rows { container-type: inline-size; }
+@container (max-width: 18rem) {
+  .rows > li { grid-template-columns: minmax(0, 1fr); }
+  .rows > li > .rows__value { grid-column: 1; grid-row: auto; text-align: left; max-width: none; white-space: normal; }
+}
+@container (max-width: 16rem) {
+  .rs-cstar, .rs-fold, .rs-dots, .rs-regret, .rs-slack { grid-template-columns: minmax(0, 1fr); }
+  :is(.rs-cstar, .rs-fold, .rs-dots, .rs-regret, .rs-slack) li > * { grid-column: 1; grid-row: auto; }
+  :is(.rs-cstar__ci, .rs-fold__ci, .rs-dots__ci, .rs-regret__ci, .rs-slack__ci) { white-space: normal; }
+  :is(.rs-cstar, .rs-fold, .rs-dots, .rs-regret, .rs-slack) li > :is(.rs-cstar__val, .rs-fold__val, .rs-dots__val, .rs-regret__val, .rs-slack__val) { justify-content: flex-start; align-items: flex-start; text-align: left; }
+}
+.rs-gaprule__axis { height: max(16px, 2em - 10px); }
+.rs-cstar li.rs-cstar__axisrow > .rs-cstar__axis { min-height: max(24px, 2em - 4px); }
+/* the hero's two small pieces on a tablet page under 24rem (200% text; 42rem at the default size): the gap rule
+   keeps its end labels and the three gaps stack. A phone shows only the wide piece. */
+@media (min-width: 640px) {
+  @container page (max-width: 24rem) {
+    .rs-gaprule__axis span:not(:first-child, :last-child) { display: none; }
+    .rs-gaps { grid-template-columns: minmax(0, 1fr); }
+  }
+}
+.rs-ladder__key:not(.rs-regret__key) { margin-top: max(32px, 2em + 4px); }
+/* a page column under 18rem (250% text on a phone; 288px at the default size, narrower than any phone tested):
+   a long name may break inside a word, blocks no longer set their column's minimum width, label and value
+   pairs stack, and buttons wrap their words */
+.wrap { container: page / inline-size; }
+@container page (max-width: 18rem) {
+  p, li, dd, dt, summary, label, legend, h3 { overflow-wrap: anywhere; }
+  :is(.span-5, .span-6, .span-7, .rs-app, .rs-compare, .rs-compare__head, .rs-compare__arms, .rs-arm, .rs-side, .rs-chart) > * { min-width: 0; }
+  .pair-list, #compare .rs-facts { grid-template-columns: minmax(0, 1fr); }
+  #compare .rs-facts dd { text-align: left; }
+  .btn, .hero--triptych .hero__cta .btn, .nav .nav__actions .btn { white-space: normal; height: auto; min-height: 44px; padding-block: 8px; }
+}
+
+/* The saved comparison grows with its content on shorter desktop windows. */
+main > #compare { height: auto; min-height: 100svh; }
+main > #compare > .wrap { height: auto; }

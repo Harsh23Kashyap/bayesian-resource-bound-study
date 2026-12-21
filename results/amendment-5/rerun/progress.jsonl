@@ -1,0 +1,8 @@
+{"step": "loaded", "seconds": 0.0}
+{"step": "point values", "seconds": 0.2}
+{"step": "primary bootstrap", "seconds": 216.4, "replicates": 200000}
+{"step": "block sensitivity 25", "seconds": 243.1}
+{"step": "block sensitivity 100", "seconds": 260.3}
+{"step": "lead-coefficient sensitivity", "seconds": 280.8}
+{"step": "holm and primary readout", "seconds": 280.8}
+{"step": "ess and block counts", "seconds": 281.4}

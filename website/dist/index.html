@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en" data-type="product" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Hybrid AARA reproduction study</title>
+<link rel="preload" href="/static/manrope-latin-wght-normal-B6Sd7_ZV.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="A re-scoring of the released posterior samples of bounds from Pham, Saad and Hoffmann: Table 1, Table 9 and the appendix, then exploratory diagnostics.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hybrid AARA reproduction study">
+<meta property="og:description" content="Table 1 and Table 9 re-scored from the released outputs, an appendix erratum, and a delete-one check of a quantile rule on 7 benchmarks.">
+<meta property="og:image" content="https://harsh-bayesian-resource-bounds.dhruv249983.chatgpt.site/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#e4e6e1">
+<meta name="site-kind" content="tech">
+<meta name="page-type" content="product">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/moments/liquid-type/moment.js">
+  <script type="module" crossorigin src="/static/main-Bp4SZmy3.js"></script>
+  <link rel="modulepreload" crossorigin href="/static/index-BnoragkI.js">
+  <link rel="stylesheet" crossorigin href="/static/index-DGZdd5vg.css">
+  <link rel="stylesheet" crossorigin href="/static/main-Cy7ucx6t.css">
+<link rel="canonical" href="https://harsh-bayesian-resource-bounds.dhruv249983.chatgpt.site/">
+</head>
+<body>
+<!-- type: product (site-kind tech)
+     deal: hero triptych, nav nav-centre, close close-type, footer footer-columns, rhythm dark-band, buttons solid, mark ring, grounds none
+     moments: liquid-type in the close
+     hero pieces are the paper's own results -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo" href="#main"><span class="mark" data-mark="ring" aria-hidden="true"></span>Hybrid AARA study</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#paper">Paper</a></div>
+      <div class="nav__item"><a class="nav__link" href="#reproduction">Reproduction</a></div>
+      <div class="nav__item"><a class="nav__link" href="#regret">Regret</a></div>
+      <div class="nav__item"><a class="nav__link" href="#influence">Influence</a></div>
+      <div class="nav__item"><a class="nav__link" href="#checks">Checks</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#compare">Compare the two modes</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="span-5 rs-hero-text">
+        <div class="rs-hero-head">
+        <h1 id="hero-h">Hybrid AARA reproduction study</h1>
+        <p class="hero__lead" data-enter-media>Pham, Saad and Hoffmann combine static analysis with Bayesian inference, so a cost bound comes as a distribution. We re-scored their released samples and asked when one bound is safe to act on.</p>
+        </div>
+        <div class="hero__cta"><a class="btn btn--primary" href="#compare">Compare the two modes<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary rs-cta-second" href="#reproduction">See the Table 1 match</a></div>
+      </div>
+      <div class="ly-collage span-6 start-7 rs-collage">
+        <div class="ly-collage__set is-on">
+          <div class="ly-piece rs-piece rs-piece--wide ui ui-study">
+            <p class="rs-piece__title">What Table 1 counts: QuickSort, BayesWC</p>
+            <div class="rs-tracks" role="img" aria-label="Quantile tracks for QuickSort BayesWC: the sound draws are the top 4.0% of 1596 data-driven draws and the top 96.0% of 1562 hybrid draws; re-scored, 64 of 1,596 and 1,500 of 1,562 draws are sound.">
+            <div class="qtrack" data-mode="data-driven">
+              <div class="qtrack__head"><span>Data-driven</span><span>4.0% sound, of 1596 draws</span></div>
+              <div class="qtrack__rail" aria-hidden="true"><span class="qtrack__sound" style="--from: 0.96"></span></div>
+              <p class="qtrack__foot">Re-scored: 64 of 1,596 draws sound</p>
+            </div>
+            <div class="qtrack" data-mode="hybrid">
+              <div class="qtrack__head"><span>Hybrid</span><span>96.0% sound, of 1562 draws</span></div>
+              <div class="qtrack__rail" aria-hidden="true"><span class="qtrack__sound" style="--from: 0.04"></span></div>
+              <p class="qtrack__foot">Re-scored: 1,500 of 1,562 draws sound</p>
+            </div>
+            </div>
+            <p class="rs-piece__note">Table 1 prints 4% and 96%; re-scoring the released outputs gives the same, and all 51 cells match.</p>
+          </div>
+          <div class="ly-piece rs-piece ui ui-study">
+            <p class="rs-piece__title">What exact re-scoring of the released outputs matched</p>
+            <dl class="rs-match">
+              <div><dt>Table 1 cells</dt><dd>51 of 51</dd></div>
+              <div><dt>QuickSort Table 9 numbers</dt><dd>54 of 54</dd></div>
+              <div><dt>Appendix gap percentiles</dt><dd>351 of 351</dd></div>
+            </dl>
+            <p class="rs-piece__note">Scored with code written from the paper's definitions; no new inference was run.</p>
+          </div>
+          <div class="ly-piece rs-piece ui ui-study">
+            <p class="rs-piece__title">Table 9, QuickSort hybrid BayesWC gap at n = 1000</p>
+            <div class="rs-gaprule" role="img" aria-label="Relative gaps at the 5th, 50th and 95th percentiles, 5.07, 60.66 and 610.58, on a log scale from 1 to 1000, as printed and as re-scored.">
+              <span class="rs-gaprule__mark" style="left: 23.50%"></span>
+              <span class="rs-gaprule__mark rs-gaprule__mark--mid" style="left: 59.43%"></span>
+              <span class="rs-gaprule__mark" style="left: 92.86%"></span>
+            </div>
+            <div class="rs-gaprule__axis" aria-hidden="true"><span style="left: 0%">1</span><span style="left: 33.33%">10</span><span style="left: 66.67%">100</span><span style="left: 100%">1000</span></div>
+            <dl class="rs-gaps">
+              <div><dt>5th</dt><dd>5.07</dd></div>
+              <div><dt>50th</dt><dd>60.66</dd></div>
+              <div><dt>95th</dt><dd>610.58</dd></div>
+            </dl>
+            <p class="rs-piece__note">A gap of 5.07 is a bound 6.07 times the true cost.</p>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="paper" aria-labelledby="paper-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="paper-h">How Hybrid AARA builds a bound</h2>
+        <p>The method, in the order the paper runs it (Sections 5 and 6).</p>
+      </div>
+      <div class="grid rs-split">
+        <ol class="rs-steps span-6">
+          <li><strong>Static part.</strong> Conventional AARA types the program and turns its cost into linear constraints on polynomial coefficients.</li>
+          <li><strong>Measured part.</strong> A fragment marked <code>Raml.stat</code> is run on sample inputs; Bayesian inference fits its cost (BayesWC on worst-case costs, BayesPC on the coefficients).</li>
+          <li><strong>Joint bound.</strong> Each posterior draw fixes one linear program, and its solution is one bound for the whole program, so the output is a distribution of bounds.</li>
+          <li><strong>Soundness.</strong> Table 1 counts a draw as sound when its leading coefficient is at least the true one. Our extensions also read coverage at n = 1000: the bound at the paper's largest input size is at least the true cost there. That second definition was named after the counts were seen, and every number below says which one it uses.</li>
+          <li><strong>Evaluation.</strong> Each method runs in data-driven and hybrid mode on every benchmark. Table 1 reports the fraction of sound bounds; the appendix gap tables (Tables 2 to 11) report how far the bounds sit above the true cost at the 5th, 50th and 95th percentiles.</li>
+        </ol>
+        <figure class="rs-diagram span-6 start-7" aria-labelledby="diagram-label">
+          <svg class="rs-diagram__wide" viewBox="0 0 560 360" role="img" aria-labelledby="diagram-label">
+            <title id="diagram-label">The program splits into a part AARA analyses and a part measured at run time; Bayesian inference on the measurements and the AARA constraints meet in one linear program per posterior draw, giving a distribution of bounds.</title>
+            <g fill="none" stroke-width="1.5" class="rs-diagram__lines">
+              <path d="M150 84 L230 60"/><path d="M150 96 L230 150"/>
+              <path d="M378 60 L430 160"/><path d="M378 150 L430 172"/>
+              <path d="M490 210 L490 250"/>
+            </g>
+            <g class="rs-diagram__boxes">
+              <rect x="20" y="60" width="130" height="60" rx="10"/>
+              <rect x="230" y="30" width="148" height="60" rx="10"/>
+              <rect x="230" y="120" width="148" height="60" rx="10"/>
+              <rect x="400" y="150" width="150" height="60" rx="10"/>
+              <rect x="400" y="250" width="150" height="80" rx="10"/>
+            </g>
+            <g class="rs-diagram__text" font-size="14">
+              <text x="85" y="95" text-anchor="middle">OCaml program</text>
+              <text x="304" y="56" text-anchor="middle">AARA: linear</text>
+              <text x="304" y="74" text-anchor="middle">constraints</text>
+              <text x="304" y="146" text-anchor="middle">Raml.stat costs:</text>
+              <text x="304" y="164" text-anchor="middle">Bayesian posterior</text>
+              <text x="475" y="176" text-anchor="middle">one LP</text>
+              <text x="475" y="194" text-anchor="middle">per draw</text>
+              <text x="475" y="282" text-anchor="middle">distribution</text>
+              <text x="475" y="300" text-anchor="middle">of bounds</text>
+            </g>
+            <g class="rs-diagram__rail">
+              <line x1="412" y1="316" x2="538" y2="316"/>
+              <line x1="436" y1="316" x2="538" y2="316" class="rs-diagram__sound"/>
+            </g>
+          </svg>
+          <svg class="rs-diagram__tall" viewBox="0 0 320 430" role="img" aria-labelledby="diagram-label-tall">
+            <title id="diagram-label-tall">The program splits into a part AARA analyses and a part measured at run time; Bayesian inference on the measurements and the AARA constraints meet in one linear program per posterior draw, giving a distribution of bounds.</title>
+            <g fill="none" stroke-width="1.5" class="rs-diagram__lines">
+              <path d="M130 60 L80 110"/><path d="M190 60 L240 110"/>
+              <path d="M80 170 L130 230"/><path d="M240 170 L190 230"/>
+              <path d="M160 290 L160 330"/>
+            </g>
+            <g class="rs-diagram__boxes">
+              <rect x="85" y="10" width="150" height="50" rx="10"/>
+              <rect x="8" y="110" width="145" height="60" rx="10"/>
+              <rect x="167" y="110" width="145" height="60" rx="10"/>
+              <rect x="85" y="230" width="150" height="60" rx="10"/>
+              <rect x="85" y="330" width="150" height="90" rx="10"/>
+            </g>
+            <g class="rs-diagram__text" font-size="14">
+              <text x="160" y="40" text-anchor="middle">OCaml program</text>
+              <text x="80" y="136" text-anchor="middle">AARA: linear</text>
+              <text x="80" y="154" text-anchor="middle">constraints</text>
+              <text x="240" y="136" text-anchor="middle">Raml.stat costs:</text>
+              <text x="240" y="154" text-anchor="middle">Bayesian posterior</text>
+              <text x="160" y="256" text-anchor="middle">one LP</text>
+              <text x="160" y="274" text-anchor="middle">per draw</text>
+              <text x="160" y="362" text-anchor="middle">distribution</text>
+              <text x="160" y="380" text-anchor="middle">of bounds</text>
+            </g>
+            <g class="rs-diagram__rail">
+              <line x1="97" y1="400" x2="223" y2="400"/>
+              <line x1="121" y1="400" x2="223" y2="400" class="rs-diagram__sound"/>
+            </g>
+          </svg>
+        </figure>
+      </div>
+      <details class="rs-more">
+        <summary>Methods in the paper, in more detail</summary>
+        <p>BayesWC models the worst-case cost at each input size with a Weibull likelihood and draws worst-case costs from the posterior predictive, truncated below at the largest observed cost; each draw defines one linear program. BayesPC places the prior directly on the bound's coefficients and samples them with reflective Hamiltonian Monte Carlo inside the polytope that the data and the AARA constraints define. Appendix B.2 sets one BayesPC scale by hand for MedianOfMedians in hybrid mode; dropping that cell leaves the sealed held-out rule's mean at &minus;0.501.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="reproduction" aria-labelledby="repro-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="repro-h">Table 1 and Table 9, re-scored from the released outputs</h2>
+        <p>We re-scored the released posterior samples of bounds (commit 2020254), with no new inference: all 51 Table 1 cells and all 18 QuickSort Table 9 cells match.</p>
+      </div>
+      <div class="grid rs-split">
+        <figure class="rs-chart span-6 ui ui-study" aria-labelledby="bars-title">
+          <p class="rs-chart__title" id="bars-title">Sound share of BayesWC draws, leading coefficient</p>
+          <div class="rs-chart__body" data-chart="bars"></div>
+        </figure>
+        <div class="span-6 start-7 rs-side">
+          <h3>QuickSort gap at n = 1000</h3>
+          <p>Hybrid BayesWC gaps of 5.07, 60.66 and 610.58 at the 5th, 50th and 95th percentiles; 54 numbers match to two decimals.</p>
+          <h3>Table 7 repeats Table 8</h3>
+          <p>In the 53-page Zenodo paper.pdf, Table 7 (MedianOfMedians) repeats Table 8 (QuickSelect) on 54 of 54 numbers. The released samples give Hybrid BayesWC gaps of &minus;0.27, 0.25 and 3.04 at n = 1000, against 2.48, 31.90 and 328.10 printed. A copying slip is the candidate explanation until the GitHub files are checked against the Zenodo copy.</p>
+          <details class="rs-more">
+            <summary>The appendix audit</summary>
+            <p>The scorer imports none of the authors' code. Tables 2, 3, 4, 6, 8, 9 and 11 match the released draws on 351 of 351 gap percentiles in a separately implemented check: the same producer wrote both implementations, and the second imports none of the first. Table 10 (Round) matches 27 of 27 in the producer's record and is outside the 351; Table 5 (EvenOddTail) has no closed-form worst case here, so only the identical-number check applies to it. Among the parsed values of the other appendix tables no other exact duplicate was found (Tables 2 and 6 share 9 numbers, the Opt rows, and Tables 2 and 11 share 1).</p>
+            <p>Copies used: paper.pdf from Zenodo record 10.5281/zenodo.10937074, 53 pages with appendices A to C, sha256 3a0ba59b8b22 (Table 1 on p. 19, Table 9 on p. 47), and the released outputs at commit 202025425d37 of the authors' GitHub repository (153 files). Whether the Zenodo Docker image holds byte-identical files was not checked, so every number on this page is pinned to that commit.</p>
+            <p>On Concat BayesWC the bound the sealed rule picks (leading-coefficient order) at n = 1000 is about 2,200 times the true cost for hybrid and 2,600 times for data-driven. That is the selected bound only: 98 of 1,200 hybrid draws and 7 of 1,600 data-driven draws are leading-coefficient sound and within 4 times the true cost (99 and 18 under coverage at n = 1000). Table 4 prints a data-driven BayesWC median gap of 931.52 there, so these loose bounds are on the paper's own scale.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="budget" aria-labelledby="budget-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="budget-h">Table 1 under a tightness budget</h2>
+        <p>Table 1 counts a bound as sound however loose it is. Beside the reproduction, an exploratory re-estimate of a contrast first seen in the second amendment: BayesWC draws that are sound and within c times the true cost at n&nbsp;=&nbsp;1000.</p>
+      </div>
+      <div class="grid rs-split">
+        <div class="span-5 rs-side">
+          <ul class="rows rs-claims">
+            <li><span class="rows__name">QuickSort, leading coefficient</span><span class="rows__value">18 of 1,562 vs 55 of 1,596</span><p>Sound and within 4 times, though 1,500 of 1,562 hybrid draws are sound; difference &minus;0.0229 (nominal 95% range &minus;0.0330 to &minus;0.0134).</p></li>
+            <li><span class="rows__name">Same cell, coverage at n = 1000</span><span class="rows__value">28 of 1,562 vs 60 of 1,596</span><p>Difference &minus;0.0197 (nominal 95% range &minus;0.0310 to &minus;0.0088); hybrid catches up from c of about 5.5.</p></li>
+            <li><span class="rows__name">One released run per cell</span><span class="rows__value">14 of 32 blocks</span><p>Under the leading coefficient the 18 hybrid draws fall in 14 of 32 blocks of 50 (effective sample size 1,599); no interval covers a fresh inference seed.</p></li>
+          </ul>
+          <details class="rs-more">
+            <summary>The full note</summary>
+            <p>Leading coefficient, the readout this amendment fixed: ratio 0.33 (0.18 to 0.54), and hybrid catches up from c of about 6.1 (95% range 5.2 to 7.4, on 18 qualifying hybrid draws). That is close to what the paper already implies: printed Table 9 gives a hybrid 5th-percentile gap of 5.07, a bound 6.07 times the true cost. The new part is the data-driven side: 55 of its 64 sound draws are within 4 times the true cost. Its 55 draws sit in 26 of 32 blocks (effective sample size 1,532). Under coverage at n = 1000, c* is about 5.5 (4.7 to 6.5). The chart prints each c* and its range as recorded, to two decimals; on cells with few qualifying draws the second decimal carries no information.</p>
+            <p>Hybrid is never behind at any budget (c* = 1) on 3 of 7 BayesWC cells under coverage at n = 1000 and 2 of 7 under the leading coefficient. The third amendment's record also holds Holm-adjusted p values over each 70-test version (14 cells, BayesPC included); they are percentile-bootstrap sign proportions whose calibration for short, dependent samples is not shown, and no conclusion here rests on them.</p>
+            <p>On Concat BayesPC, described only, 0 of 200 hybrid draws are within 4 times the true cost against 44 of 200 data-driven, c* 461, with effective sample sizes of 23.7 and 88.2.</p>
+            <p>Every range here is a nominal block-bootstrap range for Monte Carlo error over the stored draws of the one released MCMC run per cell (blocks of 50 or 25 draws, 20,000 replicates), and none covers a fresh inference seed, another benchmark set or other hyperparameters. A second implementation's first record did not pass: 19 of 21 checks passed and 2 Monte Carlo comparisons failed, every exact check among the passes. With tolerances widened after that failure it passes 21 of 21 and rejects 19 of 19 planted corruptions; a clean rerun matches 19,548 of 19,548 leaf fields.</p>
+            <p>The stored draws interleave 4 chains. A bootstrap that resamples blocks of 12 iterations inside each chain (20,000 replicates) keeps every range in this section on the same side of 0, and every c* range on the same side of 1; the QuickSort leading-coefficient c* range 5.22 to 7.41 becomes 5.22 to 7.62. By chain, the 18 hybrid QuickSort draws within 4 times the true cost split 9, 1, 5 and 3, and c* chain by chain runs from 5.49 to 6.96.</p>
+            <p>Resolution limits: 6 of 14 BayesWC mode cells store fewer than the configured 1,600 draws, so their chain labels are exact only up to the first dropped draw; 42 point ratios are 0 over 0 and read as undefined; 624 draw and threshold pairs lie within the 1e-9 equality tolerance of finite-size soundness.</p>
+          </details>
+        </div>
+        <figure class="rs-chart span-6 start-7 ui ui-study" aria-labelledby="cstar-title">
+          <p class="rs-chart__title" id="cstar-title">Crossover c* per BayesWC cell, coverage at n = 1000, nominal 95% ranges: the budget from which hybrid is at least data-driven</p>
+          <div class="rs-chart__body" data-chart="cstar"></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="regret" aria-labelledby="regret-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="regret-h">Quantile-rule regret on 7 BayesWC benchmarks</h2>
+        <p>Exploratory. With q calibrated on the other 6 benchmarks, R = log(s / m) is the distance from each mode's report s to that mode's own best sampled sound draw m.</p>
+      </div>
+      <div class="grid rs-split">
+        <div class="span-5 rs-side">
+          <ul class="rows rs-claims">
+            <li><span class="rows__name">The paper's leading coefficient</span><span class="rows__value">&minus;1.18</span><p>Mean <span class="rs-abs">|R|</span> 1.84 hybrid, 3.02 data-driven; t p 0.069 and Wilcoxon p 0.109 over the 7 as units, so inconclusive. With QuickSelect dropped, +0.24.</p></li>
+            <li><span class="rows__name">Coverage at n = 1000, post hoc</span><span class="rows__value">&minus;2.58</span><p>1.27 against 3.85; t p 0.13 and Wilcoxon p 0.078, so inconclusive. Draws-only &minus;2.97 to &minus;2.13, conditional: 4,309 of 100,000 replicates are a failure state.</p></li>
+            <li><span class="rows__name">Safe reports, coverage at n = 1000</span><span class="rows__value">6 of 7</span><p>Max-u calibration fixes this count in both modes. Safe slack 1.74 hybrid, 4.19 data-driven; unsafe shortfall &minus;0.32 and &minus;1.59.</p></li>
+          </ul>
+          <details class="rs-more">
+            <summary>The full note</summary>
+            <p>Leading coefficient: t interval &minus;2.49 to 0.13 and exact sign test p 0.45 with 5 of 7 negative; with QuickSelect dropped, +0.24 has a draws-only range of &minus;1.77 to 0.28, so its sign is undetermined. Coverage at n = 1000: t interval &minus;6.19 to 1.04. The failure state is a replicate where some resampled cell has no sound draw; it is always the sparse data-driven QuickSelect cell (845 of 20,000 replicates under the leading coefficient). Safe slack and unsafe shortfall are mean log(s / T) over the 6 safe and the 1 unsafe quantile-rule report of each mode.</p>
+            <p>R is a distance to each mode's own best sampled sound draw; it says nothing about the user's resource cost, and it weighs an unsafe shortfall the same as slack. m is set per mode and depends on how many draws a cell stores. The quantile q is calibrated on the 6 training benchmarks' true costs, so the rule assumes a labelled calibration corpus; on the held-out benchmark the true cost only scores s and sets m. The draws-only range resamples stored draws in blocks of 50, each benchmark once, and is conditional on the 95,691 of 100,000 replicates where every cell has a sound draw; the benchmark-resampled range, &minus;5.57 to &minus;0.33, is a sensitivity range, because the 7 benchmarks are the authors' choice. Neither covers a fresh inference seed. Resampling blocks of 12 iterations inside each of the 4 interleaved chains instead gives &minus;2.965 to &minus;2.111, with 933 of 20,000 replicates undefined. The small-sample tests treat the 7 benchmarks as exchangeable units, though each one helps fit the rule that scores the others.</p>
+            <div class="rs-table" role="region" aria-label="m and signed margin per benchmark" tabindex="0">
+              <table>
+                <caption class="rs-small">Coverage at n = 1000: m per mode, then the signed margin log(s / T) of each quantile-rule report</caption>
+                <thead><tr><th scope="col">Benchmark</th><th scope="col">m hybrid</th><th scope="col">m data-driven</th><th scope="col">Margin hybrid</th><th scope="col">Margin data-driven</th></tr></thead>
+                <tbody data-table="margins"></tbody>
+              </table>
+            </div>
+            <p>Hybrid m is above data-driven m on 4 of 7 benchmarks. Over all 7 the mean margin is 1.45 for hybrid (&minus;0.32 to 3.33) and 3.36 for data-driven (&minus;1.59 to 13.43, the maximum on Concat).</p>
+            <div class="rs-table" role="region" aria-label="Mean absolute regret by mode and rule" tabindex="0">
+              <table>
+                <caption class="rs-small">Mean <span class="rs-abs">|R|</span> over 7 BayesWC benchmarks, coverage at n = 1000, conditional draws-only 95% ranges</caption>
+                <thead><tr><th scope="col">Rule</th><th scope="col">Hybrid</th><th scope="col">Data-driven</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Calibrated quantile</th><td>1.27 (1.16 to 1.33)</td><td>3.85 (3.39 to 4.20)</td></tr>
+                  <tr><th scope="row">Safety factor on the median</th><td>1.50 (1.43 to 1.53)</td><td>4.50 (4.43 to 4.62)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Within the safety-factor rule, hybrid minus data-driven is &minus;2.99 (&minus;3.14 to &minus;2.93). The control, the hybrid quantile rule minus the data-driven safety factor (k = 76.8 on 6 of 7 benchmarks, set by the QuickSelect training median), is &minus;3.23 (conditional draws-only &minus;3.39 to &minus;3.15; sensitivity range &minus;5.40 to &minus;1.23); for it the t interval is &minus;6.13 to &minus;0.33 (p 0.034) and Wilcoxon p 0.078. The safety-factor rule reports k times the median, which need not be a stored draw, so a report with R below 0 is not always unsound; here every such report is also below the true cost.</p>
+            <p>Per benchmark, hybrid is closer on 5 of 7 (fifth-amendment draws-only 95% ranges below 0, with m = 1 where a resampled cell had no sound draw); QuickSort goes the other way, +0.74 (0.41 to 1.24), and QuickSelect's range includes 0, +0.70 (&minus;0.19 to 1.04). Concat contributes &minus;10.77 of the 7-benchmark sum of &minus;18.04: there the data-driven rule at q 0.998 reports a bound 676,936 times the true cost, a single tail draw, against a best covering draw of 1.25 times. The data-driven quantile sits at 0.998 because QuickSelect has 3 covering draws of 1,600; data-driven u runs from 0.011 (Concat) to 0.998, against 0 to 0.287 for hybrid.</p>
+            <p>Each rule reports exactly 1 unsound bound of 7 in every replicate (hybrid on MedianOfMedians, data-driven on QuickSelect), an order-statistic identity that carries no evidence. The fifth amendment set m = 1 in the 8,498 of 200,000 replicates with a cell that had no sound draw; the sixth reports those as a failure state (4.3% under coverage at n = 1000). Operating curve, described only: the hybrid quantile is sound on 7 of 7 from q 0.29 (mean <span class="rs-abs">|R|</span> 1.23), the data-driven quantile on at most 6 of 7 at any q from 0.01 to 0.99, and at a common q of 0.99 mean <span class="rs-abs">|R|</span> is 3.97 for hybrid and 2.82 for data-driven.</p>
+            <p>BayesPC is described only: mean <span class="rs-abs">|R|</span> is 0.51 for hybrid and 1.17 for data-driven, with the data-driven rule at q 1.000 unsound on 3 of 7, on effective sample sizes of log(bound / true cost) from 5.9 (hybrid MedianOfMedians, 300 draws) to 88.2 (data-driven Concat). A second implementation of the fifth amendment passes 20 of 20 checks, rejects 20 of 20 planted corruptions and gives &minus;5.575 to &minus;0.339 in its own random stream; its clean rerun matches 4,086 of 4,086 leaf fields.</p>
+          </details>
+        </div>
+        <figure class="rs-chart span-6 start-7 ui ui-study" aria-labelledby="regret-title">
+          <p class="rs-chart__title" id="regret-title">Regret R = log(s / m) per benchmark at n = 1000, both rules, and the difference in <span class="rs-abs">|R|</span></p>
+          <div class="rs-chart__body" data-chart="regret"></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="influence" aria-labelledby="influence-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="influence-h">Delete-one influence on 7 benchmarks</h2>
+        <p>The regret diagnostic with one benchmark dropped and both rules refitted on the other 5 training benchmarks per fold: exploratory and post-outcome, coverage at n&nbsp;=&nbsp;1000 unless a line says leading coefficient.</p>
+      </div>
+      <div class="grid rs-split">
+        <div class="span-5 rs-side">
+          <ul class="rows rs-claims">
+            <li><span class="rows__name">Folds that stay below 0</span><span class="rows__value">7 of 7</span><p>From &minus;1.21 (drop Concat) to &minus;3.68 (drop MedianOfMedians), each conditional draws-only range below 0; folds share 5 of 6 benchmarks, so they are not independent checks.</p></li>
+            <li><span class="rows__name">Sensitivity ranges that reach 0</span><span class="rows__value">3 of 7</span><p>Drop Concat (upper end 0.040), drop QuickSelect (0.619) and drop InsertionSort2 (0.0012).</p></li>
+            <li><span class="rows__name">Leading coefficient, QuickSelect dropped</span><span class="rows__value">+0.24</span><p>Draws-only &minus;1.77 to 0.28: under the paper's own definition the sign is undetermined.</p></li>
+          </ul>
+          <details class="rs-more">
+            <summary>The full note</summary>
+            <p>Dropping QuickSelect moves the data-driven q from 0.998 to 0.956 (0.885 when QuickSort is held out) and the contrast to &minus;1.34 (draws-only &minus;1.53 to &minus;1.22); held-out QuickSort's data-driven report then falls below the true cost (log(s/T) &minus;0.72). Every fold has 5 of 6 safe reports for each mode and rule, again fixed by max-u calibration. Dropping Concat gives &minus;1.21, the same as plain arithmetic on the per-benchmark values, because Concat never sets q or the K factor.</p>
+            <p>Leading-coefficient m: the fifth amendment set m to rho at rank k, which need not be the smallest rho among leading-coefficient-sound draws, so its &minus;1.40 (&minus;3.04 to 0.45) is superseded. With m fixed (6 of 14 cells change), the contrast over all 7 is &minus;1.18, conditional draws-only &minus;2.38 to &minus;0.90 (19,155 of 20,000 replicates defined; 845 are a failure state), benchmark-resampled &minus;3.32 to &minus;0.30, t-test p 0.069 and Wilcoxon p 0.109.</p>
+            <p>Blocks of 25 and 100 draws move the interval ends by at most 0.018 (draws-only) and 0.072 (benchmark-resampled) over 8 benchmark sets and 3 contrasts; at each block length, 0 of 48 intervals change whether they include 0. A second implementation passes 15 of 15 checks, rejects 20 of 20 planted corruptions and gives &minus;2.966 to &minus;2.130 in its own stream (producer &minus;2.966 to &minus;2.129); a clean rerun from a fresh clone and a no-cache venv matches 6,810 of 6,810 leaf fields.</p>
+          </details>
+        </div>
+        <figure class="rs-chart span-6 start-7 ui ui-study" aria-labelledby="folds-title">
+          <p class="rs-chart__title" id="folds-title">Difference in mean <span class="rs-abs">|R|</span> per benchmark set, coverage at n = 1000</p>
+          <div class="rs-chart__body" data-chart="folds"></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rule" aria-labelledby="rule-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="rule-h">The sealed held-out rule and Table 1</h2>
+        <p>The hybrid BayesWC bound averages 0.61 times the data-driven one. Its bootstrap broke the protocol, so the printed interval, 0.049 to 78.5, has no claimed coverage.</p>
+      </div>
+      <div class="grid rs-split">
+        <figure class="rs-chart span-6 ui ui-study" aria-labelledby="dots-title">
+          <p class="rs-chart__title" id="dots-title">log(hybrid bound / data-driven bound) per held-out benchmark, with the mean, the printed interval and the both-sound interval</p>
+          <div class="rs-chart__body" data-chart="dots"></div>
+        </figure>
+        <div class="span-6 start-7 rs-side">
+          <h3>Counts per arm, out of 7</h3>
+          <div class="rs-table" role="region" aria-label="Counts per arm" tabindex="0">
+            <table>
+              <thead><tr><th scope="col">Arm</th><th scope="col">Sound</th><th scope="col">Unsound</th><th scope="col">Fallback</th></tr></thead>
+              <tbody data-table="counts"></tbody>
+            </table>
+          </div>
+          <p class="rs-small">Setting u to 1 minus the printed Table 1 fraction agrees with the sealed records on 28 of 28 at each of 2 level ranks, so these counts were fixed before the rule ran.</p>
+          <details class="rs-more">
+            <summary>The full note</summary>
+            <p>q is the largest unsound fraction among the other 6 benchmarks. The u values alone predict 56 of 56 outcomes (4 arms, 2 levels, 7 benchmarks); the largest q difference from the printed table is 0.0003. The sealed hypothesis, hybrid looser with the interval's lower end above log 1.25 = 0.223, is not supported. At the second-largest training fraction the mean log ratio is +0.27, so the sign flips with the level.</p>
+            <p>The bootstrap deviates from PROTOCOL.md Methods 5: its outer step drew as many values as there are reporting benchmarks, from those only, where Methods 5 resamples the 7; a validator with a different outer step gave an upper end of 4.25, against 4.36 for the sealed run. In log units the printed interval is &minus;3.02 to 4.36, and its estimand changes across replicates, since in 902 of 20,000 replicates only QuickSelect is paired.</p>
+            <p>Beside it, the fixed-denominator interval: over the 5 benchmarks where both sealed BayesWC bounds are sound, with each quantile fixed, the hybrid bound is on average 0.33 times the data-driven one (mean log ratio &minus;1.11), nominal 95% range &minus;3.88 to 0.045 (ratio 0.021 to 1.05) at blocks of 50, with upper ends 0.038 and 0.008 at blocks of 25 and 100: inconclusive, close to the line.</p>
+            <p>Precision heuristic: the 7 per-benchmark values have a standard deviation of 2.58, so a t interval assuming independence would exclude 0 only for a mean beyond about 2.39; it is a rough half-width, and no power calculation was made.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="slack" aria-labelledby="slack-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="slack-h">Soundness and slack on 7 benchmarks</h2>
+        <p>The second amendment, frozen before it ran: leading-coefficient soundness on each benchmark's BayesWC draws, bounds read at n = 1000. Slack among sound draws conditions on the truth, so it describes the draws.</p>
+      </div>
+      <div class="grid rs-split">
+        <div class="span-5 rs-side">
+          <ul class="rows rs-claims">
+            <li><span class="rows__name">Sound share, hybrid minus data-driven</span><span class="rows__value">0.29 to 0.98</span><p>Larger for hybrid on 7 of 7 BayesWC benchmarks; every interval excludes 0.</p></li>
+            <li><span class="rows__name">Median slack of sound draws, QuickSort</span><span class="rows__value">+3.51</span><p>Log units, 95% interval 3.29 to 3.75, on 1,500 and 64 sound draws.</p></li>
+            <li><span class="rows__name">Same q 0.90, both sound</span><span class="rows__value">1.42 times</span><p>0.235 to 2.38 over 5 benchmarks: inconclusive.</p></li>
+            <li><span class="rows__name">Same q 0.90, all 7</span><span class="rows__value">9.4 times</span><p>95% interval 0.86 to 86.7 includes 1: inconclusive over benchmarks.</p></li>
+          </ul>
+          <details class="rs-more">
+            <summary>The full note</summary>
+            <p>QuickSelect gives +3.05 on 3 sound data-driven draws of 1,600; 479 of 10,000 replicates had none and were dropped, so no interval is given for it. The other 5 run from &minus;0.57 (Concat) to +0.42 (MapAppend). Within 1.25 times the true cost, data-driven is ahead on MapAppend (&minus;0.26) and InsertionSort2 (&minus;0.14); from 10 times upward hybrid is higher on 7 of 7.</p>
+            <p>At q 0.90 data-driven is unsound on QuickSort and QuickSelect, so the same-quantile ratio still mixes slack with soundness. Over all 7 the ratio is 21.0 at q 0.50 (0.54 to 235) and 9.7 at q 0.95 (0.49 to 91.5); every full interval includes 1, and only the draws-only intervals exclude it. BayesPC at q 0.90 gives 2.98 on the 4 benchmarks where both bounds happen to be sound, described only, in cells with effective sample sizes as low as 6 and 7.</p>
+            <p>Every interval comes from 10,000 block-bootstrap replicates. Refitting the whole rule in every replicate: data-driven BayesWC is 6 sound and 1 unsound in 9,570 of 10,000 replicates and falls back on 6 in 430; hybrid BayesWC is 6 sound and 1 unsound in all 10,000; data-driven BayesPC falls back on 7 of 7 in all 10,000. The second implementation's own bootstrap stream puts the both-sound upper end at 0.106, 0.065 and 0.082 for blocks of 25, 50 and 100 draws, and 0 of 56 BayesWC per-benchmark interval conclusions change with block length.</p>
+          </details>
+        </div>
+        <figure class="rs-chart span-6 start-7 ui ui-study" aria-labelledby="slack-title">
+          <p class="rs-chart__title" id="slack-title">Median log(bound / true cost) of sound BayesWC draws, n = 1000: hybrid minus data-driven, 95% intervals (QuickSelect: point only)</p>
+          <div class="rs-chart__body" data-chart="slack"></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="compare" aria-labelledby="app-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="app-h">Compare the two modes</h2>
+        <p>Pick a benchmark and a method.</p>
+      </div>
+      <p id="status" class="rs-status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+      <div id="error" class="rs-error" hidden>
+        <p id="error-text">The saved results did not load. Check the connection and press Retry.</p>
+        <button id="retry" class="btn btn--secondary" type="button">Retry</button>
+      </div>
+      <div id="app" class="rs-app" hidden>
+        <div class="rs-pickers grid">
+          <fieldset class="rs-picker span-12">
+            <legend>Benchmark</legend>
+            <div class="rs-picker__row" data-picker></div>
+          </fieldset>
+          <fieldset class="rs-picker span-12">
+            <legend>Method</legend>
+            <div class="rs-picker__row" data-method></div>
+          </fieldset>
+        </div>
+        <div class="rs-compare" data-compare></div>
+        <div class="rs-actions">
+          <button id="play" class="btn btn--secondary" type="button"><svg class="rs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><span>Step through all 14</span></button>
+          <button id="export" class="btn btn--primary" type="button"><svg class="rs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>Download this record</span></button>
+          <p id="playstate" class="rs-small" aria-live="polite">Stepping is paused.</p>
+        </div>
+        <p id="export-status" class="rs-small" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="checks" aria-labelledby="checks-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="checks-h">Checks on the Hybrid AARA study</h2>
+      </div>
+      <div class="rs-rows">
+        <div class="rs-row">
+          <h3><svg class="rs-sumic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Reruns and validators for 5 amendments</h3>
+          <p>For all 5 amendments a second implementation passes every check and a clean rerun matches every compared field; two first validation records did not pass and are kept.</p>
+          <details class="rs-more">
+            <summary>The full note</summary>
+            <p>Second implementation, then clean rerun: the seventh amendment 15 of 15 checks and 8,281 of 8,281 fields; the sixth 15 of 15 and 6,810 of 6,810; the fifth 20 of 20 and 4,086 of 4,086; the third 21 of 21 and 19,548 of 19,548; the second 30 of 30 and 7,251 of 7,251.</p>
+            <p>All 51 Table 1 cells match. Round and EvenOddTail are scored on the linear coefficient with thresholds 1 and 2, the same constants as the authors' find_invalid_input_coeffs; their 6 cells match.</p>
+            <p>A clean rerun from a fresh clone and a no-cache environment reproduced all 994 reproduction fields and all 587 compared extension leaf fields exactly (the run-time field is not compared). The first separately implemented validation failed on a validator bug (35 of 36 checks); the fixed validator passes 36 of 36 checks and rejects 13 of 13 corrupted inputs. Ten bootstrap seeds of 2000 replicates each were run; per-seed interval ends vary by 0.24 log units at the lower end and 0.08 at the upper end. Doubled bootstrap blocks give a full interval of &minus;3.00 to 4.33.</p>
+            <p>The third and seventh amendments each passed only after a first record that did not pass, and both first records are kept. The seventh's passed 14 of 15 checks: 1 of 210 bootstrap endpoints failed on an exact float comparison one unit in the last place apart, and 15 of 16 planted corruptions were rejected. A validator-only fix written after that failure, the eighth amendment, passes 15 of 15 and rejects 16 of 16. Its clean rerun starts from a fresh clone at commit 202025425d37db2bcb84af010278cbfaa1158102 and a fresh no-cache venv, timings excluded.</p>
+            <p>The earlier validator kept 3,931 of 4,000 bootstrap replicates: its outer step drew 7 benchmark slots and averaged only those that report, so 69 replicates had no reporting benchmark and 104 of its 173 single-pair replicates were kept, which gives its upper end of 4.25. That is a different estimand for replicates that lose pairs, so the gap comes from the definition.</p>
+          </details>
+        </div>
+        <div class="rs-row">
+          <h3><svg class="rs-sumic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>Chain layout and draw retention in 17 BayesWC cells</h3>
+          <p>The 4 chains are stored interleaved; a bootstrap inside each chain keeps 90 of 90 earlier ranges. Table 1 divides by kept draws, fewer than 1,600 in 7 of 17 cells.</p>
+          <details class="rs-more">
+            <summary>The full note</summary>
+            <p>Read from the artifact code before the seventh amendment was sealed: BayesWC calls PyStan 3 with random_seed 1, which interleaves its 4 chains draw by draw; a draw whose linear program is infeasible is dropped, and the merge step reverses the list. In a cell that keeps all 1,600 draws, stored draw i is chain (1599 &minus; i) mod 4 at iteration (1599 &minus; i) div 4, so a block of 400 stored draws is a quarter of iteration time, not a chain. Only ZAlgorithm hybrid shows the interleaving in its stored-order autocorrelations: lag 4 is 0.314 and lag 8 is 0.198, and its multi-chain effective sample size of the leading coefficient is 507 of 1,600 against 1,607 from the single-sequence estimate. The other 16 cells stay at or under 0.067 in absolute value over lags 1 to 12.</p>
+            <p>The chain-stratified bootstrap (blocks of 12 iterations inside each chain, 20,000 replicates) keeps 42 of 42 rows from the third amendment and 48 of 48 from the sixth on the same side of 0, or for c* the same status on containing 1. Width ratios, new over old, are 0.87 to 1.22 for the third, and 0.96 to 1.09 (coverage at n = 1000) and 1.00 to 1.03 (leading coefficient) for the sixth. Blocks of 6 and 25 iterations and the 3-chain Concat hybrid layout keep every row too. Rank-normalised split R-hat over 8 half-chains is at most 1.0046, none above the conventional 1.01; Wilson 95% intervals with n set to the multi-chain effective sample size move by at most 0.0020 per end.</p>
+            <p>Per-chain Table 1 fractions under leading-coefficient soundness stay close: QuickSort hybrid 0.951 to 0.977 over the 4 chain labels, QuickSort data-driven 0.030 to 0.050, Concat hybrid 0.953 to 0.980; the widest spread over the 17 cells is 0.053 (ZAlgorithm data-driven).</p>
+            <p>Draw retention: every printed Table 1 BayesWC fraction divides the sound draws by the kept draws. Over the configured 1,600, with each dropped draw read as no bound at one end and as sound at the other, Concat hybrid, 96.7% (1,160 of 1,200), would lie between 72.5% and 97.5%; MapAppend hybrid, 100% (1,520 of 1,520), between 95.0% and 100%; QuickSort hybrid, 96.0% (1,500 of 1,562), between 93.75% and 96.1%; the other 4 cells move by less than 1 point. BayesPC stores half the configured draws in all 17 cells (200 of 400; MedianOfMedians hybrid 300 of 600), not traced in code, and gets no chain analysis. The sealed text of the seventh amendment says 6 of 17 cells keep fewer than 1,600 draws; the run shows 7 of 17, and the sealed file is not edited.</p>
+          </details>
+        </div>
+        <div class="rs-row">
+          <h3><svg class="rs-sumic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg>Secondary analyses on 7 benchmarks</h3>
+          <p>The second-largest training fraction gives a mean log ratio of +0.27, so the sign depends on the level. Dropping the hand-set cell leaves the held-out mean at &minus;0.501.</p>
+          <details class="rs-more">
+            <summary>The full note</summary>
+            <p>Using the second-largest training fraction gives a mean log ratio of +0.27, with 5 sound and 2 unsound of 7 in both BayesWC arms; 2 is again the most the rule can report at that level. Dropping the hand-set MedianOfMedians BayesPC cell, or adding the 3 data-driven-only benchmarks to training, leaves the held-out mean at &minus;0.501. Ordering draws by predicted cost at n = 1000, u is the smallest k/M from which every draw in that order is sound: data-driven BayesWC Concat has an unsound highest-cost draw, so that arm falls back on 6 of 7 and is sound only on Concat (one pair, log ratio &minus;7.93), while hybrid BayesWC is sound on 7 of 7. Post hoc: in 902 of 20,000 replicates only QuickSelect is paired; over the 19,098 replicates with all 7 pairs the interval is &minus;3.04 to 1.30.</p>
+          </details>
+        </div>
+        <div class="rs-row">
+          <h3><svg class="rs-sumic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Limits of the released-output replay</h3>
+          <p>One released MCMC run per cell, 7 benchmarks chosen by the authors, no new inference: a re-scoring of released outputs. The extension does not meet a confirmatory bar.</p>
+          <details class="rs-more">
+            <summary>The full note</summary>
+            <p>One released MCMC run per cell: the bootstrap resamples blocks of stored draws and says nothing about new inference seeds. The BayesPC chains mix slowly: lag-1 autocorrelation of the leading coefficient is &minus;0.35 to 0.95 with effective sample sizes of 6 to 137, as low as 6 of 300 draws for hybrid MedianOfMedians; in BayesWC it is &minus;0.03 to 0.01, with 1,070 to 1,677. These are single-sequence estimates in stored order, which interleaves 4 chains, so they run across chains. So inferential claims are made for BayesWC only, and BayesPC is shown as description. Without QuickSort, the development slice scored before the protocol was sealed, the held-out mean is &minus;0.78. Data-driven BayesPC falls back on 7 of 7 held-out benchmarks, because 3 training benchmarks have no sound draw in that arm, so there is no BayesPC paired result. The authors' packaged path for fresh inference is an x86 Docker image, which is out of scope here. Its toolchain (OCaml 4.06.0, core v0.11.3, Intel oneAPI MKL, an x86-64 Clp 1.17.9 binary and PyStan 3) does not fit this laptop natively, the Stan seed is fixed at 1 in the source, and no native install was attempted.</p>
+            <p>The extension does not meet a confirmatory bar: the only sealed hypothesis failed, every positive result comes from amendments written after outcomes were seen, both implementations of each analysis come from the same producer, and there are no new inference seeds. Not yet run: fresh BayesWC and BayesPC inference with a new seed (the next step, on an x86-64 Linux machine: build the authors' Docker image, change the fixed Stan seed, rerun QuickSort BayesWC and compare it with the released QuickSort first), a byte comparison of the GitHub files with the Zenodo copy, and a trace of why BayesPC stores half its configured draws.</p>
+          </details>
+        </div>
+        <div class="rs-row">
+          <h3><svg class="rs-sumic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Sources for Hybrid AARA</h3>
+          <p>The paper, its Zenodo artifact (CC BY 4.0), and this site's fonts, page system and icons.</p>
+          <details class="rs-more">
+            <summary>The full note</summary>
+            <p>Paper: <a class="link" href="https://doi.org/10.1145/3656380">Pham, Saad and Hoffmann, PACMPL, PLDI 2024, DOI 10.1145/3656380</a>. Artifact: <a class="link" href="https://doi.org/10.5281/zenodo.10937074">Zenodo record 10937074</a> (CC BY 4.0) and the authors' GitHub repository, which has no licence file, so its files are not copied here. Fonts: Manrope and JetBrains Mono, SIL Open Font License 1.1. Page system: tasteskill (MIT). Icons: Lucide (ISC).</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head" data-moment="liquid-type">
+        <h2 id="close-h" class="mo-lt__type">Export a cell record</h2>
+        <p>Each record includes the data hash and its claim ids; tools/check_export.py accepts it or says why not.</p>
+      </div>
+      <a class="btn btn--primary" href="#compare">Compare the two modes<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#main"><span class="mark" data-mark="ring" aria-hidden="true"></span>Hybrid AARA study</a>
+          <p class="footer__lede">An exact re-scoring of released outputs, then exploratory diagnostics of a quantile carried over from other programs.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Study</h3><ul><li><a href="#paper">Paper</a></li><li><a href="#reproduction">Reproduction</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Result</h3><ul><li><a href="#budget">Budget</a></li><li><a href="#regret">Regret</a></li><li><a href="#influence">Influence</a></li><li><a href="#rule">Rule</a></li><li><a href="#slack">Slack</a></li><li><a href="#compare">Application</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Checks</h3><ul><li><a href="#checks">Limits</a></li><li><a href="https://doi.org/10.1145/3656380">Paper DOI</a></li><li><a href="https://github.com/Harsh23Kashyap/bayesian-resource-bound-study">Code and saved evidence</a></li><li><a href="https://github.com/Harsh23Kashyap/bayesian-resource-bound-study/archive/refs/heads/main.zip">Download source ZIP</a></li><li><a href="licenses/NOTICE.txt">Third-party notices</a></li></ul></div>
+      </div>
+      <div class="footer__legal rs-legal">
+        <p>An independent study of "Robust Resource Bounds with Static Analysis and Bayesian Inference" (Pham, Saad and Hoffmann); not affiliated with or endorsed by its authors.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="#compare">Compare the two modes</a>
+</nav>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+</body>
+</html>

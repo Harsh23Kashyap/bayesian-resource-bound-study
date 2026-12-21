@@ -1,0 +1,18 @@
+{"step": "cell MapAppend/bayeswc", "seconds": 47.6}
+{"step": "cell Concat/bayeswc", "seconds": 85.2}
+{"step": "cell InsertionSort2/bayeswc", "seconds": 132.6}
+{"step": "cell QuickSort/bayeswc", "seconds": 181.0}
+{"step": "cell QuickSelect/bayeswc", "seconds": 223.3}
+{"step": "cell MedianOfMedians/bayeswc", "seconds": 277.5}
+{"step": "cell ZAlgorithm/bayeswc", "seconds": 323.9}
+{"step": "cell MapAppend/bayespc", "seconds": 331.2}
+{"step": "cell Concat/bayespc", "seconds": 337.0}
+{"step": "cell InsertionSort2/bayespc", "seconds": 345.0}
+{"step": "cell QuickSort/bayespc", "seconds": 352.7}
+{"step": "cell QuickSelect/bayespc", "seconds": 359.8}
+{"step": "cell MedianOfMedians/bayespc", "seconds": 374.6}
+{"step": "cell ZAlgorithm/bayespc", "seconds": 382.6}
+{"step": "holm and block sensitivity", "seconds": 382.6}
+{"step": "headline and table", "seconds": 382.6}
+{"step": "G printed Table 1 rule", "seconds": 382.6}
+{"step": "H records", "seconds": 382.8}

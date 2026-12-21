@@ -1,0 +1,173 @@
+{
+ "validator": "validate/validate_amendment7.py",
+ "amendment": "AMENDMENT-7.md",
+ "inputs": {
+  "results/amendment-7/main/amendment7.json": "4cc1aa2cea1d2bf81df2aa94ad7243a7077f37fb38b4e06376d98edf82c88013"
+ },
+ "raw_inputs": {
+  "root": "private/src/hybrid_aara_artifact/benchmark_suite",
+  "files": 153,
+  "input_digest": "889d7b59e3da1ba7c5389af6c8225ca1cb06bba113f0c6b2f9a16cd8b5cc48de"
+ },
+ "imports": [
+  "validate/validate_hybrid.py",
+  "validate/validate_amendment2.py",
+  "validate/validate_amendment3.py",
+  "validate/validate_amendment5.py",
+  "validate/validate_amendment6.py",
+  "toolkit prt.integrity (seal check)"
+ ],
+ "bootstrap_replicates_validator": 20000,
+ "seed0": 2026121490,
+ "main_layout": "end",
+ "tolerances": {
+  "exact": "relative 1e-09",
+  "rhat_ess": "relative 1e-06",
+  "bootstrap": "endpoint position within 4.0 SE plus 2 / R of 0.025 or 0.975, or inside the validator's 1.5th to 3.5th (96.5th to 98.5th) percentile for lattice-valued shares and c*"
+ },
+ "passed": false,
+ "checks": [
+  {
+   "name": "6 seals intact (PROTOCOL, AMENDMENT-2, -3, -5, -6, -7)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "input digest of the 153 released files equals the producer's",
+   "ok": true,
+   "detail": "153, 889d7b59e3da1ba7"
+  },
+  {
+   "name": "A: cells with 1,600 draws, lag-4 cells, Concat hybrid rule and main layout recomputed",
+   "ok": true,
+   "detail": "10 full cells; lag4 ['InsertionSort2/hybrid', 'QuickSelect/hybrid', 'ZAlgorithm/hybrid']; Concat lag3 largest False; layout end"
+  },
+  {
+   "name": "A: rank-normalised ACF at lags 1 to 12, 17 cells, both variables",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "B: every exact leaf of 17 cells plus the other Concat hybrid layout (counts, shares, u, chain and quarter tables, retention, 1,600-draw range, Wilson intervals, layout)",
+   "ok": true,
+   "detail": "1129 leaves; []"
+  },
+  {
+   "name": "B: split R-hat, quarter R-hat, multi-chain and single-sequence ESS within 1e-06 relative",
+   "ok": true,
+   "detail": "0 differ; []"
+  },
+  {
+   "name": "BayesPC stored and configured draw counts, 17 cells",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "56 point S and F(4) counts equal the AMENDMENT-3 record",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "c* on all draws, each chain and each quarter, 7 benchmarks x 2 versions",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "largest split R-hat per variable: cell, value and defined-cell count",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "survival table: side, width ratio, c* status, undefined counts and replicate totals from the recorded intervals (blocks 12, 6, 25 and the other Concat layout)",
+   "ok": true,
+   "detail": "246 rows; []"
+  },
+  {
+   "name": "primary: survive and compared counts at L = 12",
+   "ok": true,
+   "detail": "90 of 90"
+  },
+  {
+   "name": "replicates, blocks and seed base as sealed (20,000 main, 10,000 sensitivity; L = 12, 6, 25; seeds from 2026121401)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C1 at L = 12: 7 benchmarks x 2 versions x 7 intervals, producer endpoints inside the validator's own chain-stratified distribution (20000 replicates)",
+   "ok": false,
+   "detail": "210 endpoints; [('Concat', 'n1000', 'cstar', 2.095074544462718, 0.05065)]; 15 s"
+  },
+  {
+   "name": "C2 at L = 12, versions n1000 and lead: 8 sets x 3 contrasts, endpoints by percentile position and undefined shares within 4 SE (20000 replicates)",
+   "ok": true,
+   "detail": "48 intervals; []; 57 s"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: QuickSort hybrid draws reversed in stored order",
+   "rejected": true
+  },
+  {
+   "name": "reorder: two adjacent InsertionSort2 hybrid draws swapped",
+   "rejected": true
+  },
+  {
+   "name": "membership: first stored ZAlgorithm hybrid draw removed",
+   "rejected": true
+  },
+  {
+   "name": "label flip: Concat hybrid and data-driven cells swapped",
+   "rejected": true
+  },
+  {
+   "name": "score change: one MapAppend data-driven leading coefficient set to 0.5",
+   "rejected": true
+  },
+  {
+   "name": "record: QuickSort hybrid S/lead count + 1",
+   "rejected": true
+  },
+  {
+   "name": "record: Concat hybrid retention 1.0",
+   "rejected": true
+  },
+  {
+   "name": "record: QuickSort hybrid per-chain counts permuted",
+   "rejected": true
+  },
+  {
+   "name": "record: ZAlgorithm hybrid split R-hat of lead_coef + 0.01",
+   "rejected": true
+  },
+  {
+   "name": "record: Concat hybrid main layout relabelled 'three'",
+   "rejected": true
+  },
+  {
+   "name": "record: survival of QuickSort/lead diff_S flipped to false",
+   "rejected": true
+  },
+  {
+   "name": "record: primary survive 90 changed to 89",
+   "rejected": true
+  },
+  {
+   "name": "record: 1,600-draw range of Concat hybrid S/lead narrowed",
+   "rejected": true
+  },
+  {
+   "name": "record: QuickSort c* per-quarter order reversed",
+   "rejected": true
+  },
+  {
+   "name": "record: QuickSort lead C1 c* upper endpoint times 1.5 (interval changed, survival row not)",
+   "rejected": false
+  },
+  {
+   "name": "record: input digest changed",
+   "rejected": true
+  }
+ ],
+ "seconds": 63.2
+}

@@ -1,0 +1,22 @@
+{
+ "superseded": [
+  {
+   "record": "extension-validation.json",
+   "superseded_by": "amendment-1-validation.json",
+   "amendment": "AMENDMENT-1.md",
+   "reason": "validator bug: it compared fallback records key by key and flagged the producer's null q and log ratio as differences in the data-driven BayesPC arm (7 fallbacks, all outcomes equal); the fixed validator passes 36 of 36 checks and rejects 13 of 13 corruptions"
+  },
+  {
+   "record": "amendment-3-validation.json",
+   "superseded_by": "amendment-4-validation.json",
+   "amendment": "AMENDMENT-4.md",
+   "reason": "validator tolerances too tight for the bootstrap resolution: 19 of 21 checks passed, every exact check passed (1,400 point values, Holm from the producer's p values, headline, G, H), 19 of 19 corruptions rejected; the two failures were Monte Carlo comparisons in 200- and 300-draw BayesPC cells (24 endpoints, largest share gap 0.0100 against 0.006) and 13 Holm decisions at the 350-test replicate floor (producer adjusted p 0.032 to 0.041); a second validator stream differs from the first by as much (0.0133). Tolerances widened after the failure, disclosed in AMENDMENT-4.md; the second record passes 21 of 21 and rejects 19 of 19"
+  },
+  {
+   "record": "amendment-7-validation.json",
+   "superseded_by": "amendment-8-validation.json",
+   "amendment": "AMENDMENT-8.md",
+   "reason": "validator comparison bug, written after the failure and disclosed in AMENDMENT-8.md: 14 of 15 checks passed and every exact check passed (1,129 cell leaves, R-hat and ESS 0 differ, survival table, 90 of 90); 1 of 210 C1 endpoints failed because the Concat n = 1000 lower c* endpoint was compared by exact float equality and the same jump point differs in the last bit (2.095074544462718 against 2.0950745444627175); 15 of 16 corruptions were rejected, the missed one a changed c* interval because the survival check skipped the c* width ratio. The second record (equality at 1e-9 relative, c* width ratio checked; same seeds and replicates) passes 15 of 15 and rejects 16 of 16"
+  }
+ ]
+}

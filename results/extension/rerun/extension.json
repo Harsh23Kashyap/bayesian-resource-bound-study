@@ -1,0 +1,1060 @@
+{
+ "input_files": 153,
+ "input_sha256": "889d7b59e3da1ba7c5389af6c8225ca1cb06bba113f0c6b2f9a16cd8b5cc48de",
+ "protocol": "PROTOCOL.md (sealed)",
+ "reps": 2000,
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "blocks": {
+  "bayeswc": 50,
+  "bayespc": 25
+ },
+ "arms": {
+  "data_driven/bayeswc": {
+   "MapAppend": {
+    "q": 0.998125,
+    "outcome": "sound",
+    "log_ratio": 2.084640629246859
+   },
+   "Concat": {
+    "q": 0.998125,
+    "outcome": "sound",
+    "log_ratio": 7.855558370792026
+   },
+   "InsertionSort2": {
+    "q": 0.998125,
+    "outcome": "sound",
+    "log_ratio": 3.7009175254340807
+   },
+   "QuickSort": {
+    "q": 0.998125,
+    "outcome": "sound",
+    "log_ratio": 1.969202310901545
+   },
+   "QuickSelect": {
+    "q": 0.9598997493734336,
+    "outcome": "unsound",
+    "log_ratio": -1.5698467348199254,
+    "failure_multiple": 0.1
+   },
+   "MedianOfMedians": {
+    "q": 0.998125,
+    "outcome": "sound",
+    "log_ratio": 1.975946577032704
+   },
+   "ZAlgorithm": {
+    "q": 0.998125,
+    "outcome": "sound",
+    "log_ratio": 1.9834025442292031
+   }
+  },
+  "hybrid/bayeswc": {
+   "MapAppend": {
+    "q": 0.2872340425531915,
+    "outcome": "sound",
+    "log_ratio": 0.5959915726749948
+   },
+   "Concat": {
+    "q": 0.2872340425531915,
+    "outcome": "sound",
+    "log_ratio": 7.704748524409093
+   },
+   "InsertionSort2": {
+    "q": 0.2872340425531915,
+    "outcome": "sound",
+    "log_ratio": 0.45188077260359777
+   },
+   "QuickSort": {
+    "q": 0.2872340425531915,
+    "outcome": "sound",
+    "log_ratio": 3.1530802445711954
+   },
+   "QuickSelect": {
+    "q": 0.2872340425531915,
+    "outcome": "sound",
+    "log_ratio": 2.7763510852481734
+   },
+   "MedianOfMedians": {
+    "q": 0.04125,
+    "outcome": "unsound",
+    "log_ratio": -0.3206069545035109,
+    "failure_multiple": 0.011111111111111112
+   },
+   "ZAlgorithm": {
+    "q": 0.2872340425531915,
+    "outcome": "sound",
+    "log_ratio": 0.1286438455573488
+   }
+  },
+  "data_driven/bayespc": {
+   "MapAppend": {
+    "q": null,
+    "outcome": "fallback",
+    "log_ratio": null
+   },
+   "Concat": {
+    "q": null,
+    "outcome": "fallback",
+    "log_ratio": null
+   },
+   "InsertionSort2": {
+    "q": null,
+    "outcome": "fallback",
+    "log_ratio": null
+   },
+   "QuickSort": {
+    "q": null,
+    "outcome": "fallback",
+    "log_ratio": null
+   },
+   "QuickSelect": {
+    "q": null,
+    "outcome": "fallback",
+    "log_ratio": null
+   },
+   "MedianOfMedians": {
+    "q": null,
+    "outcome": "fallback",
+    "log_ratio": null
+   },
+   "ZAlgorithm": {
+    "q": null,
+    "outcome": "fallback",
+    "log_ratio": null
+   }
+  },
+  "hybrid/bayespc": {
+   "MapAppend": {
+    "q": 0.425,
+    "outcome": "sound",
+    "log_ratio": 0.9961475074985234
+   },
+   "Concat": {
+    "q": 0.425,
+    "outcome": "sound",
+    "log_ratio": 5.328182399869396
+   },
+   "InsertionSort2": {
+    "q": 0.0,
+    "outcome": "unsound",
+    "log_ratio": -0.15041226005622158,
+    "failure_multiple": 0.007407407407407408
+   },
+   "QuickSort": {
+    "q": 0.425,
+    "outcome": "sound",
+    "log_ratio": 1.6773486187789077
+   },
+   "QuickSelect": {
+    "q": 0.425,
+    "outcome": "sound",
+    "log_ratio": 0.8945114883753676
+   },
+   "MedianOfMedians": {
+    "q": 0.425,
+    "outcome": "sound",
+    "log_ratio": 0.17695702105825648
+   },
+   "ZAlgorithm": {
+    "q": 0.425,
+    "outcome": "sound",
+    "log_ratio": 0.9026390877375167
+   }
+  }
+ },
+ "counts": {
+  "data_driven/bayeswc": {
+   "sound": 6,
+   "unsound": 1,
+   "fallback": 0
+  },
+  "hybrid/bayeswc": {
+   "sound": 6,
+   "unsound": 1,
+   "fallback": 0
+  },
+  "data_driven/bayespc": {
+   "sound": 0,
+   "unsound": 0,
+   "fallback": 7
+  },
+  "hybrid/bayespc": {
+   "sound": 6,
+   "unsound": 1,
+   "fallback": 0
+  }
+ },
+ "primary": {
+  "method": "bayeswc",
+  "per_benchmark_log_ratio_diff": {
+   "MapAppend": -1.4886490565718642,
+   "Concat": -0.15080984638293238,
+   "InsertionSort2": -3.249036752830483,
+   "QuickSort": 1.1838779336696503,
+   "QuickSelect": 4.346197820068099,
+   "MedianOfMedians": -2.296553531536215,
+   "ZAlgorithm": -1.8547586986718543
+  },
+  "mean_log_ratio_diff": -0.5013903046079428,
+  "pairs": 7,
+  "ratio": 0.6056879832657873,
+  "interval95_full": [
+   -3.022167983862392,
+   4.362482395447207
+  ],
+  "interval95_inner": [
+   -1.6778472262828774,
+   4.362482395447207
+  ],
+  "ratio_interval95_full": [
+   0.048695532711925886,
+   78.45164089839828
+  ],
+  "per_seed": {
+   "1": {
+    "full": [
+     -3.00954304920436,
+     4.349874320820452
+    ],
+    "inner": [
+     -1.6895941400938346,
+     4.349874320820452
+    ],
+    "kept": 2000
+   },
+   "2": {
+    "full": [
+     -3.139371509412789,
+     4.360576367039032
+    ],
+    "inner": [
+     -1.6621066001088074,
+     4.360576367039032
+    ],
+    "kept": 2000
+   },
+   "3": {
+    "full": [
+     -3.0217071071326997,
+     4.369480485872034
+    ],
+    "inner": [
+     -1.6748888538568107,
+     4.369480485872034
+    ],
+    "kept": 2000
+   },
+   "4": {
+    "full": [
+     -3.040400991593763,
+     4.350946425140579
+    ],
+    "inner": [
+     -1.669056897486186,
+     4.350946425140579
+    ],
+    "kept": 2000
+   },
+   "5": {
+    "full": [
+     -2.9532752927403867,
+     4.3504609482448116
+    ],
+    "inner": [
+     -1.6710822202800295,
+     4.3504609482448116
+    ],
+    "kept": 2000
+   },
+   "6": {
+    "full": [
+     -3.000588411757464,
+     4.340883283436788
+    ],
+    "inner": [
+     -1.6825123161705855,
+     4.340883283436788
+    ],
+    "kept": 2000
+   },
+   "7": {
+    "full": [
+     -3.050055557872584,
+     4.329735245307437
+    ],
+    "inner": [
+     -1.6947806877081995,
+     4.329735245307437
+    ],
+    "kept": 2000
+   },
+   "8": {
+    "full": [
+     -3.03788743853097,
+     4.367581221506931
+    ],
+    "inner": [
+     -1.680292436412188,
+     4.367581221506931
+    ],
+    "kept": 2000
+   },
+   "9": {
+    "full": [
+     -3.0525432397706114,
+     4.337243797593997
+    ],
+    "inner": [
+     -1.6495550629026332,
+     4.337243797593997
+    ],
+    "kept": 2000
+   },
+   "10": {
+    "full": [
+     -2.8964730050577767,
+     4.410515787659957
+    ],
+    "inner": [
+     -1.6623711516045478,
+     4.410515787659957
+    ],
+    "kept": 2000
+   }
+  }
+ },
+ "secondary": {
+  "block_length_alt": {
+   "blocks": {
+    "bayeswc": 100,
+    "bayespc": 50
+   },
+   "interval95_full": [
+    -2.9953598410436553,
+    4.332020280311257
+   ]
+  },
+  "level_rank_1": {
+   "counts": {
+    "data_driven/bayeswc": {
+     "sound": 5,
+     "unsound": 2,
+     "fallback": 0
+    },
+    "hybrid/bayeswc": {
+     "sound": 5,
+     "unsound": 2,
+     "fallback": 0
+    },
+    "data_driven/bayespc": {
+     "sound": 0,
+     "unsound": 0,
+     "fallback": 7
+    },
+    "hybrid/bayespc": {
+     "sound": 6,
+     "unsound": 1,
+     "fallback": 0
+    }
+   },
+   "arms": {
+    "data_driven/bayeswc": {
+     "MapAppend": {
+      "q": 0.9598997493734336,
+      "outcome": "sound",
+      "log_ratio": 0.7799906246436147
+     },
+     "Concat": {
+      "q": 0.9598997493734336,
+      "outcome": "sound",
+      "log_ratio": 5.456005737904616
+     },
+     "InsertionSort2": {
+      "q": 0.9598997493734336,
+      "outcome": "sound",
+      "log_ratio": 1.5619361179169071
+     },
+     "QuickSort": {
+      "q": 0.885,
+      "outcome": "unsound",
+      "log_ratio": -0.7674343654862004,
+      "failure_multiple": 0.3925925925925926
+     },
+     "QuickSelect": {
+      "q": 0.885,
+      "outcome": "unsound",
+      "log_ratio": -2.383815590466171,
+      "failure_multiple": 0.23333333333333334
+     },
+     "MedianOfMedians": {
+      "q": 0.9598997493734336,
+      "outcome": "sound",
+      "log_ratio": 0.40718295652243613
+     },
+     "ZAlgorithm": {
+      "q": 0.9598997493734336,
+      "outcome": "sound",
+      "log_ratio": 0.5466564169960796
+     }
+    },
+    "hybrid/bayeswc": {
+     "MapAppend": {
+      "q": 0.04125,
+      "outcome": "sound",
+      "log_ratio": 0.41001205971183846
+     },
+     "Concat": {
+      "q": 0.04125,
+      "outcome": "sound",
+      "log_ratio": 4.67635759635356
+     },
+     "InsertionSort2": {
+      "q": 0.04125,
+      "outcome": "sound",
+      "log_ratio": 0.3147654474555485
+     },
+     "QuickSort": {
+      "q": 0.04125,
+      "outcome": "sound",
+      "log_ratio": 1.8008495570434078
+     },
+     "QuickSelect": {
+      "q": 0.04125,
+      "outcome": "sound",
+      "log_ratio": 0.63327148323784
+     },
+     "MedianOfMedians": {
+      "q": 0.03969270166453265,
+      "outcome": "unsound",
+      "log_ratio": -0.3247860607494141,
+      "failure_multiple": 0.011111111111111112
+     },
+     "ZAlgorithm": {
+      "q": 0.03969270166453265,
+      "outcome": "unsound",
+      "log_ratio": -0.00032700345066471645,
+      "failure_multiple": 0.011111111111111112
+     }
+    },
+    "data_driven/bayespc": {
+     "MapAppend": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "Concat": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "InsertionSort2": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "QuickSort": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "QuickSelect": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "MedianOfMedians": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "ZAlgorithm": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     }
+    },
+    "hybrid/bayespc": {
+     "MapAppend": {
+      "q": 0.0,
+      "outcome": "sound",
+      "log_ratio": 0.8104489082016588
+     },
+     "Concat": {
+      "q": 0.0,
+      "outcome": "sound",
+      "log_ratio": 5.850754487660815
+     },
+     "InsertionSort2": {
+      "q": 0.0,
+      "outcome": "unsound",
+      "log_ratio": -0.15041226005622158,
+      "failure_multiple": 0.007407407407407408
+     },
+     "QuickSort": {
+      "q": 0.0,
+      "outcome": "sound",
+      "log_ratio": 1.5137367049981902
+     },
+     "QuickSelect": {
+      "q": 0.0,
+      "outcome": "sound",
+      "log_ratio": 0.840509516167438
+     },
+     "MedianOfMedians": {
+      "q": 0.0,
+      "outcome": "sound",
+      "log_ratio": 0.11865865961674986
+     },
+     "ZAlgorithm": {
+      "q": 0.0,
+      "outcome": "sound",
+      "log_ratio": 0.6842250370218339
+     }
+    }
+   },
+   "primary_mean_log_ratio_diff": 0.2728030259386906,
+   "bayespc_pairs": 0
+  },
+  "dd_train_with_dd_only": {
+   "counts": {
+    "data_driven/bayeswc": {
+     "sound": 6,
+     "unsound": 1,
+     "fallback": 0
+    },
+    "hybrid/bayeswc": {
+     "sound": 6,
+     "unsound": 1,
+     "fallback": 0
+    },
+    "data_driven/bayespc": {
+     "sound": 0,
+     "unsound": 0,
+     "fallback": 7
+    },
+    "hybrid/bayespc": {
+     "sound": 6,
+     "unsound": 1,
+     "fallback": 0
+    }
+   },
+   "arms": {
+    "data_driven/bayeswc": {
+     "MapAppend": {
+      "q": 0.998125,
+      "outcome": "sound",
+      "log_ratio": 2.084640629246859
+     },
+     "Concat": {
+      "q": 0.998125,
+      "outcome": "sound",
+      "log_ratio": 7.855558370792026
+     },
+     "InsertionSort2": {
+      "q": 0.998125,
+      "outcome": "sound",
+      "log_ratio": 3.7009175254340807
+     },
+     "QuickSort": {
+      "q": 0.998125,
+      "outcome": "sound",
+      "log_ratio": 1.969202310901545
+     },
+     "QuickSelect": {
+      "q": 0.9598997493734336,
+      "outcome": "unsound",
+      "log_ratio": -1.5698467348199254,
+      "failure_multiple": 0.1
+     },
+     "MedianOfMedians": {
+      "q": 0.998125,
+      "outcome": "sound",
+      "log_ratio": 1.975946577032704
+     },
+     "ZAlgorithm": {
+      "q": 0.998125,
+      "outcome": "sound",
+      "log_ratio": 1.9834025442292031
+     }
+    },
+    "hybrid/bayeswc": {
+     "MapAppend": {
+      "q": 0.2872340425531915,
+      "outcome": "sound",
+      "log_ratio": 0.5959915726749948
+     },
+     "Concat": {
+      "q": 0.2872340425531915,
+      "outcome": "sound",
+      "log_ratio": 7.704748524409093
+     },
+     "InsertionSort2": {
+      "q": 0.2872340425531915,
+      "outcome": "sound",
+      "log_ratio": 0.45188077260359777
+     },
+     "QuickSort": {
+      "q": 0.2872340425531915,
+      "outcome": "sound",
+      "log_ratio": 3.1530802445711954
+     },
+     "QuickSelect": {
+      "q": 0.2872340425531915,
+      "outcome": "sound",
+      "log_ratio": 2.7763510852481734
+     },
+     "MedianOfMedians": {
+      "q": 0.04125,
+      "outcome": "unsound",
+      "log_ratio": -0.3206069545035109,
+      "failure_multiple": 0.011111111111111112
+     },
+     "ZAlgorithm": {
+      "q": 0.2872340425531915,
+      "outcome": "sound",
+      "log_ratio": 0.1286438455573488
+     }
+    },
+    "data_driven/bayespc": {
+     "MapAppend": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "Concat": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "InsertionSort2": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "QuickSort": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "QuickSelect": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "MedianOfMedians": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "ZAlgorithm": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     }
+    },
+    "hybrid/bayespc": {
+     "MapAppend": {
+      "q": 0.425,
+      "outcome": "sound",
+      "log_ratio": 0.9961475074985234
+     },
+     "Concat": {
+      "q": 0.425,
+      "outcome": "sound",
+      "log_ratio": 5.328182399869396
+     },
+     "InsertionSort2": {
+      "q": 0.0,
+      "outcome": "unsound",
+      "log_ratio": -0.15041226005622158,
+      "failure_multiple": 0.007407407407407408
+     },
+     "QuickSort": {
+      "q": 0.425,
+      "outcome": "sound",
+      "log_ratio": 1.6773486187789077
+     },
+     "QuickSelect": {
+      "q": 0.425,
+      "outcome": "sound",
+      "log_ratio": 0.8945114883753676
+     },
+     "MedianOfMedians": {
+      "q": 0.425,
+      "outcome": "sound",
+      "log_ratio": 0.17695702105825648
+     },
+     "ZAlgorithm": {
+      "q": 0.425,
+      "outcome": "sound",
+      "log_ratio": 0.9026390877375167
+     }
+    }
+   },
+   "primary_mean_log_ratio_diff": -0.5013903046079428,
+   "bayespc_pairs": 0
+  },
+  "order_by_gap_n1000": {
+   "counts": {
+    "data_driven/bayeswc": {
+     "sound": 1,
+     "unsound": 0,
+     "fallback": 6
+    },
+    "hybrid/bayeswc": {
+     "sound": 7,
+     "unsound": 0,
+     "fallback": 0
+    },
+    "data_driven/bayespc": {
+     "sound": 0,
+     "unsound": 0,
+     "fallback": 7
+    },
+    "hybrid/bayespc": {
+     "sound": 6,
+     "unsound": 1,
+     "fallback": 0
+    }
+   },
+   "arms": {
+    "data_driven/bayeswc": {
+     "MapAppend": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "Concat": {
+      "q": 0.998125,
+      "outcome": "sound",
+      "log_ratio": 13.425331586336878
+     },
+     "InsertionSort2": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "QuickSort": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "QuickSelect": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "MedianOfMedians": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "ZAlgorithm": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     }
+    },
+    "hybrid/bayeswc": {
+     "MapAppend": {
+      "q": 0.9991666666666666,
+      "outcome": "sound",
+      "log_ratio": 2.4593032062757207
+     },
+     "Concat": {
+      "q": 0.70550576184379,
+      "outcome": "sound",
+      "log_ratio": 5.498120025901752
+     },
+     "InsertionSort2": {
+      "q": 0.9991666666666666,
+      "outcome": "sound",
+      "log_ratio": 1.6931024233523124
+     },
+     "QuickSort": {
+      "q": 0.9991666666666666,
+      "outcome": "sound",
+      "log_ratio": 9.235672387815391
+     },
+     "QuickSelect": {
+      "q": 0.9991666666666666,
+      "outcome": "sound",
+      "log_ratio": 9.45501460529963
+     },
+     "MedianOfMedians": {
+      "q": 0.9991666666666666,
+      "outcome": "sound",
+      "log_ratio": 2.6069354550514072
+     },
+     "ZAlgorithm": {
+      "q": 0.9991666666666666,
+      "outcome": "sound",
+      "log_ratio": 5.65082311088578
+     }
+    },
+    "data_driven/bayespc": {
+     "MapAppend": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "Concat": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "InsertionSort2": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "QuickSort": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "QuickSelect": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "MedianOfMedians": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "ZAlgorithm": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     }
+    },
+    "hybrid/bayespc": {
+     "MapAppend": {
+      "q": 0.425,
+      "outcome": "sound",
+      "log_ratio": 1.0132947144546065
+     },
+     "Concat": {
+      "q": 0.425,
+      "outcome": "sound",
+      "log_ratio": 5.6230201020518145
+     },
+     "InsertionSort2": {
+      "q": 0.0,
+      "outcome": "unsound",
+      "log_ratio": -0.15041226005622158,
+      "failure_multiple": 0.007407407407407408
+     },
+     "QuickSort": {
+      "q": 0.425,
+      "outcome": "sound",
+      "log_ratio": 1.6773486187789077
+     },
+     "QuickSelect": {
+      "q": 0.425,
+      "outcome": "sound",
+      "log_ratio": 0.8945114883753676
+     },
+     "MedianOfMedians": {
+      "q": 0.425,
+      "outcome": "sound",
+      "log_ratio": 0.17695702105825648
+     },
+     "ZAlgorithm": {
+      "q": 0.425,
+      "outcome": "sound",
+      "log_ratio": 0.9026390877375167
+     }
+    }
+   },
+   "primary_mean_log_ratio_diff": -7.927211560435126,
+   "bayespc_pairs": 0
+  },
+  "drop_mom_hybrid_bayespc": {
+   "counts": {
+    "data_driven/bayeswc": {
+     "sound": 6,
+     "unsound": 1,
+     "fallback": 0
+    },
+    "hybrid/bayeswc": {
+     "sound": 6,
+     "unsound": 1,
+     "fallback": 0
+    },
+    "data_driven/bayespc": {
+     "sound": 0,
+     "unsound": 0,
+     "fallback": 7
+    },
+    "hybrid/bayespc": {
+     "sound": 5,
+     "unsound": 1,
+     "fallback": 0
+    }
+   },
+   "arms": {
+    "data_driven/bayeswc": {
+     "MapAppend": {
+      "q": 0.998125,
+      "outcome": "sound",
+      "log_ratio": 2.084640629246859
+     },
+     "Concat": {
+      "q": 0.998125,
+      "outcome": "sound",
+      "log_ratio": 7.855558370792026
+     },
+     "InsertionSort2": {
+      "q": 0.998125,
+      "outcome": "sound",
+      "log_ratio": 3.7009175254340807
+     },
+     "QuickSort": {
+      "q": 0.998125,
+      "outcome": "sound",
+      "log_ratio": 1.969202310901545
+     },
+     "QuickSelect": {
+      "q": 0.9598997493734336,
+      "outcome": "unsound",
+      "log_ratio": -1.5698467348199254,
+      "failure_multiple": 0.1
+     },
+     "MedianOfMedians": {
+      "q": 0.998125,
+      "outcome": "sound",
+      "log_ratio": 1.975946577032704
+     },
+     "ZAlgorithm": {
+      "q": 0.998125,
+      "outcome": "sound",
+      "log_ratio": 1.9834025442292031
+     }
+    },
+    "hybrid/bayeswc": {
+     "MapAppend": {
+      "q": 0.2872340425531915,
+      "outcome": "sound",
+      "log_ratio": 0.5959915726749948
+     },
+     "Concat": {
+      "q": 0.2872340425531915,
+      "outcome": "sound",
+      "log_ratio": 7.704748524409093
+     },
+     "InsertionSort2": {
+      "q": 0.2872340425531915,
+      "outcome": "sound",
+      "log_ratio": 0.45188077260359777
+     },
+     "QuickSort": {
+      "q": 0.2872340425531915,
+      "outcome": "sound",
+      "log_ratio": 3.1530802445711954
+     },
+     "QuickSelect": {
+      "q": 0.2872340425531915,
+      "outcome": "sound",
+      "log_ratio": 2.7763510852481734
+     },
+     "MedianOfMedians": {
+      "q": 0.04125,
+      "outcome": "unsound",
+      "log_ratio": -0.3206069545035109,
+      "failure_multiple": 0.011111111111111112
+     },
+     "ZAlgorithm": {
+      "q": 0.2872340425531915,
+      "outcome": "sound",
+      "log_ratio": 0.1286438455573488
+     }
+    },
+    "data_driven/bayespc": {
+     "MapAppend": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "Concat": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "InsertionSort2": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "QuickSort": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "QuickSelect": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "MedianOfMedians": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     },
+     "ZAlgorithm": {
+      "q": null,
+      "outcome": "fallback",
+      "log_ratio": null
+     }
+    },
+    "hybrid/bayespc": {
+     "MapAppend": {
+      "q": 0.425,
+      "outcome": "sound",
+      "log_ratio": 0.9961475074985234
+     },
+     "Concat": {
+      "q": 0.425,
+      "outcome": "sound",
+      "log_ratio": 5.328182399869396
+     },
+     "InsertionSort2": {
+      "q": 0.0,
+      "outcome": "unsound",
+      "log_ratio": -0.15041226005622158,
+      "failure_multiple": 0.007407407407407408
+     },
+     "QuickSort": {
+      "q": 0.425,
+      "outcome": "sound",
+      "log_ratio": 1.6773486187789077
+     },
+     "QuickSelect": {
+      "q": 0.425,
+      "outcome": "sound",
+      "log_ratio": 0.8945114883753676
+     },
+     "ZAlgorithm": {
+      "q": 0.425,
+      "outcome": "sound",
+      "log_ratio": 0.9026390877375167
+     }
+    }
+   },
+   "primary_mean_log_ratio_diff": -0.5013903046079428,
+   "bayespc_pairs": 0
+  }
+ },
+ "seconds": 163.4
+}

@@ -1,0 +1,10 @@
+{"step": "A identity, cost-order u, mixing", "seconds": 0.6}
+{"step": "B per-benchmark bayeswc", "seconds": 93.9}
+{"step": "B per-benchmark bayespc", "seconds": 141.3}
+{"step": "C fixed q", "seconds": 247.1}
+{"step": "C refit bayeswc", "seconds": 335.2}
+{"step": "C refit bayespc", "seconds": 353.1}
+{"step": "D same quantile bayeswc", "seconds": 427.3}
+{"step": "D same quantile bayespc", "seconds": 444.9}
+{"step": "E reconcile", "seconds": 455.9}
+{"step": "F tables", "seconds": 456.0}

@@ -1,0 +1,301 @@
+{
+ "validator": "validate/validate_hybrid.py",
+ "label": "separately implemented local validation",
+ "run": "main",
+ "inputs": {
+  "results/extension/main/extension.json": "32ad847e6c78d3c23f12e22a076b1a0e5f46fd9479e57f476d703ef7f3fc7024",
+  "results/reproduction/main/reproduction.json": "e6e39d624a82f0c95b663cdffeddf84bc1519dd38636ca7a705ec4c3ac8c270e",
+  "src/reported_values.json": "36236b8785c6e16234eb335783089db5171aa9d786c7faf29f3d6d9ada7ca277"
+ },
+ "raw_inputs": {
+  "root": "private/src/hybrid_aara_artifact/benchmark_suite",
+  "files": 153,
+  "sha256_of_sorted_file_hashes": "864ca4314737c31ffabdc56dc4714df4759dc557c4484359dc323e57d69e6a43"
+ },
+ "definitions": "soundness: leading coefficient at least the true one (Table 1); gap (predicted - true) / true on the Appendix C size paths; rule per PROTOCOL.md Methods 1 to 4; bootstrap with an independent RNG stream (seeds 10001 to 10004), 4 x 1000 replicates, blocks of 50",
+ "passed": false,
+ "checks": [
+  {
+   "name": "table1 has 51 cells",
+   "ok": true,
+   "detail": "51 in output, 51 recomputed"
+  },
+  {
+   "name": "table1 recomputed fractions, draw counts and match flags equal the output",
+   "ok": true,
+   "detail": "mismatched: []"
+  },
+  {
+   "name": "table1 cells matching the printed values",
+   "ok": true,
+   "detail": "51 of 51 recomputed; output says 51 of 51"
+  },
+  {
+   "name": "table9 recomputed percentiles and match flags equal the output",
+   "ok": true,
+   "detail": "mismatched: []"
+  },
+  {
+   "name": "table9 cells matching the printed values",
+   "ok": true,
+   "detail": "18 of 18 recomputed; output says 18 of 18"
+  },
+  {
+   "name": "arm data_driven/bayeswc: q, outcome, log ratio and failure multiple per held-out benchmark",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "arm hybrid/bayeswc: q, outcome, log ratio and failure multiple per held-out benchmark",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "arm data_driven/bayespc: q, outcome, log ratio and failure multiple per held-out benchmark",
+   "ok": false,
+   "detail": "MapAppend q None vs None; MapAppend log_ratio None vs None; Concat q None vs None; Concat log_ratio None vs None; InsertionSort2 q None vs None; InsertionSort2 log_ratio None vs None; QuickSort q None vs None; QuickSort log_ratio None vs None; QuickSelect q None vs None; QuickSelect log_ratio None vs None; MedianOfMedians q None vs None; MedianOfMedians log_ratio None vs None; ZAlgorithm q None vs None; ZAlgorithm log_ratio None vs None"
+  },
+  {
+   "name": "arm hybrid/bayespc: q, outcome, log ratio and failure multiple per held-out benchmark",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "outcome counts per arm",
+   "ok": true,
+   "detail": "{\"data_driven/bayeswc\": {\"sound\": 6, \"unsound\": 1, \"fallback\": 0}, \"data_driven/bayespc\": {\"sound\": 0, \"unsound\": 0, \"fallback\": 7}, \"hybrid/bayeswc\": {\"sound\": 6, \"unsound\": 1, \"fallback\": 0}, \"hybrid/bayespc\": {\"sound\": 6, \"unsound\": 1, \"fallback\": 0}}"
+  },
+  {
+   "name": "counts of data_driven/bayeswc sum to 7",
+   "ok": true,
+   "detail": "{\"sound\": 6, \"unsound\": 1, \"fallback\": 0}"
+  },
+  {
+   "name": "counts of hybrid/bayeswc sum to 7",
+   "ok": true,
+   "detail": "{\"sound\": 6, \"unsound\": 1, \"fallback\": 0}"
+  },
+  {
+   "name": "counts of data_driven/bayespc sum to 7",
+   "ok": true,
+   "detail": "{\"sound\": 0, \"unsound\": 0, \"fallback\": 7}"
+  },
+  {
+   "name": "counts of hybrid/bayespc sum to 7",
+   "ok": true,
+   "detail": "{\"sound\": 6, \"unsound\": 1, \"fallback\": 0}"
+  },
+  {
+   "name": "primary per-benchmark D equals recomputed",
+   "ok": true,
+   "detail": "{\"MapAppend\": -1.488649, \"Concat\": -0.15081, \"InsertionSort2\": -3.249037, \"QuickSort\": 1.183878, \"QuickSelect\": 4.346198, \"MedianOfMedians\": -2.296554, \"ZAlgorithm\": -1.854759}"
+  },
+  {
+   "name": "identity D = hybrid log ratio minus data-driven log ratio",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary mean equals recomputed",
+   "ok": true,
+   "detail": "-0.501390"
+  },
+  {
+   "name": "identity mean = average of per-benchmark D",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pairs equals number of D values",
+   "ok": true,
+   "detail": "7"
+  },
+  {
+   "name": "identity ratio = exp(mean)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity ratio interval = exp(log interval)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "10 seeds of 2000 kept replicates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pooled full interval lies within the per-seed endpoint ranges",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "full and inner intervals contain the point estimate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "blocks match the protocol (50 and 25)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "full interval agrees with an independent block bootstrap (tolerance 0.35 log units)",
+   "ok": true,
+   "detail": "producer [-3.022, 4.362], independent [-3.026, 4.254], largest gap 0.108, 3931 replicates"
+  },
+  {
+   "name": "inner interval agrees with an independent block bootstrap (tolerance 0.35 log units)",
+   "ok": true,
+   "detail": "producer [-1.678, 4.362], independent [-1.671, 4.372], largest gap 0.010, 3931 replicates"
+  },
+  {
+   "name": "sealed decision rule gives inconclusive",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "secondary level_rank_1: counts, records and primary mean recomputed",
+   "ok": true,
+   "detail": "counts {\"data_driven/bayeswc\": {\"sound\": 5, \"unsound\": 2, \"fallback\": 0}, \"data_driven/bayespc\": {\"sound\": 0, \"unsound\": 0, \"fallback\": 7}, \"hybrid/bayeswc\": {\"sound\": 5, \"unsound\": 2, \"fallback\": 0}, \"hybrid/bayespc\": {\"sound\": 6, \"unsound\": 1, \"fallback\": 0}}, mean 0.27280302593869044, differing records []"
+  },
+  {
+   "name": "secondary dd_train_with_dd_only: counts, records and primary mean recomputed",
+   "ok": true,
+   "detail": "counts {\"data_driven/bayeswc\": {\"sound\": 6, \"unsound\": 1, \"fallback\": 0}, \"data_driven/bayespc\": {\"sound\": 0, \"unsound\": 0, \"fallback\": 7}, \"hybrid/bayeswc\": {\"sound\": 6, \"unsound\": 1, \"fallback\": 0}, \"hybrid/bayespc\": {\"sound\": 6, \"unsound\": 1, \"fallback\": 0}}, mean -0.5013903046079428, differing records []"
+  },
+  {
+   "name": "secondary order_by_gap_n1000: counts, records and primary mean recomputed",
+   "ok": true,
+   "detail": "counts {\"data_driven/bayeswc\": {\"sound\": 1, \"unsound\": 0, \"fallback\": 6}, \"data_driven/bayespc\": {\"sound\": 0, \"unsound\": 0, \"fallback\": 7}, \"hybrid/bayeswc\": {\"sound\": 7, \"unsound\": 0, \"fallback\": 0}, \"hybrid/bayespc\": {\"sound\": 6, \"unsound\": 1, \"fallback\": 0}}, mean -7.927211560435126, differing records []"
+  },
+  {
+   "name": "secondary drop_mom_hybrid_bayespc: counts, records and primary mean recomputed",
+   "ok": true,
+   "detail": "counts {\"data_driven/bayeswc\": {\"sound\": 6, \"unsound\": 1, \"fallback\": 0}, \"data_driven/bayespc\": {\"sound\": 0, \"unsound\": 0, \"fallback\": 7}, \"hybrid/bayeswc\": {\"sound\": 6, \"unsound\": 1, \"fallback\": 0}, \"hybrid/bayespc\": {\"sound\": 5, \"unsound\": 1, \"fallback\": 0}}, mean -0.5013903046079428, differing records []"
+  },
+  {
+   "name": "primary without QuickSort",
+   "ok": true,
+   "detail": "-0.7823 (reported for reference)"
+  },
+  {
+   "name": "input digest identical in reproduction and extension outputs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "153 input files hashed (51 cells x 3 files)",
+   "ok": true,
+   "detail": "153"
+  },
+  {
+   "name": "point estimate invariant to draw order within a cell",
+   "ok": true,
+   "detail": "raw reorder: reverse draw order of one cell (point estimate must be order-free)"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two benchmarks' D values (mean unchanged)",
+   "rejected": true
+  },
+  {
+   "name": "score change: primary mean +0.01",
+   "rejected": true
+  },
+  {
+   "name": "score change: one held-out log ratio +1e-6",
+   "rejected": true
+  },
+  {
+   "name": "membership change: drop ZAlgorithm from the primary",
+   "rejected": true
+  },
+  {
+   "name": "membership change: add a data-driven-only benchmark to an arm",
+   "rejected": true
+  },
+  {
+   "name": "label flip: unsound to sound (MedianOfMedians hybrid BayesWC)",
+   "rejected": true
+  },
+  {
+   "name": "label flip: counts of hybrid BayesPC",
+   "rejected": true
+  },
+  {
+   "name": "score change: lower interval end moved above the target",
+   "rejected": true
+  },
+  {
+   "name": "score change: one Table 1 fraction +0.5 points",
+   "rejected": true
+  },
+  {
+   "name": "label flip: one Table 1 match flag",
+   "rejected": true
+  },
+  {
+   "name": "membership change: drop one Table 1 cell",
+   "rejected": true
+  },
+  {
+   "name": "reorder: swap two Table 9 rows' percentiles",
+   "rejected": true
+  },
+  {
+   "name": "raw label flip: one sound QuickSelect data-driven draw made unsound",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": -0.5013903046079428,
+  "geometric_mean_ratio": 0.6056879832657873,
+  "per_benchmark_D": {
+   "MapAppend": -1.488649056571864,
+   "Concat": -0.15080984638293238,
+   "InsertionSort2": -3.249036752830483,
+   "QuickSort": 1.1838779336696503,
+   "QuickSelect": 4.346197820068099,
+   "MedianOfMedians": -2.296553531536215,
+   "ZAlgorithm": -1.8547586986718543
+  },
+  "counts": {
+   "data_driven/bayeswc": {
+    "sound": 6,
+    "unsound": 1,
+    "fallback": 0
+   },
+   "data_driven/bayespc": {
+    "sound": 0,
+    "unsound": 0,
+    "fallback": 7
+   },
+   "hybrid/bayeswc": {
+    "sound": 6,
+    "unsound": 1,
+    "fallback": 0
+   },
+   "hybrid/bayespc": {
+    "sound": 6,
+    "unsound": 1,
+    "fallback": 0
+   }
+  },
+  "independent_bootstrap": {
+   "full": [
+    -3.0263135267955654,
+    4.2540778524075
+   ],
+   "inner": [
+    -1.6707134409962408,
+    4.3723854328174205
+   ],
+   "replicates": 3931
+  },
+  "table1_matching_printed": "51 of 51 recomputed; output says 51 of 51",
+  "table9_matching_printed": "18 of 18 recomputed; output says 18 of 18"
+ }
+}

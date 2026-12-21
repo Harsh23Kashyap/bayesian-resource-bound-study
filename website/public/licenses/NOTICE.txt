@@ -1,0 +1,4 @@
+Manrope and JetBrains Mono: original SIL Open Font License texts included here.
+Lucide 1.68.0: original ISC and Feather-derived MIT notice included here.
+Taste Skill 2.5.1 by Leonxlnx: original MIT license included here.
+Research and further attribution: THIRD_PARTY_NOTICES.md in the source repository.

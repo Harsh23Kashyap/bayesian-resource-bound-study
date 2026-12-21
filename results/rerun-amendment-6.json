@@ -1,0 +1,30 @@
+{
+ "label": "clean rerun of AMENDMENT-6",
+ "environment": "fresh clone of github.com/LongPham7/hybrid_aara_artifact at commit 202025425d37db2bcb84af010278cbfaa1158102 (private/rerun6/hybrid_aara_artifact, 153 input files, digest 889d7b59e3da1ba7c5389af6c8225ca1cb06bba113f0c6b2f9a16cd8b5cc48de); fresh venv from environment/uv.lock with uv sync --frozen --no-cache through prt heavy (private/rerun6/venv, CPython 3.12.13, numpy 2.1.3); src, scripts, validate and tests __pycache__ removed first; python -B, PYTHONDONTWRITEBYTECODE=1, PYTHONNOUSERSITE=1, PATH=/usr/bin:/bin",
+ "commands": [
+  "git clone --depth 1 https://github.com/LongPham7/hybrid_aara_artifact private/rerun6/hybrid_aara_artifact && git -C private/rerun6/hybrid_aara_artifact rev-parse HEAD  (prints 202025425d37db2bcb84af010278cbfaa1158102)",
+  "cd ../../toolkit && PRT_HEAVY_GB=1 python3 -m prt heavy -- /bin/sh -c \"cd <pkg> && UV_PROJECT_ENVIRONMENT=<pkg>/private/rerun6/venv uv sync --frozen --no-cache --project environment\"",
+  "cd <pkg> && command find src scripts validate tests -name __pycache__ -type d -prune -exec rm -rf {} +",
+  "cd <pkg> && python3 scripts/run_amendment6_with_receipt.py rerun <pkg>/private/rerun6/venv/bin/python <pkg>/private/rerun6/hybrid_aara_artifact/benchmark_suite",
+  "cd <pkg> && private/rerun6/venv/bin/python -B validate/compare_amendment6_rerun.py rerun private/rerun6/hybrid_aara_artifact/benchmark_suite results/rerun-amendment-6.json"
+ ],
+ "compared": [
+  "results/amendment-6/main/amendment6.json vs results/amendment-6/rerun/amendment6.json: 6810 leaf fields (14 BayesWC cells under 2 versions; 8 evaluation sets with every fold record, mean L, contrasts, safety and slack; lead m change; small-sample tests; bootstrap intervals, defined counts and histograms at blocks 50, 25, 100 and the leading-coefficient order; influence table; check against AMENDMENT-5)",
+  "progress.jsonl step names",
+  "raw input digest of the fresh clone"
+ ],
+ "excluded_fields": [
+  "/seconds",
+  "progress.jsonl seconds (timings)"
+ ],
+ "tolerances": {
+  "all compared fields": "exact equality (same seeds)"
+ },
+ "matched": true,
+ "differences": [],
+ "n_differences": 0,
+ "hashes": {
+  "results/amendment-6/main/amendment6.json": "8e0953a77aeda1736e872cae50b62400fc18aa3fb182cf981916de0acc8c578f",
+  "results/amendment-6/rerun/amendment6.json": "b7ecf1fefc6134edf9aab5de541fb53b7b3d0034e2030d3071c949a6aca12ba8"
+ }
+}

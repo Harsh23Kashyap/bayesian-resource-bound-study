@@ -1,0 +1,996 @@
+{
+ "validator": "validate/validate_amendment5.py",
+ "amendment": "AMENDMENT-5.md",
+ "inputs": {
+  "results/amendment-5/main/amendment5.json": "40675d4649ceae6122500ba3ba5df81f7ebbefd62b94737885008ef7af6a2c54",
+  "results/amendment-3/main/amendment3.json": "6cfde87f304da8109215dc87ffdada5fac866320dd8de97d6712c19e792eccd3"
+ },
+ "raw_inputs": {
+  "root": "private/src/hybrid_aara_artifact/benchmark_suite",
+  "files": 153,
+  "input_digest": "889d7b59e3da1ba7c5389af6c8225ca1cb06bba113f0c6b2f9a16cd8b5cc48de"
+ },
+ "imports": [
+  "validate/validate_hybrid.py",
+  "validate/validate_amendment2.py",
+  "toolkit prt.integrity (seal check)"
+ ],
+ "passed": true,
+ "checks": [
+  {
+   "name": "input digest of the 153 released files equals the producer's",
+   "ok": true,
+   "detail": "153 files, 889d7b59e3da1ba7"
+  },
+  {
+   "name": "4 seals intact (PROTOCOL, AMENDMENT-2, AMENDMENT-3, AMENDMENT-5)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "every stored bound at n = 1000 is positive (28 Bayesian cells)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "replicate counts and block lengths as sealed (200,000 main, 20,000 sensitivity; blocks 50, 25, 100)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "point values: every leaf of the 4 configurations (BayesWC and BayesPC, n = 1000 and leading coefficient) recomputed exactly",
+   "ok": true,
+   "detail": "3420 leaves, 0 differ, key sets equal True; first []"
+  },
+  {
+   "name": "primary point equals the recomputed BayesWC n = 1000 Delta_Q and control Delta_K",
+   "ok": true,
+   "detail": "Delta_Q -2.577570, Delta_K -3.227314"
+  },
+  {
+   "name": "ESS (Geyer initial monotone) and F(4) counts of all 28 Bayesian cells",
+   "ok": true,
+   "detail": "224 leaves, 0 differ; first []"
+  },
+  {
+   "name": "QuickSort BayesWC F(4) per-block counts (blocks of 50, stored order)",
+   "ok": true,
+   "detail": "hybrid 18 in 14 blocks, data-driven 55 in 26"
+  },
+  {
+   "name": "share sound and within 4 times equals AMENDMENT-3 B2 F at n = 1000, c = 4 (14 BayesWC cells)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "bootstrap n1000/50: 4 summary and 14 per-benchmark intervals and p values within Monte Carlo tolerance",
+   "ok": true,
+   "detail": "200000 replicates each; largest endpoint gap 0.0133 on the log scale, largest percentile offset 0.0011 (tolerance 0.0020), largest p gap 9.50e-04; []"
+  },
+  {
+   "name": "bootstrap n1000/50: unsound-report and no-sound-cell histograms within Monte Carlo tolerance",
+   "ok": true,
+   "detail": "unsound per rule Q_h {'1': 200000}, Q_d {'1': 200000}, K_d {'1': 200000}; []"
+  },
+  {
+   "name": "bootstrap n1000/25: 4 summary and 14 per-benchmark intervals and p values within Monte Carlo tolerance",
+   "ok": true,
+   "detail": "20000 replicates each; largest endpoint gap 0.0762 on the log scale, largest percentile offset 0.0040 (tolerance 0.0063), largest p gap 7.00e-03; []"
+  },
+  {
+   "name": "bootstrap n1000/25: unsound-report and no-sound-cell histograms within Monte Carlo tolerance",
+   "ok": true,
+   "detail": "unsound per rule Q_h {'1': 20000}, Q_d {'1': 20000}, K_d {'1': 20000}; []"
+  },
+  {
+   "name": "bootstrap n1000/100: 4 summary and 14 per-benchmark intervals and p values within Monte Carlo tolerance",
+   "ok": true,
+   "detail": "20000 replicates each; largest endpoint gap 0.0360 on the log scale, largest percentile offset 0.0028 (tolerance 0.0063), largest p gap 7.30e-03; []"
+  },
+  {
+   "name": "bootstrap n1000/100: unsound-report and no-sound-cell histograms within Monte Carlo tolerance",
+   "ok": true,
+   "detail": "unsound per rule Q_h {'1': 20000}, Q_d {'1': 20000}, K_d {'1': 20000}; []"
+  },
+  {
+   "name": "bootstrap lead/50: 4 summary and 14 per-benchmark intervals and p values within Monte Carlo tolerance",
+   "ok": true,
+   "detail": "20000 replicates each; largest endpoint gap 0.1399 on the log scale, largest percentile offset 0.0030 (tolerance 0.0063), largest p gap 1.33e-02; []"
+  },
+  {
+   "name": "bootstrap lead/50: unsound-report and no-sound-cell histograms within Monte Carlo tolerance",
+   "ok": true,
+   "detail": "unsound per rule Q_h {'1': 20000}, Q_d {'1': 20000}, K_d {'1': 20000}; []"
+  },
+  {
+   "name": "Holm over 16 tests recomputed exactly from the producer's raw p values; raw p values are the main bootstrap's",
+   "ok": true,
+   "detail": "14 of 16 rejected, 10 at the floor 1.60e-04; full_Q adjusted 0.0426"
+  },
+  {
+   "name": "Holm decisions from this validator's independent p values equal the producer's",
+   "ok": true,
+   "detail": "validator 14 of 16 rejected; full_Q adjusted 0.0401, full_K 0.0054"
+  },
+  {
+   "name": "sealed reading rule gives the producer's verdicts, from the producer's numbers and from this stream's",
+   "ok": true,
+   "detail": "primary supported / supported; control supported / supported; validator full interval -5.5752 to -0.3387, inner -2.9621 to -2.1351"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: QuickSort and QuickSelect BayesWC n = 1000 records swapped",
+   "rejected": true,
+   "failed_checks": [
+    "point values: every leaf of the 4 configurations (BayesWC and BayesPC, n = 1000 and leading coefficient) recomputed exactly"
+   ]
+  },
+  {
+   "name": "reorder: operating curve rows reversed (hybrid BayesWC n = 1000)",
+   "rejected": true,
+   "failed_checks": [
+    "point values: every leaf of the 4 configurations (BayesWC and BayesPC, n = 1000 and leading coefficient) recomputed exactly"
+   ]
+  },
+  {
+   "name": "score change: QuickSort hybrid R_Q + 0.01",
+   "rejected": true,
+   "failed_checks": [
+    "point values: every leaf of the 4 configurations (BayesWC and BayesPC, n = 1000 and leading coefficient) recomputed exactly"
+   ]
+  },
+  {
+   "name": "score change: primary point - 0.1",
+   "rejected": true,
+   "failed_checks": [
+    "primary point equals the recomputed BayesWC n = 1000 Delta_Q and control Delta_K"
+   ]
+  },
+  {
+   "name": "score change: full_Q interval upper end moved above 0",
+   "rejected": true,
+   "failed_checks": [
+    "bootstrap n1000/50: 4 summary and 14 per-benchmark intervals and p values within Monte Carlo tolerance",
+    "sealed reading rule gives the producer's verdicts, from the producer's numbers and from this stream's"
+   ]
+  },
+  {
+   "name": "score change: Concat BayesPC log rho ESS doubled",
+   "rejected": true,
+   "failed_checks": [
+    "ESS (Geyer initial monotone) and F(4) counts of all 28 Bayesian cells"
+   ]
+  },
+  {
+   "name": "score change: Holm-adjusted p of full_Q set to 0.01",
+   "rejected": true,
+   "failed_checks": [
+    "Holm over 16 tests recomputed exactly from the producer's raw p values; raw p values are the main bootstrap's"
+   ]
+  },
+  {
+   "name": "membership change: ZAlgorithm dropped from BayesWC n = 1000",
+   "rejected": true,
+   "failed_checks": [
+    "point values: every leaf of the 4 configurations (BayesWC and BayesPC, n = 1000 and leading coefficient) recomputed exactly"
+   ]
+  },
+  {
+   "name": "membership change: QuickSelect|dQ added to the Holm rejections",
+   "rejected": true,
+   "failed_checks": [
+    "Holm over 16 tests recomputed exactly from the producer's raw p values; raw p values are the main bootstrap's",
+    "Holm decisions from this validator's independent p values equal the producer's"
+   ]
+  },
+  {
+   "name": "membership change: one F(4) draw moved between headline blocks",
+   "rejected": true,
+   "failed_checks": [
+    "QuickSort BayesWC F(4) per-block counts (blocks of 50, stored order)"
+   ]
+  },
+  {
+   "name": "label flip: hybrid and data-driven swapped in QuickSort BayesWC n = 1000",
+   "rejected": true,
+   "failed_checks": [
+    "point values: every leaf of the 4 configurations (BayesWC and BayesPC, n = 1000 and leading coefficient) recomputed exactly"
+   ]
+  },
+  {
+   "name": "label flip: MedianOfMedians hybrid sound_Q set to true",
+   "rejected": true,
+   "failed_checks": [
+    "point values: every leaf of the 4 configurations (BayesWC and BayesPC, n = 1000 and leading coefficient) recomputed exactly"
+   ]
+  },
+  {
+   "name": "label flip: primary verdict replaced by inconclusive",
+   "rejected": true,
+   "failed_checks": [
+    "sealed reading rule gives the producer's verdicts, from the producer's numbers and from this stream's"
+   ]
+  },
+  {
+   "name": "label flip: n1000 and lead configurations swapped (BayesWC)",
+   "rejected": true,
+   "failed_checks": [
+    "point values: every leaf of the 4 configurations (BayesWC and BayesPC, n = 1000 and leading coefficient) recomputed exactly"
+   ]
+  },
+  {
+   "name": "hash change: producer's input digest altered",
+   "rejected": true,
+   "failed_checks": [
+    "input digest of the 153 released files equals the producer's"
+   ]
+  },
+  {
+   "name": "raw reorder: QuickSort hybrid BayesWC draws reversed",
+   "rejected": true,
+   "failed_checks": [
+    "QuickSort BayesWC F(4) per-block counts (blocks of 50, stored order)"
+   ]
+  },
+  {
+   "name": "raw score change: one Concat data-driven BayesWC draw scaled by 3",
+   "rejected": true,
+   "failed_checks": [
+    "ESS (Geyer initial monotone) and F(4) counts of all 28 Bayesian cells"
+   ]
+  },
+  {
+   "name": "raw membership change: first MapAppend hybrid BayesWC draw removed",
+   "rejected": true,
+   "failed_checks": [
+    "point values: every leaf of the 4 configurations (BayesWC and BayesPC, n = 1000 and leading coefficient) recomputed exactly",
+    "primary point equals the recomputed BayesWC n = 1000 Delta_Q and control Delta_K",
+    "ESS (Geyer initial monotone) and F(4) counts of all 28 Bayesian cells"
+   ]
+  },
+  {
+   "name": "raw label flip: QuickSelect BayesWC hybrid and data-driven cells swapped",
+   "rejected": true,
+   "failed_checks": [
+    "point values: every leaf of the 4 configurations (BayesWC and BayesPC, n = 1000 and leading coefficient) recomputed exactly",
+    "primary point equals the recomputed BayesWC n = 1000 Delta_Q and control Delta_K",
+    "ESS (Geyer initial monotone) and F(4) counts of all 28 Bayesian cells"
+   ]
+  },
+  {
+   "name": "raw score change: one ZAlgorithm data-driven BayesPC draw halved",
+   "rejected": true,
+   "failed_checks": [
+    "point values: every leaf of the 4 configurations (BayesWC and BayesPC, n = 1000 and leading coefficient) recomputed exactly",
+    "ESS (Geyer initial monotone) and F(4) counts of all 28 Bayesian cells"
+   ]
+  }
+ ],
+ "tolerances": {
+  "endpoint_sd": 4.0,
+  "p_sd": 4.0,
+  "share_sd": 4.0,
+  "ess_rel": 1e-06
+ },
+ "validator_stream": {
+  "seeds": "2026121291 to 2026121294",
+  "replicates": {
+   "n1000/50": 200000,
+   "n1000/25": 20000,
+   "n1000/100": 20000,
+   "lead/50": 20000
+  },
+  "bootstrap": {
+   "n1000/50": {
+    "replicates": 200000,
+    "inner_Q": {
+     "interval95": [
+      -2.962056593084412,
+      -2.135091829191177
+     ],
+     "p": 9.999950000249999e-06,
+     "replicates_below_0": 200000,
+     "replicates_above_0": 0
+    },
+    "inner_K": {
+     "interval95": [
+      -3.3936204273140413,
+      -3.1362729155675355
+     ],
+     "p": 9.999950000249999e-06,
+     "replicates_below_0": 200000,
+     "replicates_above_0": 0
+    },
+    "full_Q": {
+     "interval95": [
+      -5.575153753409292,
+      -0.33865213437574226
+     ],
+     "p": 0.013369933150334249,
+     "replicates_below_0": 198664,
+     "replicates_above_0": 1336
+    },
+    "full_K": {
+     "interval95": [
+      -5.403099895784407,
+      -1.2214267639350869
+     ],
+     "p": 0.0013399933000334998,
+     "replicates_below_0": 199867,
+     "replicates_above_0": 133
+    },
+    "per_benchmark": {
+     "MapAppend": {
+      "dQ": {
+       "interval95": [
+        -1.7932099225195492,
+        -1.025599763949616
+       ],
+       "p": 9.999950000249999e-06
+      },
+      "dK": {
+       "interval95": [
+        -4.275932829032692,
+        -4.167109498029538
+       ],
+       "p": 9.999950000249999e-06
+      }
+     },
+     "Concat": {
+      "dQ": {
+       "interval95": [
+        -11.184147692411866,
+        -10.1085253470233
+       ],
+       "p": 9.999950000249999e-06
+      },
+      "dK": {
+       "interval95": [
+        -9.097904239878016,
+        -8.105529688174236
+       ],
+       "p": 9.999950000249999e-06
+      }
+     },
+     "InsertionSort2": {
+      "dQ": {
+       "interval95": [
+        -4.6067358085965555,
+        -2.5283187889310454
+       ],
+       "p": 9.999950000249999e-06
+      },
+      "dK": {
+       "interval95": [
+        -4.297511922394314,
+        -4.17046659112541
+       ],
+       "p": 9.999950000249999e-06
+      }
+     },
+     "QuickSort": {
+      "dQ": {
+       "interval95": [
+        0.40930402670910837,
+        1.2392538608647548
+       ],
+       "p": 0.00023999880000599998
+      },
+      "dK": {
+       "interval95": [
+        0.4664229726341848,
+        0.9347933580328919
+       ],
+       "p": 9.999950000249999e-06
+      }
+     },
+     "QuickSelect": {
+      "dQ": {
+       "interval95": [
+        -0.19063034106654886,
+        1.0497284554612782
+       ],
+       "p": 0.12842935785321075
+      },
+      "dK": {
+       "interval95": [
+        -0.5011205104192422,
+        0.7494541578711597
+       ],
+       "p": 0.19982900085499572
+      }
+     },
+     "MedianOfMedians": {
+      "dQ": {
+       "interval95": [
+        -2.181913305274748,
+        -1.0496838578850236
+       ],
+       "p": 9.999950000249999e-06
+      },
+      "dK": {
+       "interval95": [
+        -3.2019346876269466,
+        -3.0605766137365022
+       ],
+       "p": 9.999950000249999e-06
+      }
+     },
+     "ZAlgorithm": {
+      "dQ": {
+       "interval95": [
+        -2.309744281290344,
+        -1.0359897350672302
+       ],
+       "p": 9.999950000249999e-06
+      },
+      "dK": {
+       "interval95": [
+        -3.65655468463235,
+        -3.5332256171782768
+       ],
+       "p": 9.999950000249999e-06
+      }
+     }
+    },
+    "histogram_unsound_Q_h": {
+     "1": 200000
+    },
+    "histogram_unsound_Q_d": {
+     "1": 200000
+    },
+    "histogram_unsound_K_d": {
+     "1": 200000
+    },
+    "histogram_no_sound_cell": {
+     "0": 191362,
+     "1": 8638
+    }
+   },
+   "n1000/25": {
+    "replicates": 20000,
+    "inner_Q": {
+     "interval95": [
+      -2.967281900438956,
+      -2.124870039884868
+     ],
+     "p": 9.99950002499875e-05,
+     "replicates_below_0": 20000,
+     "replicates_above_0": 0
+    },
+    "inner_K": {
+     "interval95": [
+      -3.395253207640738,
+      -3.131847327335396
+     ],
+     "p": 9.99950002499875e-05,
+     "replicates_below_0": 20000,
+     "replicates_above_0": 0
+    },
+    "full_Q": {
+     "interval95": [
+      -5.544627217764791,
+      -0.32700063378309313
+     ],
+     "p": 0.012899355032248387,
+     "replicates_below_0": 19872,
+     "replicates_above_0": 128
+    },
+    "full_K": {
+     "interval95": [
+      -5.40205086855638,
+      -1.2001004411183582
+     ],
+     "p": 0.000999950002499875,
+     "replicates_below_0": 19991,
+     "replicates_above_0": 9
+    },
+    "per_benchmark": {
+     "MapAppend": {
+      "dQ": {
+       "interval95": [
+        -1.7932099225195492,
+        -1.0355327955592182
+       ],
+       "p": 9.99950002499875e-05
+      },
+      "dK": {
+       "interval95": [
+        -4.27790143550525,
+        -4.161537880080295
+       ],
+       "p": 9.99950002499875e-05
+      }
+     },
+     "Concat": {
+      "dQ": {
+       "interval95": [
+        -11.203024593333142,
+        -10.077824925239831
+       ],
+       "p": 9.99950002499875e-05
+      },
+      "dK": {
+       "interval95": [
+        -9.108930329130951,
+        -8.105172574424165
+       ],
+       "p": 9.99950002499875e-05
+      }
+     },
+     "InsertionSort2": {
+      "dQ": {
+       "interval95": [
+        -4.6086313081570465,
+        -2.5259735455799595
+       ],
+       "p": 9.99950002499875e-05
+      },
+      "dK": {
+       "interval95": [
+        -4.301684746297189,
+        -4.164130601366361
+       ],
+       "p": 9.99950002499875e-05
+      }
+     },
+     "QuickSort": {
+      "dQ": {
+       "interval95": [
+        0.4088412134221929,
+        1.2453754027847774
+       ],
+       "p": 0.0002999850007499625
+      },
+      "dK": {
+       "interval95": [
+        0.46100570050107076,
+        0.9394914086277635
+       ],
+       "p": 9.99950002499875e-05
+      }
+     },
+     "QuickSelect": {
+      "dQ": {
+       "interval95": [
+        -0.1824523216400986,
+        1.052629983289662
+       ],
+       "p": 0.1328933553322334
+      },
+      "dK": {
+       "interval95": [
+        -0.4967146971840768,
+        0.7468795379755464
+       ],
+       "p": 0.2039898005099745
+      }
+     },
+     "MedianOfMedians": {
+      "dQ": {
+       "interval95": [
+        -2.181744391342606,
+        -1.0423397105532568
+       ],
+       "p": 9.99950002499875e-05
+      },
+      "dK": {
+       "interval95": [
+        -3.2047174781069785,
+        -3.056397365875469
+       ],
+       "p": 9.99950002499875e-05
+      }
+     },
+     "ZAlgorithm": {
+      "dQ": {
+       "interval95": [
+        -2.3096232114095,
+        -1.0378279353992768
+       ],
+       "p": 9.99950002499875e-05
+      },
+      "dK": {
+       "interval95": [
+        -3.661217551757995,
+        -3.5268488061333847
+       ],
+       "p": 9.99950002499875e-05
+      }
+     }
+    },
+    "histogram_unsound_Q_h": {
+     "1": 20000
+    },
+    "histogram_unsound_Q_d": {
+     "1": 20000
+    },
+    "histogram_unsound_K_d": {
+     "1": 20000
+    },
+    "histogram_no_sound_cell": {
+     "0": 19125,
+     "1": 875
+    }
+   },
+   "n1000/100": {
+    "replicates": 20000,
+    "inner_Q": {
+     "interval95": [
+      -2.957851759146698,
+      -2.154113366183944
+     ],
+     "p": 9.99950002499875e-05,
+     "replicates_below_0": 20000,
+     "replicates_above_0": 0
+    },
+    "inner_K": {
+     "interval95": [
+      -3.398569531785552,
+      -3.1384132687988293
+     ],
+     "p": 9.99950002499875e-05,
+     "replicates_below_0": 20000,
+     "replicates_above_0": 0
+    },
+    "full_Q": {
+     "interval95": [
+      -5.562292723434388,
+      -0.3497985513959079
+     ],
+     "p": 0.01639918004099795,
+     "replicates_below_0": 19837,
+     "replicates_above_0": 163
+    },
+    "full_K": {
+     "interval95": [
+      -5.393476442707228,
+      -1.205591088626266
+     ],
+     "p": 0.001799910004499775,
+     "replicates_below_0": 19983,
+     "replicates_above_0": 17
+    },
+    "per_benchmark": {
+     "MapAppend": {
+      "dQ": {
+       "interval95": [
+        -1.7933271045348382,
+        -1.0362997798345448
+       ],
+       "p": 9.99950002499875e-05
+      },
+      "dK": {
+       "interval95": [
+        -4.276977359874129,
+        -4.169428934666146
+       ],
+       "p": 9.99950002499875e-05
+      }
+     },
+     "Concat": {
+      "dQ": {
+       "interval95": [
+        -11.169254973112324,
+        -10.171156494624002
+       ],
+       "p": 9.99950002499875e-05
+      },
+      "dK": {
+       "interval95": [
+        -9.09484985434619,
+        -8.128293923447302
+       ],
+       "p": 9.99950002499875e-05
+      }
+     },
+     "InsertionSort2": {
+      "dQ": {
+       "interval95": [
+        -4.606579990443478,
+        -2.5343611833414985
+       ],
+       "p": 9.99950002499875e-05
+      },
+      "dK": {
+       "interval95": [
+        -4.298269820697862,
+        -4.173720129823082
+       ],
+       "p": 9.99950002499875e-05
+      }
+     },
+     "QuickSort": {
+      "dQ": {
+       "interval95": [
+        0.4085920316772052,
+        1.2605564122277408
+       ],
+       "p": 0.0006999650017499125
+      },
+      "dK": {
+       "interval95": [
+        0.46700069792057647,
+        0.9344566601811074
+       ],
+       "p": 0.0002999850007499625
+      }
+     },
+     "QuickSelect": {
+      "dQ": {
+       "interval95": [
+        -0.20536897744557725,
+        0.9981527506169845
+       ],
+       "p": 0.1368931553422329
+      },
+      "dK": {
+       "interval95": [
+        -0.5057532128431322,
+        0.7040256809142966
+       ],
+       "p": 0.22698865056747164
+      }
+     },
+     "MedianOfMedians": {
+      "dQ": {
+       "interval95": [
+        -2.1785528094549,
+        -1.042639467398339
+       ],
+       "p": 9.99950002499875e-05
+      },
+      "dK": {
+       "interval95": [
+        -3.209322709841192,
+        -3.0597116727838887
+       ],
+       "p": 9.99950002499875e-05
+      }
+     },
+     "ZAlgorithm": {
+      "dQ": {
+       "interval95": [
+        -2.309395330877798,
+        -1.0335009694529507
+       ],
+       "p": 9.99950002499875e-05
+      },
+      "dK": {
+       "interval95": [
+        -3.6546936764200484,
+        -3.5347881244681116
+       ],
+       "p": 9.99950002499875e-05
+      }
+     }
+    },
+    "histogram_unsound_Q_h": {
+     "1": 20000
+    },
+    "histogram_unsound_Q_d": {
+     "1": 20000
+    },
+    "histogram_unsound_K_d": {
+     "1": 20000
+    },
+    "histogram_no_sound_cell": {
+     "0": 19259,
+     "1": 741
+    }
+   },
+   "lead/50": {
+    "replicates": 20000,
+    "inner_Q": {
+     "interval95": [
+      -2.46309059459326,
+      -0.36969742418145507
+     ],
+     "p": 0.00119994000299985,
+     "replicates_below_0": 19989,
+     "replicates_above_0": 11
+    },
+    "inner_K": {
+     "interval95": [
+      -5.68593527146766,
+      -1.1380117185156222
+     ],
+     "p": 9.99950002499875e-05,
+     "replicates_below_0": 20000,
+     "replicates_above_0": 0
+    },
+    "full_Q": {
+     "interval95": [
+      -3.057380641038557,
+      0.38942776894735087
+     ],
+     "p": 0.0983950802459877,
+     "replicates_below_0": 19017,
+     "replicates_above_0": 983
+    },
+    "full_K": {
+     "interval95": [
+      -6.2019066437945725,
+      -0.23320667663777575
+     ],
+     "p": 0.03249837508124594,
+     "replicates_below_0": 19676,
+     "replicates_above_0": 324
+    },
+    "per_benchmark": {
+     "MapAppend": {
+      "dQ": {
+       "interval95": [
+        -1.7842000238728783,
+        -1.0093074828221669
+       ],
+       "p": 9.99950002499875e-05
+      },
+      "dK": {
+       "interval95": [
+        -7.349438731533761,
+        -3.355446219040518
+       ],
+       "p": 9.99950002499875e-05
+      }
+     },
+     "Concat": {
+      "dQ": {
+       "interval95": [
+        -7.276052537791501,
+        4.977514858781191
+       ],
+       "p": 0.9787510624468777
+      },
+      "dK": {
+       "interval95": [
+        -12.286885026372676,
+        4.6103280543446985
+       ],
+       "p": 0.44377781110944453
+      }
+     },
+     "InsertionSort2": {
+      "dQ": {
+       "interval95": [
+        -4.605008687273736,
+        -2.5275598646566513
+       ],
+       "p": 9.99950002499875e-05
+      },
+      "dK": {
+       "interval95": [
+        -7.397283573872503,
+        -3.397165734564239
+       ],
+       "p": 9.99950002499875e-05
+      }
+     },
+     "QuickSort": {
+      "dQ": {
+       "interval95": [
+        -1.194386959953555,
+        0.838285208899895
+       ],
+       "p": 0.4693765311734413
+      },
+      "dK": {
+       "interval95": [
+        -2.7736865963863893,
+        1.9886091422554952
+       ],
+       "p": 0.9542522873856307
+      }
+     },
+     "QuickSelect": {
+      "dQ": {
+       "interval95": [
+        -1.0954940306843595,
+        1.2044685814165033
+       ],
+       "p": 0.33998300084995753
+      },
+      "dK": {
+       "interval95": [
+        -2.2560445889905645,
+        2.2033760558393656
+       ],
+       "p": 0.5889705514724264
+      }
+     },
+     "MedianOfMedians": {
+      "dQ": {
+       "interval95": [
+        -2.186134056459753,
+        -1.06141190423321
+       ],
+       "p": 9.99950002499875e-05
+      },
+      "dK": {
+       "interval95": [
+        -6.308079107800582,
+        -2.310370813245421
+       ],
+       "p": 9.99950002499875e-05
+      }
+     },
+     "ZAlgorithm": {
+      "dQ": {
+       "interval95": [
+        -2.3096668588124967,
+        -1.0354467446838056
+       ],
+       "p": 9.99950002499875e-05
+      },
+      "dK": {
+       "interval95": [
+        -6.766398468941272,
+        -2.7706522714737023
+       ],
+       "p": 9.99950002499875e-05
+      }
+     }
+    },
+    "histogram_unsound_Q_h": {
+     "1": 20000
+    },
+    "histogram_unsound_Q_d": {
+     "1": 20000
+    },
+    "histogram_unsound_K_d": {
+     "1": 20000
+    },
+    "histogram_no_sound_cell": {
+     "0": 19125,
+     "1": 875
+    }
+   }
+  }
+ },
+ "recomputed": {
+  "primary_endpoint": -2.5775700746973382,
+  "primary_interval95_full": [
+   -5.575153753409292,
+   -0.33865213437574226
+  ],
+  "primary_interval95_inner": [
+   -2.962056593084412,
+   -2.135091829191177
+  ],
+  "primary_p_raw": 0.013369933150334249,
+  "control_endpoint": -3.2273137714198374,
+  "control_interval95_full": [
+   -5.403099895784407,
+   -1.2214267639350869
+  ],
+  "control_p_raw": 0.0013399933000334998,
+  "lead_sensitivity_interval95_full": [
+   -3.057380641038557,
+   0.38942776894735087
+  ],
+  "sound_of_7": {
+   "hybrid/Q": 6,
+   "hybrid/K": 6,
+   "data_driven/Q": 6,
+   "data_driven/K": 6
+  },
+  "headline_F4_block_counts": {
+   "hybrid": {
+    "total": 18,
+    "nonempty_blocks": 14,
+    "largest_block_count": 3
+   },
+   "data_driven": {
+    "total": 55,
+    "nonempty_blocks": 26,
+    "largest_block_count": 4
+   }
+  }
+ },
+ "seconds": {
+  "point": 0.1,
+  "bootstrap": 258.4,
+  "total": 259.1
+ }
+}

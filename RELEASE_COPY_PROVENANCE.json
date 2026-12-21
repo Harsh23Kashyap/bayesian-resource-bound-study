@@ -1,0 +1,74 @@
+{
+  "files": {
+    "results/extension-run.json": {
+      "original_sha256": "c4c514b1747b23db5c57e3b0f6d4bb38df72b0bf224f98ea57bf666551c72958",
+      "release_sha256": "3f6de95bde6e8b9a47471974668893b8e15e11631bbd7b75ff50ca0e6719166a"
+    },
+    "results/extension-run.v1.json": {
+      "original_sha256": "db3de7c56c711c52fe6f804f8795e4a07ae045b7503078f2e0e1d40d4ffd770b",
+      "release_sha256": "9800897e2483ff45eb933eb4d69e519da3935ea20da982c668062887e621d347"
+    },
+    "results/extension-run.v2.json": {
+      "original_sha256": "cfeb3c57dc18b08c92be0f70246430655e3b95c9cb0ee79e958a614ccb602791",
+      "release_sha256": "a5342e0345872a4f36c806070ec3c9e5a30b54519af5b30a814c52afaca9543a"
+    },
+    "results/extension-run.v3.json": {
+      "original_sha256": "fe87b1f7ae30f36a2bb14c2945a9ccd3a792bf9bbc8044833079de83ec3c343a",
+      "release_sha256": "ed862900c9fa2efef0a5d0fd2e375aea9c577705fb9d09131bc7f513d354774b"
+    },
+    "results/extension-run.v4.json": {
+      "original_sha256": "98bc995454f0b41ba60f3a306633385284cde40271ed8f6eb7b6f6a72bcb98cb",
+      "release_sha256": "ffe34de68d067707841f97b5e34dc4a586bda816cc7e09f486644a8ea8867aa4"
+    },
+    "results/extension-run.v5.json": {
+      "original_sha256": "f83cdb0c2b4e99aa85eeb98cac976f617408c50387bb23c3303062ff9110f787",
+      "release_sha256": "395026c23708c35e2ef5332b8854b8dc746cbaf75fe3ad2a3600daa5b03e8bc8"
+    },
+    "results/rerun-2.json": {
+      "original_sha256": "599e64fc2e4ffc1054e1eb77165db929df7a76047dd48bc5a0f52249ed2c25f9",
+      "release_sha256": "5630c101bcafbb2e9143f7ba68fed167ab3750c4dc74ab93302675b47ce9ea3f"
+    },
+    "results/rerun-amendment-2.json": {
+      "original_sha256": "b8f2edff4340b7a48325b0651766dbb9047189a5d90d98728394735592780b4e",
+      "release_sha256": "b026fcc7602c342affe6f90e37c194914718e8262b7f0ca2e52ebf6c68052db4"
+    },
+    "results/rerun-amendment-3.json": {
+      "original_sha256": "a1e703743aab807d249cafcd251dc629a947e88f902f69500c1e74d4494f7308",
+      "release_sha256": "c5ff61b8c14f2a7a63da27c9f2dd80ceccd0ea0b69c09e4f1f694658f32d7e32"
+    },
+    "results/rerun-amendment-5.json": {
+      "original_sha256": "cbea99a04f2dc2d3ff209787d16995c0c164ac68e0caa3fd6c276da0cea8d63b",
+      "release_sha256": "1766e743de83d5b6fe3b111314e67837f5f5d970645f2152b62eeda74bded9d5"
+    },
+    "results/rerun-amendment-6.json": {
+      "original_sha256": "209ac1e5e26f0983b0288c3c5620d9ac8189461d03e7b410cfe028f54262fc97",
+      "release_sha256": "a7b35e5f9f03858dd75d99f78a2ee8af3c33bccc29fa00537687c2da1de65758"
+    },
+    "results/rerun-amendment-7.json": {
+      "original_sha256": "88e1f8796be89670883b949819c4cce3e32b213d89208d8e34df5f25737c66fa",
+      "release_sha256": "e6277b5f282e1a1bd187d58dc29231c4ad031865a1cd682c79802cc59938e0dc"
+    },
+    "results/rerun.json": {
+      "original_sha256": "1706ad1c2e01b4803374793a0f2864d62956cb2457705504964b566b0b26f84a",
+      "release_sha256": "71f03af376a593d6fa1c29ba3efb1d005b4ac9e652624398456266dedaa5feb7"
+    }
+  },
+  "notice": "Original validation hashes and scientific files are preserved. These pairs verify only path-redacted publication copies, not original execution seals. Private workstation receipts are not included.",
+  "numeric_boolean_structure_equal": [
+    "results/extension-run.json",
+    "results/extension-run.v1.json",
+    "results/extension-run.v2.json",
+    "results/extension-run.v3.json",
+    "results/extension-run.v4.json",
+    "results/extension-run.v5.json",
+    "results/rerun-2.json",
+    "results/rerun-amendment-2.json",
+    "results/rerun-amendment-3.json",
+    "results/rerun-amendment-5.json",
+    "results/rerun-amendment-6.json",
+    "results/rerun-amendment-7.json",
+    "results/rerun.json"
+  ],
+  "schema": 1,
+  "scope": "publication-path-redaction"
+}

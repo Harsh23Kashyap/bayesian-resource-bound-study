@@ -1,0 +1,166 @@
+{
+ "pairs": [
+  {
+   "name": "light ink on ground",
+   "fg": "#1f2629",
+   "bg": "#e4e6e1",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on ground",
+   "fg": "#4c565a",
+   "bg": "#e4e6e1",
+   "kind": "text"
+  },
+  {
+   "name": "light ink on surface",
+   "fg": "#1f2629",
+   "bg": "#d8dbd4",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on surface",
+   "fg": "#4c565a",
+   "bg": "#d8dbd4",
+   "kind": "text"
+  },
+  {
+   "name": "light button label on action",
+   "fg": "#e4e6e1",
+   "bg": "#1f2629",
+   "kind": "text"
+  },
+  {
+   "name": "light action on ground",
+   "fg": "#1f2629",
+   "bg": "#e4e6e1",
+   "kind": "ui"
+  },
+  {
+   "name": "light sound text on ground",
+   "fg": "#34563b",
+   "bg": "#e4e6e1",
+   "kind": "text"
+  },
+  {
+   "name": "light unsound text on ground",
+   "fg": "#743934",
+   "bg": "#e4e6e1",
+   "kind": "text"
+  },
+  {
+   "name": "light sound mark on surface",
+   "fg": "#416c4a",
+   "bg": "#d8dbd4",
+   "kind": "ui"
+  },
+  {
+   "name": "light unsound mark on surface",
+   "fg": "#914841",
+   "bg": "#d8dbd4",
+   "kind": "ui"
+  },
+  {
+   "name": "light sound mark on ground",
+   "fg": "#416c4a",
+   "bg": "#e4e6e1",
+   "kind": "ui"
+  },
+  {
+   "name": "light unsound mark on ground",
+   "fg": "#914841",
+   "bg": "#e4e6e1",
+   "kind": "ui"
+  },
+  {
+   "name": "light brass rule on ground",
+   "fg": "#716136",
+   "bg": "#e4e6e1",
+   "kind": "ui"
+  },
+  {
+   "name": "light hairline track on ground",
+   "fg": "#7c7970",
+   "bg": "#e4e6e1",
+   "kind": "ui"
+  },
+  {
+   "name": "light focus ring on ground",
+   "fg": "#1f2629",
+   "bg": "#e4e6e1",
+   "kind": "ui"
+  },
+  {
+   "name": "dark ink on ground",
+   "fg": "#e4e6e1",
+   "bg": "#1f2629",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on ground",
+   "fg": "#989d9b",
+   "bg": "#1f2629",
+   "kind": "text"
+  },
+  {
+   "name": "dark ink on surface",
+   "fg": "#e4e6e1",
+   "bg": "#2b3134",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on surface",
+   "fg": "#989d9b",
+   "bg": "#2b3134",
+   "kind": "text"
+  },
+  {
+   "name": "dark button label on brass action",
+   "fg": "#1f2629",
+   "bg": "#bfb088",
+   "kind": "text"
+  },
+  {
+   "name": "dark brass action on ground",
+   "fg": "#bfb088",
+   "bg": "#1f2629",
+   "kind": "ui"
+  },
+  {
+   "name": "dark sound text on ground",
+   "fg": "#8cb794",
+   "bg": "#1f2629",
+   "kind": "text"
+  },
+  {
+   "name": "dark unsound text on ground",
+   "fg": "#e1938a",
+   "bg": "#1f2629",
+   "kind": "text"
+  },
+  {
+   "name": "dark sound mark on surface",
+   "fg": "#8cb794",
+   "bg": "#2b3134",
+   "kind": "ui"
+  },
+  {
+   "name": "dark unsound mark on surface",
+   "fg": "#e1938a",
+   "bg": "#2b3134",
+   "kind": "ui"
+  },
+  {
+   "name": "dark hairline track on ground",
+   "fg": "#7c7970",
+   "bg": "#1f2629",
+   "kind": "ui"
+  },
+  {
+   "name": "dark focus ring on ground",
+   "fg": "#bfb088",
+   "bg": "#1f2629",
+   "kind": "ui"
+  }
+ ]
+}

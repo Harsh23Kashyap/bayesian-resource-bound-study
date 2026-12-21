@@ -1,0 +1,33 @@
+{
+ "label": "POST HOC diagnostic, not a protocol analysis",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "reps": 2000,
+ "replicates": 20000,
+ "pairs_per_replicate": {
+  "1": 902,
+  "7": 19098
+ },
+ "single_pair_benchmark": {
+  "QuickSelect": 902
+ },
+ "interval95_full_replay": [
+  -3.022167983862392,
+  4.362482395447207
+ ],
+ "interval95_full_replicates_with_ge4_pairs": [
+  -3.0398027741310982,
+  1.2980394377887028
+ ],
+ "replicates_with_ge4_pairs": 19098
+}

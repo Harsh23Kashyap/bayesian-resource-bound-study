@@ -1,0 +1,79 @@
+{
+ "ran": true,
+ "command": "cd . && python3 scripts/run_amendment7_with_receipt.py main",
+ "started": "2026-12-11T17:30:08Z",
+ "finished": "2026-12-11T17:33:51Z",
+ "exit_code": 0,
+ "outputs": [
+  "results/amendment-7/main/amendment7.json",
+  "results/amendment-7/main/progress.jsonl",
+  "results/freeze-amendment-7.json",
+  "results/extension-run.v5.json",
+  "results/amendment-6/main/amendment6.json",
+  "results/amendment-6/main/progress.jsonl",
+  "results/freeze-amendment-6.json",
+  "results/extension-run.v4.json",
+  "results/amendment-5/main/amendment5.json",
+  "results/amendment-5/main/progress.jsonl",
+  "results/freeze-amendment-5.json",
+  "results/extension-run.v3.json",
+  "results/amendment-3/main/amendment3.json",
+  "results/amendment-3/main/progress.jsonl",
+  "results/freeze-amendment-3.json",
+  "results/extension-run.v2.json",
+  "results/amendment-2/main/amendment2.json",
+  "results/amendment-2/main/progress.jsonl",
+  "results/freeze-amendment-2.json",
+  "results/extension-run.v1.json",
+  "results/extension/main/extension.json",
+  "results/extension/main/progress.jsonl",
+  "results/reproduction/main/reproduction.json",
+  "results/extension/rerun/extension.json",
+  "results/extension/rerun/progress.jsonl",
+  "results/reproduction/rerun/reproduction.json",
+  "results/rerun.json",
+  "results/posthoc/pair-counts/pair-counts.json"
+ ],
+ "receipts": 1,
+ "receipt_files": [
+  "results/receipts/amendment7-main.json.gz"
+ ],
+ "run": "AMENDMENT-7.md, exploratory post-outcome diagnostic, released-output replay; 222.9 s wall time (receipt); run directly, not through prt heavy, because it is numpy analysis under 15 minutes and 4 GB",
+ "seal": "results/freeze.json and freeze-amendment-2, -3, -5, -6 and -7 checked intact by the runner before reading data (AMENDMENT-7 sealed 2026-12-11T23:00:03+0530, before any AMENDMENT-7 quantity was computed on released draws); the runner checked 56 point Table 1 and F(4) counts against AMENDMENT-3 (0 differences)",
+ "primary_readout": "Exploratory, no decision rule. Layout from the artifact code: PyStan 3 interleaves the 4 chains draw by draw and the RaML merge reverses the feasible draws, so a contiguous block of 400 stored draws is an iteration-time quarter, not a chain. Chain-stratified block bootstrap (blocks of 12 iterations within each chain, 20,000 replicates): 90 of 90 earlier draws-only difference, contrast and c* intervals survive (42 of 42 AMENDMENT-3, 48 of 48 AMENDMENT-6); width ratios 0.87 to 1.22 (AMENDMENT-3) and 0.96 to 1.09 (AMENDMENT-6 n1000). Largest split R-hat over the 17 BayesWC cells 1.0046 (Concat hybrid sound indicator); none above 1.01. Only ZAlgorithm hybrid shows within-chain dependence (stored-order lag-4 autocorrelation 0.31, multi-chain ESS of the rank-normalised leading coefficient 507 of 1,600). Draw retention: 7 of 17 BayesWC cells keep fewer than 1,600 draws; Concat hybrid keeps 1,200, so its Table 1 value 96.7% (1,160 of 1,200) would lie between 72.5% and 97.5% over the configured 1,600 draws; MapAppend hybrid 100% of 1,520 would lie between 95.0% and 100%",
+ "earlier_records": [
+  {
+   "path": "results/extension-run.v5.json",
+   "sha256": "f83cdb0c2b4e99aa85eeb98cac976f617408c50387bb23c3303062ff9110f787",
+   "note": "byte-identical copy of the AMENDMENT-6 run record (1 receipt)"
+  },
+  {
+   "path": "results/extension-run.v4.json",
+   "sha256": "98bc995454f0b41ba60f3a306633385284cde40271ed8f6eb7b6f6a72bcb98cb",
+   "note": "byte-identical copy of the AMENDMENT-5 run record (1 receipt)"
+  },
+  {
+   "path": "results/extension-run.v3.json",
+   "sha256": "fe87b1f7ae30f36a2bb14c2945a9ccd3a792bf9bbc8044833079de83ec3c343a",
+   "note": "byte-identical copy of the AMENDMENT-3 run record (1 receipt)"
+  },
+  {
+   "path": "results/extension-run.v2.json",
+   "sha256": "cfeb3c57dc18b08c92be0f70246430655e3b95c9cb0ee79e958a614ccb602791",
+   "note": "byte-identical copy of the AMENDMENT-2 run record (1 receipt)"
+  },
+  {
+   "path": "results/extension-run.v1.json",
+   "sha256": "db3de7c56c711c52fe6f804f8795e4a07ae045b7503078f2e0e1d40d4ffd770b",
+   "note": "byte-identical copy of the sealed first run's record (5 receipts)"
+  }
+ ],
+ "outputs_sha256": {
+  "results/amendment-7/main/amendment7.json": "4cc1aa2cea1d2bf81df2aa94ad7243a7077f37fb38b4e06376d98edf82c88013",
+  "results/amendment-7/main/progress.jsonl": "8044b29a414f274d7e6c0f0847495dd4c1388400dac08026265ac3939e6d0d3d",
+  "results/receipts/amendment7-main.json.gz": "2327a5b0eb81990680a1f2d5810bf6707878221c878d1179b1d785fe68237d72"
+ },
+ "unrun": [
+  "Fresh-seed BayesWC inference (native, no Docker): not attempted. The artifact build needs OCaml 4.06.0 (released before Apple-silicon support in OCaml), core v0.11.3, Intel oneAPI MKL (x86 only), an x86 Clp 1.17.9 binary and PyStan 3, and the Stan seed is fixed at 1 in raml/probabilistic_programming/stan_survival_analysis.ml line 77, so a new seed also needs a source edit. Next step on an x86-64 Linux machine: `docker build -t hybrid_aara .` in the artifact repository, change random_seed, rerun QuickSort BayesWC and compare with the released QuickSort first."
+ ]
+}

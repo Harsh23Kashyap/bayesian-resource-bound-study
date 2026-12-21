@@ -1,0 +1,49 @@
+{
+ "ran": true,
+ "command": "cd . && python3 scripts/run_amendment3_with_receipt.py main",
+ "started": "2026-12-10T08:35:35Z",
+ "finished": "2026-12-10T08:41:58Z",
+ "exit_code": 0,
+ "outputs": [
+  "results/amendment-3/main/amendment3.json",
+  "results/amendment-3/main/progress.jsonl",
+  "results/freeze-amendment-3.json",
+  "results/extension-run.v2.json",
+  "results/amendment-2/main/amendment2.json",
+  "results/amendment-2/main/progress.jsonl",
+  "results/freeze-amendment-2.json",
+  "results/extension-run.v1.json",
+  "results/extension/main/extension.json",
+  "results/extension/main/progress.jsonl",
+  "results/reproduction/main/reproduction.json",
+  "results/extension/rerun/extension.json",
+  "results/extension/rerun/progress.jsonl",
+  "results/reproduction/rerun/reproduction.json",
+  "results/rerun.json",
+  "results/posthoc/pair-counts/pair-counts.json"
+ ],
+ "receipts": 1,
+ "receipt_files": [
+  "results/receipts/amendment3-main.json.gz"
+ ],
+ "run": "AMENDMENT-3.md, exploratory, released-output replay; 383.5 s wall time (receipt); run directly, not through prt heavy, because it is numpy bootstrap analysis under 15 minutes and 4 GB (orchestrator heavy-queue scope)",
+ "seal": "results/freeze.json, results/freeze-amendment-2.json and results/freeze-amendment-3.json checked intact by the runner before reading data (AMENDMENT-3 sealed 2026-12-10T14:05:28+0530, before any AMENDMENT-3 quantity was computed on released draws)",
+ "primary_readout": "QuickSort BayesWC, leading-coefficient soundness, budget 4: hybrid 18 of 1562 draws (0.0115) sound and within 4 times the true cost at n = 1000, data-driven 55 of 1596 (0.0345); difference -0.0229, 95% interval -0.0330 to -0.0134 (20,000 replicates, blocks of 50); Holm-adjusted p 0.0070 of 70 tests; established by the sealed reading rule",
+ "earlier_records": [
+  {
+   "path": "results/extension-run.v2.json",
+   "sha256": "cfeb3c57dc18b08c92be0f70246430655e3b95c9cb0ee79e958a614ccb602791",
+   "note": "byte-identical copy of the AMENDMENT-2 run record (1 receipt)"
+  },
+  {
+   "path": "results/extension-run.v1.json",
+   "sha256": "db3de7c56c711c52fe6f804f8795e4a07ae045b7503078f2e0e1d40d4ffd770b",
+   "note": "byte-identical copy of the sealed first run's record (5 receipts)"
+  }
+ ],
+ "outputs_sha256": {
+  "results/amendment-3/main/amendment3.json": "6cfde87f304da8109215dc87ffdada5fac866320dd8de97d6712c19e792eccd3",
+  "results/amendment-3/main/progress.jsonl": "588725b1a655a353745e48da9c377c79d215eac30fcc5ae4ab1d3bcf0abf054e",
+  "results/receipts/amendment3-main.json.gz": "589af618de00f35e8fbde1666bdf3297e1afe7051eb37bd99a8ef8d4ba08387d"
+ }
+}

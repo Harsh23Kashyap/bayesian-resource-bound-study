@@ -1,0 +1,7 @@
+# Structural numbers that are citation identifiers, a year, a licence version or a table name, not results
+2024
+10.1145
+3656380
+10937074
+1.1
+9

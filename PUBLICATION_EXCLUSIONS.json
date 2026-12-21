@@ -1,0 +1,570 @@
+{
+  "files": [
+    {
+      "path": "qa/screenshots/step-pick-MedianOfMedians-BayesWC.png",
+      "sha256": "59b9be1a9c1f4aed5577fcf86737891929478c8e5e1d6ca7e7a21a43d5dfb9a3",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "qa/screenshots/phone-home.png",
+      "sha256": "0d90d0dd4366d8e1cf181fdaee3a0e205b839c1cfbe635ad489ce0a21c40fc38",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "qa/screenshots/step-slack-chart-drawn-QuickSelect-without-an-interval.png",
+      "sha256": "d386ae62ff6765b0284b56868bb3577a983d705044a9f9be28f5e9f014bc27fc",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "qa/screenshots/phone-text-250.png",
+      "sha256": "4d6af3c0668ab7a3708d26e5c1b9e565905d4745c30a642cb19a9280f4a451de",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "qa/screenshots/phone-expanded.png",
+      "sha256": "33143fbd135f301bca78789308b4916cb7356d136e902f07e85d5cf46be723af",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "qa/screenshots/step-pick-Concat-then-BayesPC-described-only-.png",
+      "sha256": "95a3b0380108cf076e740c05f8d022e752e29023ed1e81cd58b5a99ced6b67a5",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "qa/screenshots/tablet-text-200.png",
+      "sha256": "1a5fed05e1d449a1f8d4e3a1d2a9ec40c1a5fa8b6ccb0b2f0423beaf26ece170",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "qa/screenshots/phone-404-250.png",
+      "sha256": "6d85b0a3c9ae8de34e4250fb06a30a7d0672d0507afcac2dc7597558686a7a7a",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "qa/screenshots/step-open-the-regret-note-m-and-signed-margin-for-7-benchmarks.png",
+      "sha256": "33342340414c1df7f43ab2675a9e03bff108c085d2357c2a9a4e7df9425b45fc",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "qa/screenshots/desktop-expanded.png",
+      "sha256": "2b7a801f91995ec8e51dd1e83587c28e8d4847f9ea325b4bf9d9c4ea5071a2c8",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "qa/screenshots/tablet-home.png",
+      "sha256": "1a3cc81dce0c2d6c28f6c0380db3bb6ca78ec665a676ba061fd073b4007cc478",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "qa/screenshots/step-step-and-pause.png",
+      "sha256": "548a0a6c367a2741980f44574f47d2798c40cfea50c29291c539734b41365bd0",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "qa/screenshots/desktop-home.png",
+      "sha256": "b290d2dfa02aafa74139d99700b0e71d28d79d0d7019f839ee7683155af20925",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "qa/screenshots/step-regret-lane-drawn-for-7-benchmarks.png",
+      "sha256": "50b21a7046e730aff92e69a06238c981f1d2e9611ef346a9964cf1a76ad4a496",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "qa/screenshots/step-fold-lane-drawn-for-all-7-and-the-7-delete-one-folds.png",
+      "sha256": "821cbf308654795f81040548af794b9d1db089e8b31085f53a62e2577b2d9937",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "qa/screenshots/step-open-the-appendix-note.png",
+      "sha256": "2aa1a1e5606aabf8fb97e7da03ff52ae5d5ff68d7c0819917a8b92aaa3ddf297",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "qa/screenshots/tablet-expanded.png",
+      "sha256": "f6a21e3335e32056fdbdba21a6959747d8d313ad6fd5185ab0e72fefdadf17e5",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "qa/screenshots/step-c-chart-drawn-for-7-BayesWC-cells.png",
+      "sha256": "a9b03943974bf7539a1c691c4e4bd09d51994cbeecd9fd3be8192e0f44a93649",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "qa/screenshots/step-pick-QuickSort-BayesWC-the-cell-that-goes-the-other-way.png",
+      "sha256": "9c8308b7631aeed1dfc9c1cd6eba6d6d81baeeb053bb81afbaf74f2315db2c86",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "qa/screenshots/desktop-dark.png",
+      "sha256": "e804a0ee18d1436b2ad3fd16596d8463185355ca8bc288f2588714e447fb3b28",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/1024.png",
+      "sha256": "c1c744368b1fc3c98087a21f29fc2100ec7b5d83192c2ae50b125c5ec6815b2a",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/820.png",
+      "sha256": "515d494cb1f466b53ba7f41e3d176198bd5e13b531d7f3b119e60f1e02d6a116",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/1440.png",
+      "sha256": "4e9d55061fe5e5e89394500da367d251f0f8228f4afec77753bc21ec3042ccd0",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/390.png",
+      "sha256": "f90377df0ed47235e81eaabce65953182eb4b6f09a3de65d3dcbf53924484a3e",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/768.png",
+      "sha256": "32955216fc37ee1cd89feb44fd5044745a957b69092ce4aa9e2c41eb0abbf0dd",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-1024-4.png",
+      "sha256": "3713e5a5ce77b1012aa07677d9d5558a3d96054e6cecb1d0893a36069480aca0",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-820-2.png",
+      "sha256": "0951b9820ede91ce7b8096b45d39a19e90cab7ff1210f5c854f07f550d829a91",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-768-1.png",
+      "sha256": "ab35a6d87ae265ed7b56c2bf9586f2d43c9373fd409f801a3d964795be16032e",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-820-3.png",
+      "sha256": "5b16eb3e99aadec741e9e4077a4b130021f0cd5bd6ca82160ec6463c1f212b69",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-1024-5.png",
+      "sha256": "cb8f5130b73c8dc802ab0158d7e1e5bd514d5e66a630dd497c3a4bf489761abc",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-1024-7.png",
+      "sha256": "0899e1fac004d0c535bede7a0cf6d0a6f76753a6584a69e2de7c144fde371611",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-820-1.png",
+      "sha256": "55d79603bfbd43acd01d4d7f80ceaacf16a568cc7718fdf3200810846f355fb0",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-768-2.png",
+      "sha256": "7325c603e10e62db84e88827b26a94106db204771592abb604ad68dd9de6c9f5",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-768-3.png",
+      "sha256": "9d51436311ea83b70b08de52a35a80d466afca0ab21e3220f4c5ce93bac8de97",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-1024-6.png",
+      "sha256": "50784b87b8ec32780fd4334644af46688db59c0de5d6873b209061168dd6953d",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-1024-2.png",
+      "sha256": "b1747b685c594ef6f56e1046947c1c274053f0e129d60c074950ab9cc51d81cb",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-768-7.png",
+      "sha256": "6c89efe7b91e45579c8cd93bbb5c7262664e9db7668456d52c1de5032c6a99c4",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-820-4.png",
+      "sha256": "5dfcdf98f24eee4ea28aa52f2a03a8262074da31a55cf58e323dbff83bf48bbb",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-820-5.png",
+      "sha256": "eb02ec8b6efc1453b971dc19ac7a7cdfc8feb2035d9d67b09d4657c7824c7db5",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-768-6.png",
+      "sha256": "1936fec8c89ab576d0d9b5c273d5437a0c5de9c2de0f5231af8f605e7f91ba3b",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-1024-3.png",
+      "sha256": "d0697b8ae694c68b854b1e3bbd015d2b0d10c6fff2f805fafe14d3eb2663938e",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-1024-1.png",
+      "sha256": "a321eed9e19551cb0cc2ee79f07dd84f4e9ccadf5aaa397267560ed193346d7d",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-768-4.png",
+      "sha256": "8291e975885d2162ea50d4ffbf98d4485b60bb0714c9a94f95fe412fa2d22334",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-820-7.png",
+      "sha256": "c304053d4c277e3b533ac4e44924cef64e00f419cf15b7df4054da9c28356ac5",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-820-6.png",
+      "sha256": "cfe7f9e5047445c351992071ba29fd9321e2c4ca52f0430fab00d361e892f492",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-768-5.png",
+      "sha256": "1da9625134286088502d008634323c226333546ef688122e554de9ebbb1881cc",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-1440-9.png",
+      "sha256": "d8fc0c98800595c7e6a49cc1529f433566c230205beb87fd8c171e091647209a",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-1440-8.png",
+      "sha256": "3ae659e7894fcdd35ab75bbfe63b9ffd0f763b6a85a3aa0c05e89df0dd7017f4",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/first-390.png",
+      "sha256": "910a573fd468cf670b3f53974c5cc1d142f17a49b73470e68ee0977d884ca290",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-390-8.png",
+      "sha256": "dbd2c10a6915ac30289cea1f52632a87e846e96d9049fb06a69647d45f65e60e",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-390-9.png",
+      "sha256": "3fe8bfc8552426eab6d7ffe3cdbe2c358564407ce0a2d2e1e0a88b222cf8e5a3",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/first-768.png",
+      "sha256": "96857cc92aa22d6adaaed6e898dc5573573d81b0d753d407a62df4f4ea2345dc",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-390-7.png",
+      "sha256": "dd775cb6a027dd512c7e4de23f08d20bf89e7ac9c084e112c510934b08159957",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-1440-3.png",
+      "sha256": "89582bb7466b6d1fdc9e3347bb93e38ddc2cf0ee7c17b823b68e45b0ba905cbb",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-1440-2.png",
+      "sha256": "387838e329d30bfe25386a0f5183c71cfa9a9624970eb726c8b79b86ece0da23",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-390-6.png",
+      "sha256": "a62f4237e3d4e264c936801b7196f87bf26042948a0f467c8021ad3102daa931",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-390-4.png",
+      "sha256": "daa980568fa6a5087a51b09b5732f67e44dc41832b945b2642868e2353fc4e2e",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/first-820.png",
+      "sha256": "076701ebad4617459f8492de2c13e7fa3f4c9deb73e2394c7742bd9277ec59c5",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-1440-1.png",
+      "sha256": "ad41436457feb677b14617ea2b6f4c6d5bd58d941201e20e57db9d9d066f4daa",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-390-5.png",
+      "sha256": "e3c34938b561a0786a3641c31c9cafa287dd31c3a990e8355e52e51649cb7918",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-390-1.png",
+      "sha256": "9f7418a84130bce174b427b36abfedc60125078a9b053c85c1f8ca88ee16db72",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-1440-5.png",
+      "sha256": "cffc5a87f46cfcbed78307df91b9bf3d851ac504f3e40d82bc464781d885d4d1",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/first-1024.png",
+      "sha256": "0a27eb81e76df17ebed37923c59f08e44a7fd3a1ff247a305dc9e392f6fdccac",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-1440-4.png",
+      "sha256": "baf87d49fa533cf678a88b6197648d3c8015faa3b0e791a161a84ce2a2d99acf",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-390-2.png",
+      "sha256": "38ee9e79d73bc66fa53d4bea04163c0494345ddb4beb475c3a6466df9c05f761",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-1440-6.png",
+      "sha256": "5d85708da7d442d2526350d8fa045dc1cdaa9aa2a1c95c46fff015f2bb639e68",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-1440-7.png",
+      "sha256": "9887c1152692a836eb7b8a9164c12735edc0f3be0b77ced0cb7a5228ff8fff38",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-390-3.png",
+      "sha256": "34ca3734c9cbefbd4adf45981152a3a004dcab10e3cc621da8d2fdc64e2a7eff",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-768-8.png",
+      "sha256": "93689527b774f26b2239395983a314d26e6bc6d88bcaec61024ebcea2dc49e88",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-768-9.png",
+      "sha256": "8d27fa08c95acc71cc9cf310285766b654af58a8f2587e49d63bf0e4ec303e1e",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-820-8.png",
+      "sha256": "3aeed3dedfe61ba542bb249efa414be8e08e7564dec4e553c20262155aef0cad",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-820-9.png",
+      "sha256": "923a011d4ee52fe000aba0dfea3e22d21f2d949006df4305a69bc8828954fb14",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-1024-8.png",
+      "sha256": "755a47e36f5f5c99fa32da1421cdce4a957240528b612933afd8a59270078f1e",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/first-1440.png",
+      "sha256": "aec1bb239be7495bdbd1854a0fbe92be81c8848c50ec032a58840d1af892167b",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/layout/screen-1024-9.png",
+      "sha256": "69c0241398f93332be216b8c9ae0cffa017e5ef61a4b0fb45dd646c5e064329a",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-02-b.jpg",
+      "sha256": "9483ad9b50f8df9653ea6d636314515c5b4cf83b56b2f6e32ae469a4192db057",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-02-a.jpg",
+      "sha256": "cc7ca9d63b76013370ac01441d5a3efeed29298198d06221c5f35418349b776e",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/desktop-sec-08-a.jpg",
+      "sha256": "064a7ecd8636efc59386b9619132ca44f2ac01de6c722cfacd6c5f159190d044",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-04-b.jpg",
+      "sha256": "204cd99b087b6ed133d6b49b3fecd40f3325960ed9fe3d7728497c0c27cece25",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-06-a.jpg",
+      "sha256": "7cd3ebeedcfcace8aace2c1a310c199e12b6181f0e4f5779e140d046b94ee54e",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/desktop-sec-11-a.jpg",
+      "sha256": "60e7b45808e713fc87d5e9eb5c81e7927e57f38e4cae55bbdf9a9b5516fa50de",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-04-a.jpg",
+      "sha256": "890de112fa0d26725a750c3ed671b06153ece728b06d614b352a8ae11fde94d0",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-06-b.jpg",
+      "sha256": "f6ca412ff89ba61c95ef3d6ccc72478af44d369afd4d796fa9334cb8201445d5",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-03-a.jpg",
+      "sha256": "41aaf6a239d21d6826e87836b8f85a6e1b85492f61b935cb7fee5c50b3ec6d65",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-03-b.jpg",
+      "sha256": "86661b08925299eeb7c79da3cde1aebf54385a7de77121ab198d7dcb0906866f",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-01-a.jpg",
+      "sha256": "ad3fc52f63c12cffba767b2dddeb1e82c318a69b7f380f9dd5b11ab09dd4187e",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-03-c.jpg",
+      "sha256": "98ef636edcb888bcc39b78707502ecfcf07b1853d2964e239dee5163254d4ea9",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-05-a.jpg",
+      "sha256": "b5f71da2f5ee44fe2d5ba3bf2674818518612ae74c9c74894ddff0fba006f684",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-07-b.jpg",
+      "sha256": "4a0b94f79d38e2e1e07bca3e645b03d74f673819dd72f036bc052eefc7d3db6b",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/desktop-sec-09-a.jpg",
+      "sha256": "37585cc44906513683419635a3808ed32382afda5c6967c017ab56769e9f7dcd",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-05-b.jpg",
+      "sha256": "4a46dd411dcf963510037eeeb4b90416075d87e8908f6f302e5b7e14ee810404",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/desktop-sec-10-a.jpg",
+      "sha256": "bc0335541296ae8ee4bcd912abd12ef3961e10ab667781a948f9112b7ac52439",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-05-c.jpg",
+      "sha256": "d9537e6c273301cc1ef17bb6a30dbfcd98b6067e19859a6726488e5051edfec6",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-07-a.jpg",
+      "sha256": "544ecb6f73a3ff0ebd3da314d551ffedb77c33137df750a7727d1278fd3b2bcd",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-09-c.jpg",
+      "sha256": "f504221dcf1851c3d155a77b3621b5ee435e22388f62a4c696f8ee0134d1c0f7",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-10-b.jpg",
+      "sha256": "343d73eee87fa666bcf5eb8024e1616cd064fe3d0a44de1b3f02ec59d1b9607f",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-09-b.jpg",
+      "sha256": "a9342c54f9dde56f40be311ccfb0fbfaff4ac5ae23824906fd2b426fa3bde9c6",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/desktop-sec-05-a.jpg",
+      "sha256": "ebc313914f7c6786d40cb6f5fb2e28fe91584617490693fd9b0937b7acffbff1",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/desktop-sec-07-a.jpg",
+      "sha256": "f34f3ee78821f7712bc30d0fc83bcc163ab3d070890eb8399815bcb9bd38294c",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-10-a.jpg",
+      "sha256": "3d9f527f5dba89fad5233945daf80a5180e6391ee2cbbf6d39d634b10cfeb2ba",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-09-a.jpg",
+      "sha256": "caa87a7966d75579bc3df19114e40e34b6c8695e2f0ea7ed0af55d67e192414a",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/sections.json",
+      "sha256": "882b1a59a9d54f88817bf386def1fa268f0c66a3ec90ed206239b18da0cc364b",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/desktop-sec-03-a.jpg",
+      "sha256": "d96d7a0be951d82ccc47481d390248016362eea0459dd60fd060e8c9d24b0745",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/desktop-sec-01-a.jpg",
+      "sha256": "e53a52ede565c473f2ce3e004c1206dea4326bb03bc154b5176e83609132c487",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-11-a.jpg",
+      "sha256": "947b148738eaba194d2466d13b5157944acc7dd1aa3a1247eb1aa12f7aff2c84",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/desktop-sec-06-a.jpg",
+      "sha256": "92a87e644851f905cb418ad2a9475e91b06106dabf0dfefdeced836db32ee6b2",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-08-a.jpg",
+      "sha256": "e16b59c717856280ae5e5c64e08ca9b8343bd58c51b95e277897b1ab9e3e3cf6",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-11-b.jpg",
+      "sha256": "2f0b3e8d01352ea5af70ba5df86017882e5f81bad09de87dbaffc11d45ad5e13",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/mobile-sec-08-b.jpg",
+      "sha256": "0f04a601da829724d4751e1b5b42f776d1f393d9cd5b07dcb88a4dc12ed9dcfc",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/desktop-sec-04-a.jpg",
+      "sha256": "8ddfee75090e1bb3157711f463248874b6a0fb448e9a5bd546089eed3470efee",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/shots/tiles/desktop-sec-02-a.jpg",
+      "sha256": "99c31fde3dc49aaf7736a0f50c6c1b8a83e611a53619b0809dc606e0136019fc",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/TASTE_REVIEW.md",
+      "sha256": "eae561f1ca9885187d7cbd0903c244d523b45255727392972821c2f1063825fc",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    },
+    {
+      "path": "website/design-entry.json",
+      "sha256": "6953d6b9586cb80d712a1fe20f3934a8d1c71ecd9fc45f7332760c98609326b8",
+      "reason": "Historical presentation/QA material excluded from the prepared publication; unchanged private original retained."
+    }
+  ],
+  "scope": "Presentation-history exclusions only; all scientific source/results and scientific figures retained. These files remain in the private handoff and session backup."
+}
