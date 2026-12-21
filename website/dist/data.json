@@ -226,7 +226,6 @@
    "text": "A clean rerun from a fresh clone and a no-cache environment reproduced all 994 reproduction fields and all 587 compared extension leaf fields exactly (the run-time field is not compared).",
    "display_values": [
     "994",
-    "588",
     "587"
    ]
   },
@@ -422,8 +421,6 @@
     "3.75",
     "+3.05",
     "3.05",
-    "2.29",
-    "3.13",
     "+0.42",
     "0.42",
     "0.40",
@@ -3358,5 +3355,5 @@
    "benchmarks": 6
   }
  ],
- "data_sha256": "49c7dfda1310f24326252a1012df62646803595d8e25349bd9616fd884b8c178"
+ "data_sha256": "80937125bfb10d3644027a624b275ef3c8088c6654bd0b2d8a9c12d990590b45"
 }
