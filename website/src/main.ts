@@ -187,6 +187,7 @@ function regretRow(name: string, hy: number, dd: number, diff: number, ci: [numb
     lane.append(mark);
   }
   const val = el("span", "rs-regret__val");
+  val.setAttribute("role", "group");
   val.append(el("span", "", signed(diff)), el("span", "rs-regret__ci", range(ci)));
   val.setAttribute("aria-label", `${name}: difference in absolute regret ${signed(diff)}, draws-only 95% range ${range(ci)}`);
   li.append(el("span", "rs-regret__name rs-mono", name), lane, val);
@@ -264,6 +265,7 @@ function renderFolds(data: StudyData): void {
     lead.style.left = fpos(f.lead_delta_Q);
     lane.append(range, band, dot, lead);
     const val = el("span", "rs-fold__val");
+    val.setAttribute("role", "group");
     val.append(el("span", "", fsigned(f.delta_Q)), el("span", "rs-fold__ci", `lead ${fsigned(f.lead_delta_Q)}`));
     val.setAttribute("aria-label", `${foldName(f)}: ${fsigned(f.delta_Q)}, conditional draws-only 95% range ${frange(f.delta_Q_inner95)}, sensitivity range ${frange(f.delta_Q_full95_sensitivity)}; leading coefficient ${fsigned(f.lead_delta_Q)}`);
     li.append(el("span", "rs-fold__name rs-mono", foldName(f)), lane, val);
@@ -425,6 +427,7 @@ function crossover(c: BudgetCell): string {
 
 function renderCompare(data: StudyData, c: BudgetCell): void {
   const box = document.querySelector<HTMLElement>("[data-compare]")!;
+  box.setAttribute("role", "group");
   box.replaceChildren();
   const head = el("div", "rs-compare__head");
   const line = el("p", "rs-diff rs-cross");
