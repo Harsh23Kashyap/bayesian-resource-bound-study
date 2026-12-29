@@ -17,3 +17,7 @@ Historical QA screenshots and two design-review metadata documents are excluded 
 ## Website copy and summary layout
 
 Shorter section headings and comparison instructions clarify the saved-output study. The loading error keeps its diagnostic detail and uses the same wording at runtime. The summary grid keeps percentile values on one line. Scientific values, source data, failed checks and uncertainty statements are unchanged.
+
+## Missing-page text and large text sizes
+
+The missing-page message is shorter, and its return link grows with its text instead of using a fixed height. At large text sizes the label wraps inside the button. The main page, its compiled application, saved data and scientific sources are byte-identical to the previous release. Targeted checks cover widths320,390,768and1440, text sizes100%,200%and250%, both themes, keyboard focus and returning to the study. This is not a full accessibility audit.
