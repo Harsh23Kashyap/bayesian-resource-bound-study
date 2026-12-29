@@ -1,5 +1,9 @@
 # Hybrid AARA re-scored from the released posterior samples
 
+[Open the website](https://harsh-bayesian-resource-bounds.dhruv249983.chatgpt.site) · [Browse the source](https://github.com/Harsh23Kashyap/bayesian-resource-bound-study)
+
+**Project guide:** [Results and limitations](FINDINGS.md) · [Study plan](PROTOCOL.md) · [Website setup](website/README.md) · [Release notes](SOURCE_RELEASE_NOTES.md)
+
 A re-scoring study of Pham, Saad and Hoffmann, "Robust Resource Bounds with Static Analysis and Bayesian Inference", PACMPL 8 (PLDI 2024), Article 150, DOI 10.1145/3656380. It re-scores the posterior samples of bounds the authors released (one MCMC run per cell) with code written from the paper's definitions. This is a reanalysis of released outputs, not a reproduction of the inference: no new inference was run, and every bootstrap seed resamples stored draws.
 
 Copies used: paper.pdf from Zenodo record 10.5281/zenodo.10937074 (53 pages, sha256 3a0ba59b8b22; Table 1 on p. 19, Table 7 on p. 42, Table 8 on p. 45, Table 9 on p. 47) and the released outputs at github.com/LongPham7/hybrid_aara_artifact, commit 202025425d37db2bcb84af010278cbfaa1158102 (153 files). Whether the Zenodo Docker image holds byte-identical files was not checked, so every number is pinned to that commit.
