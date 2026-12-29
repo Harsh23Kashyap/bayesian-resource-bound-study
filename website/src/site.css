@@ -452,8 +452,8 @@ details:not([open]) > :not(summary) { display: none; }
 .rs-match > div:last-child { padding-bottom: 0; border-bottom: 0; }
 .rs-match dt, .rs-gaps dt { margin: 0; font-size: 0.875rem; color: var(--ink); }
 .rs-match dd { margin: 0; font: var(--display-weight) 1.25rem/1.2 var(--font-display); }
-.rs-gaps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.rs-gaps dd { margin: 0; font: var(--display-weight) 1.25rem/1.2 var(--font-display); }
+.rs-gaps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr)); }
+.rs-gaps dd { margin: 0; white-space: nowrap; font: var(--display-weight) 1.25rem/1.2 var(--font-display); }
 .rs-gaprule { position: relative; height: 24px; }
 .rs-gaprule::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--track); }
 .rs-gaprule__mark { position: absolute; top: 50%; width: 8px; height: 24px; transform: translate(-50%, -50%); border-radius: 4px; background: var(--sound); }

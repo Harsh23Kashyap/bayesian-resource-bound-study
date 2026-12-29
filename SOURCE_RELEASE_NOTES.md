@@ -13,3 +13,7 @@ For analysis replay, fetch the upstream files at the pinned commit using environ
 The original held-out hypothesis failed, its bootstrap deviated from the protocol, and later diagnostics are exploratory. The Table7 duplication remains an erratum candidate tied to the stated paper copy and GitHub commit. The Zenodo artifact byte comparison and fresh inference are unrun. Necessary paper, library and font attribution remains in the source.
 
 Historical QA screenshots and two design-review metadata documents are excluded from this publication to avoid redistributing old development credits and stale presentation evidence. PUBLICATION_EXCLUSIONS.json lists their unchanged original hashes. All remain privately preserved. No scientific figures, analysis records, source arrays or failure records were removed. Fresh configured QA evidence is held separately in the deployment review.
+
+## Website copy and summary layout
+
+Shorter section headings and comparison instructions clarify the saved-output study. The loading error keeps its diagnostic detail and uses the same wording at runtime. The summary grid keeps percentile values on one line. Scientific values, source data, failed checks and uncertainty statements are unchanged.

@@ -568,7 +568,7 @@ async function start(): Promise<void> {
     status.setAttribute("aria-busy", "false");
     status.textContent = "";
     const why = err instanceof Error ? err.message : "unknown error";
-    errorText.textContent = `The saved results did not load (${why}). Check the connection and press Retry.`;
+    errorText.textContent = `The saved results could not be loaded (${why}). Check your connection and try again.`;
     errorBox.hidden = false;
   } finally {
     retry.disabled = false;

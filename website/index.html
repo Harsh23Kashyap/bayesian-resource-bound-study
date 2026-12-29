@@ -76,7 +76,7 @@
             <p class="rs-piece__note">Table 1 prints 4% and 96%; re-scoring the released outputs gives the same, and all 51 cells match.</p>
           </div>
           <div class="ly-piece rs-piece ui ui-study">
-            <p class="rs-piece__title">What exact re-scoring of the released outputs matched</p>
+            <p class="rs-piece__title">What the reproduction matched</p>
             <dl class="rs-match">
               <div><dt>Table 1 cells</dt><dd>51 of 51</dd></div>
               <div><dt>QuickSort Table 9 numbers</dt><dd>54 of 54</dd></div>
@@ -191,7 +191,7 @@
   <section class="section" id="reproduction" aria-labelledby="repro-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="repro-h">Table 1 and Table 9, re-scored from the released outputs</h2>
+        <h2 id="repro-h">Checking Table 1 and Table 9</h2>
         <p>We re-scored the released posterior samples of bounds (commit 2020254), with no new inference: all 51 Table 1 cells and all 18 QuickSort Table 9 cells match.</p>
       </div>
       <div class="grid rs-split">
@@ -205,7 +205,7 @@
           <h3>Table 7 repeats Table 8</h3>
           <p>In the 53-page Zenodo paper.pdf, Table 7 (MedianOfMedians) repeats Table 8 (QuickSelect) on 54 of 54 numbers. The released samples give Hybrid BayesWC gaps of &minus;0.27, 0.25 and 3.04 at n = 1000, against 2.48, 31.90 and 328.10 printed. A copying slip is the candidate explanation until the GitHub files are checked against the Zenodo copy.</p>
           <details class="rs-more">
-            <summary>The appendix audit</summary>
+            <summary>Checking the appendix tables</summary>
             <p>The scorer imports none of the authors' code. Tables 2, 3, 4, 6, 8, 9 and 11 match the released draws on 351 of 351 gap percentiles in a separately implemented check: the same producer wrote both implementations, and the second imports none of the first. Table 10 (Round) matches 27 of 27 in the producer's record and is outside the 351; Table 5 (EvenOddTail) has no closed-form worst case here, so only the identical-number check applies to it. Among the parsed values of the other appendix tables no other exact duplicate was found (Tables 2 and 6 share 9 numbers, the Opt rows, and Tables 2 and 11 share 1).</p>
             <p>Copies used: paper.pdf from Zenodo record 10.5281/zenodo.10937074, 53 pages with appendices A to C, sha256 3a0ba59b8b22 (Table 1 on p. 19, Table 9 on p. 47), and the released outputs at commit 202025425d37 of the authors' GitHub repository (153 files). Whether the Zenodo Docker image holds byte-identical files was not checked, so every number on this page is pinned to that commit.</p>
             <p>On Concat BayesWC the bound the sealed rule picks (leading-coefficient order) at n = 1000 is about 2,200 times the true cost for hybrid and 2,600 times for data-driven. That is the selected bound only: 98 of 1,200 hybrid draws and 7 of 1,600 data-driven draws are leading-coefficient sound and within 4 times the true cost (99 and 18 under coverage at n = 1000). Table 4 prints a data-driven BayesWC median gap of 931.52 there, so these loose bounds are on the paper's own scale.</p>
@@ -388,11 +388,11 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="app-h">Compare the two modes</h2>
-        <p>Pick a benchmark and a method.</p>
+        <p>Choose a benchmark and method to compare their saved results.</p>
       </div>
       <p id="status" class="rs-status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
       <div id="error" class="rs-error" hidden>
-        <p id="error-text">The saved results did not load. Check the connection and press Retry.</p>
+        <p id="error-text">The saved results could not be loaded. Check your connection and try again.</p>
         <button id="retry" class="btn btn--secondary" type="button">Retry</button>
       </div>
       <div id="app" class="rs-app" hidden>
@@ -481,7 +481,7 @@
     <div class="closing__cta close--type">
       <div class="section-head" data-moment="liquid-type">
         <h2 id="close-h" class="mo-lt__type">Export a cell record</h2>
-        <p>Each record includes the data hash and its claim ids; tools/check_export.py accepts it or says why not.</p>
+        <p>Download a cell record with its data hash and supporting claim IDs. Check it with tools/check_export.py.</p>
       </div>
       <a class="btn btn--primary" href="#compare">Compare the two modes<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
