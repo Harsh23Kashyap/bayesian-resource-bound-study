@@ -746,7 +746,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
     display: grid; gap: var(--s-2); position: fixed; left: 0; right: 0; bottom: 0; z-index: 51;
     padding: var(--s-4) var(--gut) calc(var(--s-4) + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line);
   }
-  .nav.is-open .nav__actions .btn { width: 100%; height: 48px; font-size: var(--t-body); }
+  .nav.is-open .nav__actions .btn { width: 100%; height: auto; min-height: 48px; padding-block: 8px; white-space: normal; font-size: var(--t-body); }
   /* a text action (Sign in, a phone line) under the buttons, centred at their height */
   .nav.is-open .nav__actions .nav__link { display: inline-flex; order: 2; justify-content: center; height: var(--btn-h); font-size: var(--t-body); }
   body.nav-locked { overflow: hidden; }

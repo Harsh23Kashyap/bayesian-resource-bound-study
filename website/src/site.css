@@ -564,3 +564,6 @@ ul.rows { container-type: inline-size; }
 /* The saved comparison grows with its content on shorter desktop windows. */
 main > #compare { height: auto; min-height: 100svh; }
 main > #compare > .wrap { height: auto; }
+
+/* Expanded evidence tables scroll within the text column on phones. */
+.rs-split > .rs-side { min-width: 0; grid-template-columns: minmax(0, 1fr); }
