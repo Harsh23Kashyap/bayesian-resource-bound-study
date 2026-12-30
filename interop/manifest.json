@@ -1,0 +1,17 @@
+{
+  "policy": "Non-finite numeric values are represented as null. Original evidence remains unchanged.",
+  "files": [
+    {
+      "source": "results/dev-power/dev-power.json",
+      "source_sha256": "a06482434db61dce4e7c2a5919b8e6bec9ce828e709735e95c3b62509a806550",
+      "export": "interop/results/dev-power/dev-power.json",
+      "export_sha256": "ff412650ef744a64fe963b780131b601ba86214a9d68113da61795ee93a6062b",
+      "replacements": [
+        {
+          "pointer": "/cells/data_driven~1bayespc/boot_critical_quantile_sd",
+          "original": "NaN"
+        }
+      ]
+    }
+  ]
+}

@@ -126,3 +126,7 @@ https://harsh-bayesian-resource-bounds.dhruv249983.chatgpt.site
 Source: https://github.com/Harsh23Kashyap/bayesian-resource-bound-study
 
 The primary protocol failure and exploratory status remain visible. Publication does not establish a new-inference replication or close the remaining source and manual reviews.
+
+## Strict JSON exports
+
+Some archived result files contain non-finite numeric values that strict JSON parsers reject. The [companion exports](interop/manifest.json) replace those values with `null` and record every original value and JSON Pointer. The original files and their evidence hashes remain unchanged. Verify the exports with `python3 tools/export_strict_json.py`.
