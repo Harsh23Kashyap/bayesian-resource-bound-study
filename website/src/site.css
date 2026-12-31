@@ -567,3 +567,12 @@ main > #compare > .wrap { height: auto; }
 
 /* Expanded evidence tables scroll within the text column on phones. */
 .rs-split > .rs-side { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+
+/* Let the comparison grid shrink when text is enlarged. */
+.rs-collage .ly-collage__set {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.rs-collage .rs-piece {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
